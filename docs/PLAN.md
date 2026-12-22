@@ -73,8 +73,8 @@ question -> keyword search + meaning search -> combine -> rerank -> model -> ans
 **Needs:** OpenRouter, so it waits for the free allowance or credits.
 
 - [ ] Rewriting the question in the rules' wording before the search is scored on the tuning questions, and kept only if it clearly helps
-- [ ] Every answer cites at least one section, and code rejects a citation to a section the search didn't find
-- [ ] With a stub model, tests cover an answer, a refusal and a made-up citation
+- [x] Every answer cites at least one section, and code rejects a citation to a section the search didn't find
+- [x] With a stub model, tests cover an answer, a refusal and a made-up citation
 - [ ] With a real model, the 40 questions are scored on correct citations and on refusing the 8 that have no answer
 
 ## Phase 5: The demo

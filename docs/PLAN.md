@@ -94,6 +94,7 @@ question -> keyword search + meaning search -> combine -> rerank -> model -> ans
 
 ## Working notes
 
-- Python with uv, in its own git repository. Each phase ends with a commit. Nothing is pushed unless you ask.
+- Python with uv, in its own git repository. Each phase ends with a commit.
+- Work happens on a feature branch, such as `feature/search`. Nothing is pushed straight to `main`: a branch is merged through a pull request once it works and you have approved it.
 - The first run of phase 3 downloads the two search models.
 - Phase 4 needs `OPENROUTER_API_KEY` in this project's own `.env`, which git will ignore.

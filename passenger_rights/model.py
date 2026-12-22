@@ -1,7 +1,9 @@
-"""The language model, on OpenRouter or on this computer."""
+"""The language model: Gemini, OpenRouter, or Ollama on this computer."""
 
 import hashlib
 import os
+import time
+from dataclasses import dataclass
 from typing import Protocol
 
 import httpx
@@ -9,8 +11,28 @@ from dotenv import load_dotenv
 
 from passenger_rights.search import CACHE
 
-OPENROUTER = "https://openrouter.ai/api/v1"
-DEFAULT_MODEL = "openai/gpt-6-luna"
+DEFAULT_MODEL = "ollama:gemma4:e2b"
+WAITS = (15, 30, 60, 60)
+BUSY = (httpx.codes.TOO_MANY_REQUESTS, httpx.codes.SERVICE_UNAVAILABLE)
+
+
+@dataclass(frozen=True)
+class Provider:
+    url: str
+    key: str | None = None
+    least_thinking: str = "none"
+
+
+PROVIDERS = {
+    # Gemini 3.8 Flash can't turn thinking off, and rejects "minimal" too.
+    "gemini": Provider(
+        "https://generativelanguage.googleapis.com/v1beta/openai",
+        "GEMINI_API_KEY",
+        "low",
+    ),
+    "openrouter": Provider("https://openrouter.ai/api/v1", "OPENROUTER_API_KEY"),
+    "ollama": Provider("http://localhost:11434/v1"),
+}
 
 
 class Model(Protocol):
@@ -21,23 +43,37 @@ class Model(Protocol):
     ) -> str: ...
 
 
-def model_name() -> str:
-    """Return the model named in MODEL_NAME, or the default."""
+def chosen_model() -> tuple[Provider, str]:
+    """Read MODEL, such as gemini:gemini-3.8-flash, as a provider and a name."""
     load_dotenv()
-    return os.getenv("MODEL_NAME") or DEFAULT_MODEL
+    choice = os.getenv("MODEL") or DEFAULT_MODEL
+    provider, _, name = choice.partition(":")
+    if provider not in PROVIDERS or not name:
+        raise SystemExit(
+            f"MODEL is {choice!r}. Use provider:name, "
+            f"where provider is one of {', '.join(PROVIDERS)}."
+        )
+    return PROVIDERS[provider], name
+
+
+def model_name() -> str:
+    """Return the chosen model's name, without its provider."""
+    return chosen_model()[1]
 
 
 def ask_model(
     instructions: str, message: str, as_json: bool = False, think: bool = True
 ) -> str:
-    """Ask the model at MODEL_URL, or on OpenRouter by default."""
-    name = model_name()
-    url = os.getenv("MODEL_URL") or OPENROUTER
+    """Ask the chosen model."""
+    provider, name = chosen_model()
     headers = {}
-    if url == OPENROUTER:
-        headers["Authorization"] = f"Bearer {os.environ['OPENROUTER_API_KEY']}"
+    if provider.key:
+        key = os.getenv(provider.key)
+        if not key:
+            raise SystemExit(f"Add {provider.key} to .env to use {name}.")
+        headers["Authorization"] = f"Bearer {key}"
     response = httpx.post(
-        f"{url}/chat/completions",
+        f"{provider.url}/chat/completions",
         headers=headers,
         json={
             "model": name,
@@ -46,13 +82,34 @@ def ask_model(
                 {"role": "user", "content": message},
             ],
             "temperature": 0,
-            **({} if think else {"reasoning_effort": "none"}),
+            **({} if think else {"reasoning_effort": provider.least_thinking}),
             **({"response_format": {"type": "json_object"}} if as_json else {}),
         },
         timeout=180,
     )
     response.raise_for_status()
     return response.json()["choices"][0]["message"]["content"] or ""
+
+
+def patient(model: Model) -> Model:
+    """Wait and try again when the model is busy, for scoring runs."""
+
+    def ask(
+        instructions: str, message: str, as_json: bool = False, think: bool = True
+    ) -> str:
+        for wait in WAITS:
+            try:
+                return model(instructions, message, as_json, think)
+            except httpx.HTTPStatusError as error:
+                if error.response.status_code not in BUSY:
+                    raise
+            except httpx.TimeoutException:
+                pass
+            print(f"The model is busy. Trying again in {wait} seconds.", flush=True)
+            time.sleep(wait)
+        return model(instructions, message, as_json, think)
+
+    return ask
 
 
 def cached(model: Model) -> Model:

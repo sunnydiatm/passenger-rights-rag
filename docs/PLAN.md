@@ -27,7 +27,7 @@ question -> keyword search + meaning search -> combine -> rerank -> model -> ans
 ## Choices to review
 
 1. **Split by section, then by paragraph when a section is long.** The longest section has about 1,900 words. Every piece keeps its section number, so citations are exact.
-2. **Search runs on this computer.** Small open models handle meaning search and reranking (`BAAI/bge-small-en-v1.5` and `cross-encoder/ms-marco-MiniLM-L-6-v2`). They cost nothing and work without an account.
+2. **Search runs on this computer.** Small open models handle meaning search and reranking (`BAAI/bge-small-en-v1.5` and `ms-marco-MiniLM-L-6-v2`). They cost nothing and work without an account.
 3. **No vector database.** A few hundred pieces fit in memory, and a plain array searches them instantly. A database would earn its place with far more text.
 4. **No RAG framework.** The pipeline is short, and you can explain every line of it.
 5. **Only the written answer uses a hosted model**, through OpenRouter and `MODEL_NAME`, as in UnderCover.
@@ -53,7 +53,7 @@ question -> keyword search + meaning search -> combine -> rerank -> model -> ans
 - [x] Questions use a passenger's words, not the wording of the rules
 - [x] Every part of the rules has at least one question
 - [x] Half are for tuning. The other half are held back and scored once, at the end
-- [ ] **You have reviewed the questions.** I draft them, and you should be able to defend each one
+- [x] **You have reviewed the questions.** I draft them, and you should be able to defend each one
 
 ## Phase 3: Search, and how good it is
 
@@ -61,10 +61,10 @@ question -> keyword search + meaning search -> combine -> rerank -> model -> ans
 
 **Why:** this comparison is the centerpiece of the project.
 
-- [ ] One command prints a table of all four approaches: how often the right section is in the top 5, how high it ranks, and the time per question
-- [ ] The table is reported as it comes out, even if a simpler approach wins
-- [ ] Questions that every approach misses are listed, with a reason for each
-- [ ] Tests and lint pass
+- [x] One command prints a table of all four approaches: how often the right section is in the top 5, how high it ranks, and the time per question
+- [x] The table is reported as it comes out, even if a simpler approach wins
+- [x] Questions that every approach misses are listed, with a reason for each
+- [x] Tests and lint pass
 
 ## Phase 4: Answers with citations
 

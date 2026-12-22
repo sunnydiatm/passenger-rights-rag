@@ -75,10 +75,20 @@ def test_scoring_needs_every_citation_or_a_refusal():
     assert not is_right(neither, read_reply("nonsense", PIECES))
 
 
-def test_the_model_request(monkeypatch):
-    monkeypatch.setenv("OPENROUTER_API_KEY", "test-key")
-    monkeypatch.setenv("MODEL_NAME", "some/model")
-    monkeypatch.setenv("MODEL_URL", "")
+@pytest.mark.parametrize(
+    ("choice", "host", "name", "key", "effort"),
+    [
+        ("gemini:gemini-3.8-flash", "googleapis.com", "gemini-3.8-flash", "g", "low"),
+        ("openrouter:some/model:free", "openrouter.ai", "some/model:free", "o", "none"),
+        ("ollama:gemma4:e2b", "localhost", "gemma4:e2b", None, "none"),
+    ],
+)
+def test_each_provider_gets_its_own_request(
+    monkeypatch, choice, host, name, key, effort
+):
+    monkeypatch.setenv("GEMINI_API_KEY", "g")
+    monkeypatch.setenv("OPENROUTER_API_KEY", "o")
+    monkeypatch.setenv("MODEL", choice)
     sent = {}
 
     def post(url, **request):
@@ -88,17 +98,44 @@ def test_the_model_request(monkeypatch):
 
     monkeypatch.setattr(httpx, "post", post)
     assert model.ask_model("Be brief.", "Hi") == "Hello"
+    assert host in sent["url"] and sent["url"].endswith("/chat/completions")
+    assert sent["json"]["model"] == name
+    assert sent["headers"] == ({"Authorization": f"Bearer {key}"} if key else {})
     assert "response_format" not in sent["json"]
     assert "reasoning_effort" not in sent["json"]
-    assert sent["json"]["model"] == "some/model"
-    assert sent["headers"]["Authorization"] == "Bearer test-key"
 
-    monkeypatch.setenv("MODEL_URL", "http://localhost:11434/v1")
     model.ask_model("Be brief.", "Hi", as_json=True, think=False)
-    assert sent["json"]["reasoning_effort"] == "none"
+    assert sent["json"]["reasoning_effort"] == effort
     assert sent["json"]["response_format"] == {"type": "json_object"}
-    assert sent["url"] == "http://localhost:11434/v1/chat/completions"
-    assert sent["headers"] == {}
+
+
+@pytest.mark.parametrize("choice", ["gemini-3.8-flash", "other:model", "gemini:"])
+def test_an_unknown_model_choice_is_explained(monkeypatch, choice):
+    monkeypatch.setenv("MODEL", choice)
+    with pytest.raises(SystemExit, match="provider:name"):
+        model.chosen_model()
+
+
+def test_a_missing_key_is_explained(monkeypatch):
+    monkeypatch.setenv("MODEL", "gemini:gemini-3.8-flash")
+    monkeypatch.setenv("GEMINI_API_KEY", "")
+    with pytest.raises(SystemExit, match="GEMINI_API_KEY"):
+        model.ask_model("Be brief.", "Hi")
+
+
+@pytest.mark.parametrize(("status", "calls"), [(429, 5), (503, 5), (400, 1)])
+def test_scoring_waits_only_for_a_busy_model(monkeypatch, status, calls):
+    waits, asked = [], []
+    monkeypatch.setattr(model.time, "sleep", waits.append)
+
+    def fail(*message):
+        asked.append(message)
+        request = httpx.Request("POST", "http://model")
+        httpx.Response(status, request=request).raise_for_status()
+
+    with pytest.raises(httpx.HTTPStatusError):
+        model.patient(fail)("a", "b")
+    assert (len(asked), len(waits)) == (calls, calls - 1)
 
 
 def test_replies_are_kept(monkeypatch, tmp_path):

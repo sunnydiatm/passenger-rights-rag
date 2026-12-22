@@ -30,7 +30,7 @@ question -> keyword search + meaning search -> combine -> rerank -> model -> ans
 2. **Search runs on this computer.** Small open models handle meaning search and reranking (`BAAI/bge-small-en-v1.5` and `ms-marco-MiniLM-L-6-v2`). They cost nothing and work without an account.
 3. **No vector database.** A few hundred pieces fit in memory, and a plain array searches them instantly. A database would earn its place with far more text.
 4. **No RAG framework.** The pipeline is short, and you can explain every line of it.
-5. **Rephrasing and answers use a language model**, set by `MODEL_NAME` and `MODEL_URL`. It can be on OpenRouter, or on this computer with Ollama for no cost.
+5. **Rephrasing and answers use a language model**, set by `MODEL` as `provider:name`. It can be on Gemini or OpenRouter, or on this computer with Ollama for no cost.
 
 ## Phase 1: The rules
 
@@ -70,7 +70,7 @@ question -> keyword search + meaning search -> combine -> rerank -> model -> ans
 
 **Builds:** the written answers, and the refusal when the rules don't cover a question.
 
-**Needs:** a language model, either on OpenRouter or on this computer with Ollama.
+**Needs:** a language model, on Gemini, on OpenRouter or on this computer with Ollama.
 
 - [x] Rewriting the question in the rules' wording before the search is scored on the tuning questions, and kept only if it clearly helps
 - [x] Every answer cites at least one section, and code rejects a citation to a section the search didn't find
@@ -99,4 +99,4 @@ question -> keyword search + meaning search -> combine -> rerank -> model -> ans
 - Python with uv, in its own git repository. Each phase ends with a commit.
 - Work happens on a feature branch, such as `feature/search`. Nothing is pushed straight to `main`: a branch is merged through a pull request once it works and you have approved it.
 - The first run of phase 3 downloads the two search models.
-- Phase 4 needs `OPENROUTER_API_KEY` in this project's own `.env`, which git will ignore.
+- Phase 4 needs `GEMINI_API_KEY` or `OPENROUTER_API_KEY`, unless it uses Ollama, in this project's own `.env`, which git will ignore.

@@ -69,9 +69,16 @@ class Search:
         """Merge the keyword and meaning rankings."""
         return combine([self.keyword(question), self.meaning(question)])
 
-    def reranked(self, question: str) -> list[int]:
-        """Reread the best combined results next to the question, and reorder them."""
+    def reranked(self, question: str, rephrased: str = "") -> list[int]:
+        """Reread the best combined results next to the question, and reorder them.
+
+        A rephrased question adds a second search, so it can't lose what the
+        original one found.
+        """
         ranking = self.combined(question)
+        if rephrased:
+            question = f"{question} {rephrased}"
+            ranking = combine([ranking, self.combined(question)])
         top, rest = ranking[:RERANK_DEPTH], ranking[RERANK_DEPTH:]
         texts = [self.texts[index] for index in top]
         scores = list(self.reranker.rerank(question, texts))

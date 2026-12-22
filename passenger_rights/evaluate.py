@@ -6,7 +6,7 @@ from collections.abc import Callable
 from dataclasses import dataclass
 
 from passenger_rights.answer import rephrase
-from passenger_rights.model import cached, openrouter
+from passenger_rights.model import ask_model, cached
 from passenger_rights.questions import Question, load_questions
 from passenger_rights.rules import Piece
 from passenger_rights.search import load_search
@@ -60,9 +60,9 @@ def main() -> None:
         "Combined and reranked": search.reranked,
     }
     if options.rephrase:
-        model = cached(openrouter)
+        model = cached(ask_model)
         approaches["Reranked, question rephrased"] = lambda question: search.reranked(
-            rephrase(question, model)
+            question, rephrase(question, model)
         )
     print(f"{len(questions)} questions ({split}), top {TOP} pieces\n")
     print("| Approach | Right section | Proof | Rank score | Time per question |")

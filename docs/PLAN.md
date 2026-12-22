@@ -30,7 +30,7 @@ question -> keyword search + meaning search -> combine -> rerank -> model -> ans
 2. **Search runs on this computer.** Small open models handle meaning search and reranking (`BAAI/bge-small-en-v1.5` and `ms-marco-MiniLM-L-6-v2`). They cost nothing and work without an account.
 3. **No vector database.** A few hundred pieces fit in memory, and a plain array searches them instantly. A database would earn its place with far more text.
 4. **No RAG framework.** The pipeline is short, and you can explain every line of it.
-5. **Only the written answer uses a hosted model**, through OpenRouter and `MODEL_NAME`, as in UnderCover.
+5. **Rephrasing and answers use a language model**, set by `MODEL_NAME` and `MODEL_URL`. It can be on OpenRouter, or on this computer with Ollama for no cost.
 
 ## Phase 1: The rules
 
@@ -70,12 +70,13 @@ question -> keyword search + meaning search -> combine -> rerank -> model -> ans
 
 **Builds:** the written answers, and the refusal when the rules don't cover a question.
 
-**Needs:** OpenRouter, so it waits for the free allowance or credits.
+**Needs:** a language model, either on OpenRouter or on this computer with Ollama.
 
-- [ ] Rewriting the question in the rules' wording before the search is scored on the tuning questions, and kept only if it clearly helps
+- [x] Rewriting the question in the rules' wording before the search is scored on the tuning questions, and kept only if it clearly helps
 - [x] Every answer cites at least one section, and code rejects a citation to a section the search didn't find
 - [x] With a stub model, tests cover an answer, a refusal and a made-up citation
-- [ ] With a real model, the 40 questions are scored on correct citations and on refusing the 8 that have no answer
+- [x] With a real model, the 20 tuning questions are scored on correct citations and on refusing the 4 that have no answer. The held-back 20 are scored once, in phase 5
+- [ ] Every tuning answer is read against the rules, and none tells the passenger something false
 
 ## Phase 5: The demo
 

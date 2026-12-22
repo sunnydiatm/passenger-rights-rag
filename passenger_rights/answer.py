@@ -15,19 +15,23 @@ UNVERIFIED = "I couldn't find an answer that I can back up with the rules."
 INSTRUCTIONS = """You answer questions from airline passengers about US rules.
 
 Use only the passages you are given. Do not use anything else you know.
+The rules cover only flights to, from or within the United States. For any other
+flight, reply that the question is not covered.
 
 Reply with JSON and nothing else:
 {"covered": true, "answer": "...", "sections": ["260.6"]}
 
 - covered: true only if the passages answer the question. If they are about the same
   subject but don't answer it, use false, with an empty answer and no sections.
-- answer: two to four sentences of plain English for a passenger. Give the amounts,
-  times and conditions that matter. If it depends on something the passenger didn't
-  say, explain what it depends on.
+- answer: two to four sentences of plain English for a passenger. Start with the
+  direct answer, such as yes, no or the amount, then the reason. Give the amounts,
+  deadlines and conditions that apply to this passenger, and leave out the ones that
+  don't, such as international limits for a domestic flight. If it depends on
+  something the passenger didn't say, explain what it depends on.
 - sections: the number of every section the answer relies on."""
 REPHRASE = """Rewrite an airline passenger's question in the wording that US federal
 regulations would use, so that a search of the regulations finds the right section.
-For example, a regulation says "baggage" for a suitcase. Do not answer the question.
+Do not answer the question.
 Reply with one sentence and nothing else."""
 
 
@@ -40,8 +44,8 @@ class Answer:
 
 
 def rephrase(question: str, model: Model) -> str:
-    """Add the rules' own wording to a question before searching."""
-    return f"{question} {model(REPHRASE, question).strip()}"
+    """Put a question in the rules' own wording, for the search."""
+    return model(REPHRASE, question, think=False).strip()
 
 
 def read_reply(reply: str, passages: list[Piece]) -> Answer:
@@ -65,8 +69,9 @@ def read_reply(reply: str, passages: list[Piece]) -> Answer:
 
 def answer(question: str, search: Search, model: Model) -> Answer:
     """Find the best passages and answer from them."""
-    ranking = search.reranked(question)[:PASSAGES]
+    ranking = search.reranked(question, rephrase(question, model))[:PASSAGES]
     passages = [search.pieces[index] for index in ranking]
     context = "\n\n".join(f"[{p.section}] {p.title}\n{p.text}" for p in passages)
-    reply = model(INSTRUCTIONS, f"Passages:\n\n{context}\n\nQuestion: {question}")
+    message = f"Passages:\n\n{context}\n\nQuestion: {question}"
+    reply = model(INSTRUCTIONS, message, as_json=True)
     return read_reply(reply, passages)

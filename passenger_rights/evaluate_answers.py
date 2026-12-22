@@ -3,7 +3,7 @@
 import argparse
 
 from passenger_rights.answer import Answer, answer
-from passenger_rights.model import cached, model_name, openrouter
+from passenger_rights.model import ask_model, cached, model_name
 from passenger_rights.questions import Question, load_questions
 from passenger_rights.search import load_search
 
@@ -22,7 +22,7 @@ def main() -> None:
     parser.add_argument("--held-back", action="store_true", help="the final score")
     split = "held_back" if parser.parse_args().held_back else "tuning"
     questions = [q for q in load_questions() if q.split == split]
-    search, model = load_search(), cached(openrouter)
+    search, model = load_search(), cached(ask_model)
     results = [(q, answer(q.question, search, model)) for q in questions]
     covered = [is_right(q, result) for q, result in results if q.needs]
     refused = [is_right(q, result) for q, result in results if not q.needs]

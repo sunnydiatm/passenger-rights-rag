@@ -17,14 +17,15 @@ def reply(covered=True, text="You are paid.", sections=("1.1",)):
 def test_an_answer_carries_its_citations():
     seen = []
 
-    def stub(instructions, message):
+    def stub(instructions, message, as_json=False, think=True):
         seen.append(message)
         return reply()
 
     result = answer("my bag is lost", SEARCH, stub)
     assert (result.status, result.text) == ("answered", "You are paid.")
     assert [piece.section for piece in result.citations] == ["1.1"]
-    assert "[1.1] Bags\nA lost bag is paid for." in seen[0]
+    assert "[1.1] Bags\nA lost bag is paid for." in seen[1]
+    assert seen[1].endswith("Question: my bag is lost")
 
 
 def test_a_question_the_rules_do_not_cover_is_refused():
@@ -55,8 +56,11 @@ def test_a_reply_wrapped_in_other_text_is_read():
     assert [p.section for p in read_reply(text, PIECES).citations] == ["1.1"]
 
 
-def test_rephrasing_keeps_the_original_question():
-    assert rephrase("My suitcase?", lambda *_: " baggage\n") == "My suitcase? baggage"
+def test_rephrasing_is_quick_and_tidy():
+    def stub(instructions, message, as_json=False, think=True):
+        return f" {message} baggage {think}\n"
+
+    assert rephrase("My suitcase?", stub) == "My suitcase? baggage False"
 
 
 def test_scoring_needs_every_citation_or_a_refusal():
@@ -74,17 +78,27 @@ def test_scoring_needs_every_citation_or_a_refusal():
 def test_the_model_request(monkeypatch):
     monkeypatch.setenv("OPENROUTER_API_KEY", "test-key")
     monkeypatch.setenv("MODEL_NAME", "some/model")
+    monkeypatch.delenv("MODEL_URL", raising=False)
     sent = {}
 
     def post(url, **request):
-        sent.update(request)
+        sent.update(request, url=url)
         body = {"choices": [{"message": {"content": "Hello"}}]}
         return httpx.Response(200, json=body, request=httpx.Request("POST", url))
 
     monkeypatch.setattr(httpx, "post", post)
-    assert model.openrouter("Be brief.", "Hi") == "Hello"
+    assert model.ask_model("Be brief.", "Hi") == "Hello"
+    assert "response_format" not in sent["json"]
+    assert "reasoning_effort" not in sent["json"]
     assert sent["json"]["model"] == "some/model"
     assert sent["headers"]["Authorization"] == "Bearer test-key"
+
+    monkeypatch.setenv("MODEL_URL", "http://localhost:11434/v1")
+    model.ask_model("Be brief.", "Hi", as_json=True, think=False)
+    assert sent["json"]["reasoning_effort"] == "none"
+    assert sent["json"]["response_format"] == {"type": "json_object"}
+    assert sent["url"] == "http://localhost:11434/v1/chat/completions"
+    assert sent["headers"] == {}
 
 
 def test_replies_are_kept(monkeypatch, tmp_path):

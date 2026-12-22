@@ -51,6 +51,40 @@ The design stays as it was. Smaller pieces found one more proof but had a lower 
 
 Keeping 10 pieces instead of 5 finds 13 of 16, and meaning search alone matches that without the reranker's wait.
 
-## What is left
+## Rephrasing the question
 
-The remaining misses are mostly about wording: "basically free" against "zero fare ticket", "ceiling" against "limits to liability". The next thing to test is having a language model put the question into the rules' wording before the search. That needs OpenRouter, so it belongs to phase 4.
+The remaining misses were mostly about wording: "basically free" against "zero fare ticket". So a language model now puts the question into the rules' wording, and both versions are searched. From `uv run -m passenger_rights.evaluate --rephrase`, with `gemma4:e2b` running on a laptop:
+
+| Approach | Proof | Rank score | Time per question |
+|---|---|---|---|
+| Combined and reranked | 12 of 16 | 0.62 | 318 ms |
+| Reranked, question rephrased | 15 of 16 | 0.71 | 716 ms |
+
+**The first result was not trustworthy.** One run scored 15, but the prompt's example, "baggage" for a suitcase, came from a test question. With a neutral example, one run scored 11. So three versions of the prompt were run four times each, with the model's thinking turned off:
+
+| Example in the prompt | Rephrased only, average | Both versions searched, average |
+|---|---|---|
+| Suitcase | 13.8 | 13.2 |
+| Neutral | 13.5 | 13.8 |
+| **None** | 14.2 | **14.5** |
+
+All 24 runs beat 12, so rephrasing stays. The gaps between the versions are too small to mean much. The version with no example was chosen because it can't give away an answer.
+
+## Answers
+
+From `uv run -m passenger_rights.evaluate_answers`, on the tuning questions with `gemma4:e2b`:
+
+| Check | Score |
+|---|---|
+| Cites the right sections | 14 of 16 |
+| Refuses what the rules don't cover | 4 of 4 |
+
+Earlier versions of the prompt scored between 11 and 15 on citations, and 3 or 4 on refusals.
+
+**A right citation is not a right answer.** Reading each answer against the rules found problems that the score counts as right:
+
+- Q01 gives the right amount, but quotes the four-hour threshold for international flights. For a domestic flight it is two hours.
+- Q08 leaves out the 24-hour deadline.
+- Q09 answers the question, then wrongly promises compensation for a late flight. That rule is about overbooking.
+
+These are misreadings by a small model that had the right rule in front of it. The next step is to compare it with a stronger one.

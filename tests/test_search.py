@@ -53,6 +53,12 @@ def test_reranking_reorders_every_piece():
     assert sorted(ranking) == [0, 1, 2]
 
 
+def test_rephrasing_adds_to_the_search():
+    assert SEARCH.combined("suitcase")[0] == 0
+    assert SEARCH.combined("suitcase dog")[0] == 1
+    assert sorted(SEARCH.reranked("suitcase", "dog")) == [0, 1, 2]
+
+
 def test_both_needs_must_be_found():
     filler = [Piece("9.9", "Other", "url", "Nothing here.")] * 5
     both = Question("Q", "tuning", "?", [{"1.1": "lost bag"}, {"1.3": "refunded"}])

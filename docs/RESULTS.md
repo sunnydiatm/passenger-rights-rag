@@ -30,6 +30,27 @@ From `uv run -m passenger_rights.evaluate`, on the 16 answerable tuning question
 | Q13, moved to economy | It needs two sections. The refund rule was found first by meaning search, but the downgrade is one line in a long list of definitions, so its piece is about many things at once. |
 | Q15, broken wheelchair | Meaning search had it 10th. Combining pushed it to 39th, so the reranker never saw it. Section 382.130, on mishandled wheelchairs, took the top places. |
 
-## What to try next
+## What was tried to improve it
 
-Q06 and Q15 point to the same fix: give the reranker the best of the meaning results directly, instead of only the combined list. Any change is to be judged on the tuning questions, before the held-back set is scored once.
+The first idea was that Q06 and Q15 failed because combining hid good meaning results from the reranker. That was wrong. Given those results directly, the reranker still left both proofs out of the top 5.
+
+Each row changes one thing from the design above. All scores are on the tuning questions.
+
+| Change | Proof in the top 5 |
+|---|---|
+| **The design above** | **12 of 16** |
+| Rerank the best 20 meaning results | 12 of 16 |
+| Rerank the best 10 of each search | 12 of 16 |
+| Rerank the best 20 of each search | 12 of 16 |
+| Smaller pieces, up to 120 words | 13 of 16 |
+| Smaller pieces, with each of the three changes above | 12 of 16 each |
+| A larger meaning model, `bge-base-en-v1.5` | 12 of 16 |
+| A different reranker, `jina-reranker-v1-turbo-en` | 11 of 16 |
+
+The design stays as it was. Smaller pieces found one more proof but had a lower rank score, 0.60 against 0.62, and picking the best of ten tries on 16 questions would mostly be picking luck.
+
+Keeping 10 pieces instead of 5 finds 13 of 16, and meaning search alone matches that without the reranker's wait.
+
+## What is left
+
+The remaining misses are mostly about wording: "basically free" against "zero fare ticket", "ceiling" against "limits to liability". The next thing to test is having a language model put the question into the rules' wording before the search. That needs OpenRouter, so it belongs to phase 4.

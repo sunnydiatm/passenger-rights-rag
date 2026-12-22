@@ -78,7 +78,7 @@ def test_scoring_needs_every_citation_or_a_refusal():
 def test_the_model_request(monkeypatch):
     monkeypatch.setenv("OPENROUTER_API_KEY", "test-key")
     monkeypatch.setenv("MODEL_NAME", "some/model")
-    monkeypatch.delenv("MODEL_URL", raising=False)
+    monkeypatch.setenv("MODEL_URL", "")
     sent = {}
 
     def post(url, **request):

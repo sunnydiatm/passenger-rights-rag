@@ -30,7 +30,8 @@ def test_an_answer_comes_with_citations_and_passages():
 
 
 @pytest.mark.parametrize(
-    ("status", "message"), [(429, "daily limit"), (500, "returned an error")]
+    ("status", "message"),
+    [(429, "daily limit"), (503, "is busy"), (500, "returned an error")],
 )
 def test_a_model_error_is_explained(status, message):
     def fail(*args, **options):

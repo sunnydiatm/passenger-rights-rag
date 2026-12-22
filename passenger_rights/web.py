@@ -47,7 +47,13 @@ def ask(body: Ask, request: Request) -> Answer:
         return answer(body.question, state.search, state.model)
     except httpx.HTTPStatusError as error:
         if error.response.status_code == httpx.codes.TOO_MANY_REQUESTS:
-            raise HTTPException(503, "The model's daily limit is used up.") from error
+            raise HTTPException(
+                503,
+                "The model's request limit is reached. Try again in a minute, "
+                "or tomorrow if it is the daily limit.",
+            ) from error
+        if error.response.status_code == httpx.codes.SERVICE_UNAVAILABLE:
+            raise HTTPException(503, "The model is busy. Try again soon.") from error
         raise HTTPException(503, "The model returned an error.") from error
     except httpx.TransportError as error:
         raise HTTPException(

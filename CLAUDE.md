@@ -29,10 +29,13 @@ Read `docs/PLAN.md` for the phases and what is still open, and `docs/RESULTS.md`
 
 ## The model
 
-`MODEL_NAME` and `MODEL_URL` in `.env` choose it. Without `MODEL_URL`, requests go to OpenRouter with `OPENROUTER_API_KEY`. `.env.example` shows both setups.
+`MODEL` in `.env` chooses it, as `provider:name`. `.env.example` shows each provider: `gemini` (needs `GEMINI_API_KEY`), `openrouter` (needs `OPENROUTER_API_KEY`) and `ollama` (needs Ollama running).
 
-- The local default is `gemma4:e2b`, and Ollama must be running.
-- To try another model for one run, set the variables in front of the command. An empty `MODEL_URL=` selects OpenRouter.
+- To try another model for one run, put it in front of the command: `MODEL=ollama:gemma4:e2b uv run -m passenger_rights.evaluate_answers`.
+- Without `MODEL`, the default is `ollama:gemma4:e2b`.
+- Don't use `gemini-3.5-flash`: Google sends its requests to 3.6, so the scores would carry the wrong name.
+- Google uses free-tier Gemini content to improve its products, so don't send personal details.
+- Scoring waits and tries again when a model is busy. The web page and `ask` don't.
 - OpenRouter's free models allow about 50 requests a day, and scoring the tuning answers takes about 40.
 - Replies are saved in `.cache/replies` for each model and prompt, so an interrupted scoring run carries on where it stopped. A rerun repeats saved replies, so it doesn't show how much a model varies.
 
@@ -40,4 +43,4 @@ Read `docs/PLAN.md` for the phases and what is still open, and `docs/RESULTS.md`
 
 - `main` has phases 1 to 3. `feature/answers` has phase 4, and `feature/web` builds on it with the web page. Neither has a pull request yet.
 - The local model still tells passengers some false things, so phase 4 isn't ready to merge.
-- Next: score one named, larger free model on OpenRouter on the tuning questions and read every answer. Then write the README, score the held-back questions once, and open the pull requests, answers first.
+- Next: score `gemini:gemini-3.8-flash` on the tuning questions and read every answer. Then write the README, score the held-back questions once, and open the pull requests, answers first.

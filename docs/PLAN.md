@@ -49,10 +49,10 @@ question -> keyword search + meaning search -> combine -> rerank -> model -> ans
 
 **Why before the search:** writing the questions first stops them from being shaped to suit it.
 
-- [ ] Each answerable question names the section or sections that answer it, with the sentence that proves it
-- [ ] Questions use a passenger's words, not the wording of the rules
-- [ ] Every part of the rules has at least one question
-- [ ] Half are for tuning. The other half are held back and scored once, at the end
+- [x] Each answerable question names the section or sections that answer it, with the sentence that proves it
+- [x] Questions use a passenger's words, not the wording of the rules
+- [x] Every part of the rules has at least one question
+- [x] Half are for tuning. The other half are held back and scored once, at the end
 - [ ] **You have reviewed the questions.** I draft them, and you should be able to defend each one
 
 ## Phase 3: Search, and how good it is

@@ -1,0 +1,16 @@
+[project]
+name = "passenger-rights-rag"
+version = "0.1.0"
+description = "Answers questions about US air passenger rights, with citations"
+requires-python = ">=3.12"
+dependencies = ["httpx>=0.28.1"]
+
+[dependency-groups]
+dev = ["pytest>=9.0", "ruff>=0.14"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "SIM", "UP"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

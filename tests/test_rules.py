@@ -5,6 +5,7 @@ from passenger_rights.rules import (
     Definition,
     Piece,
     add_definitions,
+    finish_sentences,
     load_definitions,
     load_pieces,
     load_sections,
@@ -79,3 +80,16 @@ def test_definitions_are_added_only_where_they_apply():
     added = Piece("1.1", "Definitions.", "url", both)
     assert add_definitions([rule], known) == [rule, added]
     assert add_definitions([rule, added], known) == [rule, added]
+
+
+def test_a_sentence_that_was_cut_short_is_finished():
+    pieces = [
+        Piece("1.1", "Refunds", "url", "You are paid if: (1) you say no; or"),
+        Piece("1.1", "Refunds", "url", "(2) you don't reply (U.S. flights). More."),
+        Piece("1.2", "Bags", "url", "A list with no end;"),
+        Piece("1.3", "Animals", "url", "Another section."),
+    ]
+    whole = "You are paid if: (1) you say no; or (2) you don't reply (U.S. flights)."
+    assert [p.text for p in finish_sentences([0, 2], pieces)] == [whole, pieces[2].text]
+    assert finish_sentences([0, 1], pieces) == pieces[:2]
+    assert finish_sentences([1, 3], pieces) == [pieces[1], pieces[3]]

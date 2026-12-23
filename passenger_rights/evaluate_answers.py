@@ -17,23 +17,34 @@ def is_right(question: Question, result: Answer) -> bool:
 
 
 def main() -> None:
-    """Print the scores, then every answer for a person to read."""
+    """Print the scores of each run, then every answer for a person to read."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--held-back", action="store_true", help="the final score")
-    split = "held_back" if parser.parse_args().held_back else "tuning"
+    parser.add_argument("--runs", type=int, default=1, help="times to ask each one")
+    options = parser.parse_args()
+    split = "held_back" if options.held_back else "tuning"
     questions = [q for q in load_questions() if q.split == split]
-    search, model = load_search(), cached(patient(ask_model))
-    results = [(q, answer(q.question, search, model)) for q in questions]
-    covered = [is_right(q, result) for q, result in results if q.needs]
-    refused = [is_right(q, result) for q, result in results if not q.needs]
+    search = load_search()
+    runs = []
+    for run in range(1, options.runs + 1):
+        model = cached(patient(ask_model), run)
+        runs.append([answer(q.question, search, model) for q in questions])
     print(f"{model_name()}, {split} questions\n")
-    print(f"Right citations: {sum(covered)} of {len(covered)}")
-    print(f"Right refusals: {sum(refused)} of {len(refused)}\n")
-    for q, result in results:
-        sections = ", ".join(piece.section for piece in result.citations) or "none"
-        mark = "right" if is_right(q, result) else "WRONG"
-        print(f"{q.id} {mark} ({result.status}, cites {sections}): {q.question}")
-        print(f"    {result.text}\n")
+    for run, results in enumerate(runs, 1):
+        scored = list(zip(questions, results, strict=True))
+        covered = [is_right(q, result) for q, result in scored if q.needs]
+        refused = [is_right(q, result) for q, result in scored if not q.needs]
+        print(f"Run {run}")
+        print(f"Right citations: {sum(covered)} of {len(covered)}")
+        print(f"Right refusals: {sum(refused)} of {len(refused)}\n")
+    for q, *results in zip(questions, *runs, strict=True):
+        print(f"{q.id}: {q.question}")
+        for result in results:
+            sections = ", ".join(piece.section for piece in result.citations) or "none"
+            mark = "right" if is_right(q, result) else "WRONG"
+            print(f"  {mark} ({result.status}, cites {sections})")
+            print(f"    {result.text}")
+        print()
 
 
 if __name__ == "__main__":

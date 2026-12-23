@@ -128,15 +128,19 @@ def patient(
     return ask
 
 
-def cached(model: Model) -> Model:
-    """Keep replies on disk, so a scoring run can stop and carry on later."""
+def cached(model: Model, run: int = 1) -> Model:
+    """Keep replies on disk, so a scoring run can stop and carry on later.
+
+    Each run has its own replies, so several runs show how much answers vary.
+    """
 
     def ask(
         instructions: str, message: str, as_json: bool = False, think: bool = True
     ) -> str:
         provider, name = chosen_model()
         thinking = (provider.thinking if think else None) or str(think)
-        text = "\n".join([name, thinking, instructions, message])
+        repeat = [f"run {run}"] if run > 1 else []
+        text = "\n".join([name, thinking, *repeat, instructions, message])
         key = hashlib.sha256(text.encode()).hexdigest()[:16]
         path = CACHE / "replies" / f"{key}.txt"
         if not path.exists():

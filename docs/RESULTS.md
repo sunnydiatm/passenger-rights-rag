@@ -1,6 +1,6 @@
 # Search results
 
-From `uv run -m passenger_rights.evaluate`, on the 16 answerable tuning questions. The held-back questions have not been scored. They are for the final result.
+From `uv run -m passenger_rights.evaluate`, on the 16 answerable tuning questions. The held-back questions were scored once, at the end. See [the final result](#the-final-result-held-back-questions).
 
 | Approach | Right section | Proof | Rank score | Time per question |
 |---|---|---|---|---|
@@ -138,3 +138,44 @@ All 20 tuning questions were then answered again: **16 of 16 citations and 4 of 
 - Q01, Q05 and Q09 open with "Yes" though the question isn't a yes or no question. The facts are right.
 
 Answers vary between runs, even at temperature 0, so one clean reading doesn't prove that a mistake is gone.
+
+## Fixing Q10, and asking everything three times
+
+The passage behind Q10 stopped at "(iii) A consumer does not respond to an offer of:", because the section was split there. The rest was in the next piece, ranked sixth. Now a passage that stops mid-sentence is finished from the next piece. This affects 37 of the 251 pieces and typically adds about 50 words.
+
+With `uv run -m passenger_rights.evaluate_answers --runs 3`, every tuning question was then reworded and answered three times:
+
+| | Run 1 | Run 2 | Run 3 |
+|---|---|---|---|
+| Proof given to the model | 16 of 16 | 16 of 16 | 13 of 16 |
+| Right citations | 16 of 16 | 16 of 16 | 14 of 16 |
+| Right refusals | 4 of 4 | 4 of 4 | 4 of 4 |
+
+- **Q10 is right in all three runs.**
+- **The rewording is now the weakest part.** In run 3, Q06 and Q13 were answered "not covered". Their rewordings led the search away from the rule, so the model never saw it.
+- Q11 left out the one-passenger case in run 3, and said the airline's duty begins as soon as it knows.
+- Q01 says in two runs that payment must be made the same day. § 250.8 allows 24 hours when the replacement flight leaves first.
+
+The design was fixed at this point, and the held-back questions were scored next.
+
+## The final result: held-back questions
+
+Scored once, on December 23, 2026, with `gemini-3.5-flash-lite` at commit `2b3980b`. Nothing was changed in response.
+
+| Check | Tuning, three runs | Held back, one run |
+|---|---|---|
+| Proof given to the model | 16, 16 and 13 of 16 | **13 of 16** |
+| Right citations | 16, 16 and 14 of 16 | **13 of 16** |
+| Right refusals | 4, 4 and 4 of 4 | **4 of 4** |
+
+**All three misses came from the search.** The model was not given the right rule, and answered "not covered" instead of making something up. But the rules do cover these questions, so that reply misleads the passenger:
+
+| Question | Rule it needed |
+|---|---|
+| Q17, told to leave a seat | § 250.7, on removing a passenger who has boarded |
+| Q20, where you can sue | § 253.10, on choice-of-forum clauses |
+| Q24, a flight landing four hours late | § 260.6 and its definition in § 260.2 |
+
+Reading the other 13 answers against the rules found one with a serious gap. Q25 promises a refund of the bag fee, but leaves out that the passenger must file a Mishandled Baggage Report first (§ 260.5). The other 12 match the rules.
+
+So 12 of the 16 answerable questions got an answer that is both cited and right. The tuning scores were a little optimistic, as expected. The search is the part to improve next, and that needs new test questions, because these have now been seen.

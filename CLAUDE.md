@@ -41,8 +41,10 @@ Read `docs/PLAN.md` for the phases and what is still open, and `docs/RESULTS.md`
 
 ## Where things stand (December 23, 2026)
 
-- `main` has phases 1 to 3. `feature/answers` has phase 4, and `feature/web` builds on it with the web page and the README. Each has a pull request for the user to review, answers first.
+- All five phases are merged into `main`. Start new work on a new branch from `main`.
+- `main` needs a pull request with one approval. Only a repository admin can merge without it. Never use that override unless the user asks for it on that pull request.
+- Still open: score the tuning answers with the current search and read them against the rules. It is the last unticked check in phase 4, and takes about 100 requests.
 - The user chose `gemini:gemini-3.5-flash-lite`, not `gemini-3.8-flash`.
 - First held-back set: 13 of 16 citations and 4 of 4 refusals. Second set, with the search that uses three rewordings: 21 of 24 and 5 of 6.
 - On the second set, the new search was not shown to beat the old one: 18 each on the 21 questions that could be compared.
-- The tuning answers haven't been scored with the new search. Gemini's free tier allows 15 requests a minute and 500 a day for Flash-Lite.
+- Gemini's free tier allows 15 requests a minute and 500 a day for Flash-Lite.

@@ -11,7 +11,7 @@ from fastembed import TextEmbedding
 from fastembed.rerank.cross_encoder import TextCrossEncoder
 from rank_bm25 import BM25Okapi
 
-from passenger_rights.rules import Piece, load_pieces
+from passenger_rights.rules import Definition, Piece, load_definitions, load_pieces
 
 CACHE = Path(__file__).parents[1] / ".cache"
 EMBEDDING_MODEL = "BAAI/bge-small-en-v1.5"
@@ -47,8 +47,15 @@ def combine(rankings: list[list[int]]) -> list[int]:
 class Search:
     """Every approach returns the positions of all pieces, best first."""
 
-    def __init__(self, pieces: list[Piece], embedder: Embedder, reranker: Reranker):
+    def __init__(
+        self,
+        pieces: list[Piece],
+        embedder: Embedder,
+        reranker: Reranker,
+        definitions: Iterable[Definition] = (),
+    ):
         self.pieces = pieces
+        self.definitions = list(definitions)
         self.texts = [f"{piece.title} {piece.text}" for piece in pieces]
         self.embedder = embedder
         self.reranker = reranker
@@ -111,4 +118,5 @@ def load_search() -> Search:
         load_pieces(),
         CachedEmbedder(TextEmbedding(EMBEDDING_MODEL, cache_dir=models)),
         TextCrossEncoder(RERANKING_MODEL, cache_dir=models),
+        load_definitions(),
     )

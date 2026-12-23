@@ -87,4 +87,29 @@ Earlier versions of the prompt scored between 11 and 15 on citations, and 3 or 4
 - Q08 leaves out the 24-hour deadline.
 - Q09 answers the question, then wrongly promises compensation for a late flight. That rule is about overbooking.
 
-These are misreadings by a small model that had the right rule in front of it. The next step is to compare it with a stronger one.
+These are misreadings by a small model that had the right rule in front of it, so it was compared with a stronger one.
+
+## A stronger model, and adding definitions
+
+`gemini-3.5-flash-lite` was scored on the same questions. It fixed all three problems above, but wrongly said the rules don't cover Q13, a downgrade from business to economy. The search had found the refund rule, but not the definition that counts a downgrade as a significant change.
+
+That definition is one line in a long list, so it ranks badly for any question. Now, when a passage uses a term that its part of the rules defines, the definition is added after the five passages. One-word terms such as "carrier" are left out, because they appear almost everywhere. This adds 30 to 860 words to a question. The search and the prompts did not change.
+
+| Model | Definitions | Right citations | Right refusals |
+|---|---|---|---|
+| `gemma4:e2b` | no | 14 of 16 | 4 of 4 |
+| `gemma4:e2b` | yes | 13 of 16 | 3 of 4 |
+| `gemini-3.5-flash-lite` | no | 15 of 16 | 4 of 4 |
+| `gemini-3.5-flash-lite` | **yes** | **16 of 16** | **4 of 4** |
+
+- **The proof now reaches the model for all 16 questions,** up from 15 with Flash-Lite's rephrasing. This part doesn't depend on how the model answers.
+- **The small model got worse.** With the same searches, it lost Q08, and it answered Q34, about a flight from Paris to Rome, with US overbooking amounts. It had the right rule for Q08 both times, so the extra text seems to distract it.
+- **Each score is one run,** and one question is about 6 points. Q13 is also the question that prompted the change, so its gain is expected. The held-back questions are the fair test.
+
+Reading the Flash-Lite answers with definitions against the rules found:
+
+- Q11 gives the right refund, then says the passenger's "obligation to notify" begins when they notice the failure. The rule says the airline's obligation to refund begins once it knows, which can be when the passenger reports it. Without definitions, the answer had a different error: it assumed the wifi was down for everyone.
+- Q10 promises a "cash refund". The rule says the original form of payment.
+- Q15 says the airline can handle a wheelchair's repair, but not that the passenger can choose their own vendor instead.
+
+The rest match the rules. `gemini-3.8-flash` could not be scored, because every request returned a "high demand" error or timed out.

@@ -16,7 +16,7 @@ Passengers say "bumped" and "suitcase". The rules say "denied boarding" and "bag
 
 1. A language model rewrites the question in the rules' wording.
 2. Keyword and meaning search run on both versions, and a reranker picks the best five passages.
-3. Definitions of the terms those passages use are added.
+3. Definitions of the terms those passages use are added, and sentences cut short are finished.
 4. The model answers from those passages only, or says the rules don't cover the question.
 5. Code rejects any answer that cites a section the model wasn't given.
 
@@ -24,28 +24,31 @@ Search runs on your computer. There is no vector database or RAG framework, beca
 
 ## Results
 
-On the 20 tuning questions, which were used to improve the design:
+The final test used 20 held-back questions, scored once with `gemini-3.5-flash-lite` after the design was fixed. The tuning questions were used to improve the design.
 
-| Search | Finds the proof in the top 5 |
+| Check | Held back | Tuning, three runs |
+|---|---|---|
+| Cites the right sections | **13 of 16** | 14 to 16 of 16 |
+| Refuses what isn't covered | **4 of 4** | 4 of 4 |
+
+All three misses came from the search. The model never saw the right rule, so it said "not covered" rather than guess.
+
+Rewriting the question helped the search most. On the tuning questions, it found the proof in the top five for:
+
+| Search | Proof found |
 |---|---|
 | Keyword | 7 of 16 |
 | Meaning | 10 of 16 |
 | Combined and reranked | 12 of 16 |
 | **With the question rewritten** | **15 of 16** |
 
-| Answers | Cites the right sections | Refuses what isn't covered |
-|---|---|---|
-| `gemma4:e2b`, on a laptop | 13 of 16 | 3 of 4 |
-| **`gemini-3.5-flash-lite`** | **16 of 16** | **4 of 4** |
-
-The rewritten search and the Gemini answers both use `gemini-3.5-flash-lite`. Another 20 held-back questions **have not been scored yet**. They will be scored once, at the end, as the fair test.
-
 [docs/RESULTS.md](docs/RESULTS.md) has every experiment, including the ones that didn't help.
 
 ## Limits
 
-- **A right citation isn't always a right answer.** Read against the rules, one of the 16 Gemini answers still misstates a rule, and a few have smaller wording problems.
-- **The test set is small.** One question moves a score by about 6 points, and each answer score is a single run.
+- **A right citation isn't always a right answer.** Read against the rules, 12 of the 13 cited held-back answers were right. One promised a bag fee refund without saying that you must file a baggage report first.
+- **"Not covered" can be wrong.** It can mean that the search missed the rule. The rewording varies, so the same question can get a different result.
+- **The test set is small.** One question moves a score by about 6 points, and the held-back score is a single run.
 - **The rules would fit in one large prompt.** Search sends less text and shows its sources, but it isn't strictly necessary at this size.
 - **US rules only, as of December 18, 2026.** Other countries' rules, airlines' own promises and later changes aren't covered.
 

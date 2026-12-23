@@ -41,9 +41,7 @@ Read `docs/PLAN.md` for the phases and what is still open, and `docs/RESULTS.md`
 
 ## Where things stand (December 23, 2026)
 
-- `main` has phases 1 to 3. `feature/answers` has phase 4, and `feature/web` builds on it with the web page. Neither has a pull request yet.
-- `gemini:gemini-3.5-flash-lite` is the best model so far: 16 of 16 citations and 4 of 4 refusals on the tuning questions. It answers with medium reasoning, which fixed Q11. Q10 now wrongly says the passenger must explicitly reject a credit, so phase 4 isn't ready to merge.
-- The added definitions helped Flash-Lite but made the local `gemma4:e2b` worse.
-- `README.md` is drafted. Its results need the held-back scores before it is finished.
-- The user chose to continue with Flash-Lite only, not `gemini-3.8-flash`.
-- Next: fix Q10 and read every answer again. Then score the held-back questions once, and open the pull requests, answers first.
+- `main` has phases 1 to 3. `feature/answers` has phase 4, and `feature/web` builds on it with the web page and the README. Each has a pull request for the user to review, answers first.
+- The user chose `gemini:gemini-3.5-flash-lite`, not `gemini-3.8-flash`.
+- The held-back questions were scored once, on December 23: 13 of 16 citations and 4 of 4 refusals. Don't score them again or tune on them.
+- The search is the weakest part. The question is reworded differently each time, and some rewordings miss the rule. Improving it needs new test questions.

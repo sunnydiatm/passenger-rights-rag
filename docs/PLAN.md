@@ -86,7 +86,7 @@ question -> keyword search + meaning search -> combine -> rerank -> model -> ans
 - [x] The page shows the question, the answer, its citations and the passages behind it
 - [x] One command starts it: `uv run -m passenger_rights.web`
 - [ ] The README explains the problem, the design, the results table and the limits in under two minutes of reading
-- [ ] The final held-back questions are scored and reported
+- [x] The final held-back questions are scored and reported
 
 ## Known limits
 

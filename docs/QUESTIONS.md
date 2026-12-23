@@ -95,7 +95,7 @@ several sections, any one of them is enough.
 
 - Not covered. That depends on the card's own insurance terms.
 
-## Held back
+## Held back, scored on December 23, 2026
 
 **Q17. I was already in my seat when they told me to get off for someone else. Can they do that?**
 
@@ -182,3 +182,264 @@ several sections, any one of them is enough.
 **Q40. What papers do I need to take my daughter to Mexico?**
 
 - Not covered. Entry documents are set by governments, not by these rules.
+
+## Second tuning set
+
+**Q41. A guy on my flight was drunk and shouting. Were they allowed to throw him off after he'd boarded?**
+
+- [§ 250.7](https://www.ecfr.gov/on/2026-12-18/title-14/section-250.7): "engaging in behavior that is obscene, disruptive, or otherwise unlawful"
+
+**Q42. I was bumped off a flight from Atlanta to Paris and will get there three hours late. What should I be paid?**
+
+- [§ 250.5](https://www.ecfr.gov/on/2026-12-18/title-14/section-250.5): "more than one hour but less than four hours after the planned arrival time"
+- [§ 250.9](https://www.ecfr.gov/on/2026-12-18/title-14/section-250.9): "more than one hour but less than four hours after the planned arrival time"
+
+**Q43. They bumped me, but my new flight lands only 40 minutes behind the old one. Any money for me?**
+
+- [§ 250.5](https://www.ecfr.gov/on/2026-12-18/title-14/section-250.5): "not later than one hour after the planned arrival time"
+- [§ 250.6](https://www.ecfr.gov/on/2026-12-18/title-14/section-250.6): "not later than 1 hour after the planned arrival time"
+- [§ 250.9](https://www.ecfr.gov/on/2026-12-18/title-14/section-250.9): "0 to 1 hour arrival delay: No compensation"
+
+**Q44. I turned up late to check in and my seat on a packed flight was gone. Am I still due money?**
+
+- [§ 250.6](https://www.ecfr.gov/on/2026-12-18/title-14/section-250.6): "does not comply fully with the carrier's contract of carriage"
+- [§ 250.9](https://www.ecfr.gov/on/2026-12-18/title-14/section-250.9): "you have not fully complied with the airline's ticketing, check-in and reconfirmation requirements"
+
+**Q45. Can the airline charge me a penalty it never told me about when I bought the ticket?**
+
+- [§ 253.7](https://www.ecfr.gov/on/2026-12-18/title-14/section-253.7): "unless the passenger receives conspicuous written notice"
+- [§ 253.4](https://www.ecfr.gov/on/2026-12-18/title-14/section-253.4): "shall not be bound by, any contract term incorporated by reference if notice of the term has not been provided"
+
+**Q46. My bag was three days late on a US trip and I had to buy clothes. Will the airline cover that?**
+
+- [§ 254.4](https://www.ecfr.gov/on/2026-12-18/title-14/section-254.4): "provable direct or consequential damages"
+- [§ 259.5](https://www.ecfr.gov/on/2026-12-18/title-14/section-259.5): "compensating passengers for reasonable expenses that result due to delay in delivery"
+
+**Q47. When I call to book, does the airline have to say if there's a cheaper price somewhere else?**
+
+- [§ 259.5](https://www.ecfr.gov/on/2026-12-18/title-14/section-259.5): "that the lowest fare offered by the carrier may be available elsewhere if that is the case"
+
+**Q48. How long can an overseas flight sit on the ground at JFK before they have to let us off?**
+
+- [§ 259.4](https://www.ecfr.gov/on/2026-12-18/title-14/section-259.4): "before the tarmac delay exceeds four hours in duration"
+
+**Q49. My suitcase didn't come out after a domestic flight. How fast should they try to get it to me?**
+
+- [§ 259.5](https://www.ecfr.gov/on/2026-12-18/title-14/section-259.5): "every reasonable effort to return mishandled baggage within 12 hours for domestic flights"
+
+**Q50. The airline's contract says no refunds ever, even if they cancel. Does that hold up?**
+
+- [§ 260.11](https://www.ecfr.gov/on/2026-12-18/title-14/section-260.11): "must not include terms or conditions in its contract of carriage inconsistent"
+- [§ 260.6](https://www.ecfr.gov/on/2026-12-18/title-14/section-260.6): "for any cancelled flight or significantly delayed or changed flight where the consumer chooses not to"
+
+**Q51. I never replied to the email offering me a voucher. Does silence mean I took it?**
+
+- [§ 260.7](https://www.ecfr.gov/on/2026-12-18/title-14/section-260.7): "unless the consumer affirmatively agrees to the alternative form of compensation"
+
+**Q52. My travel credit has blackout dates nobody mentioned. Should they have told me?**
+
+- [§ 260.8](https://www.ecfr.gov/on/2026-12-18/title-14/section-260.8): "any material restrictions, limitations, or conditions on travel credits"
+- [§ 259.5](https://www.ecfr.gov/on/2026-12-18/title-14/section-259.5): "Disclosing any material restrictions, conditions, or limitations on travel credits"
+
+**Q53. My bag came 20 hours after my 13-hour nonstop from Japan. Is that late enough to get the bag fee back?**
+
+- [§ 260.2](https://www.ecfr.gov/on/2026-12-18/title-14/section-260.2): "within 30 hours of the last flight segment's arrival for international itineraries"
+
+**Q54. I checked two bags at different prices and can't tell which one they lost. Which fee do I get back?**
+
+- [§ 260.5](https://www.ecfr.gov/on/2026-12-18/title-14/section-260.5): "carriers must refund the highest per bag fee or fees charged for the multiple bags"
+
+**Q55. I paid for my ticket with a debit card. How long can the refund take?**
+
+- [§ 260.2](https://www.ecfr.gov/on/2026-12-18/title-14/section-260.2): "within 20 calendar days after the earliest date the refund was requested"
+- [§ 259.3](https://www.ecfr.gov/on/2026-12-18/title-14/section-259.3): "within 20 calendar days after the earliest date the refund was requested"
+
+**Q56. What paperwork can they ask for before my guide dog flies?**
+
+- [§ 382.75](https://www.ecfr.gov/on/2026-12-18/title-14/section-382.75): "Service Animal Air Transportation Form"
+
+**Q57. They want my signature on a form saying it's not their fault if my wheelchair gets broken. Do I have to?**
+
+- [§ 382.35](https://www.ecfr.gov/on/2026-12-18/title-14/section-382.35): "must not require passengers with a disability to sign waivers of liability for damage to or loss of wheelchairs"
+
+**Q58. I need a seat where the armrest lifts up. Can the airline tell me which rows have those?**
+
+- [§ 382.41](https://www.ecfr.gov/on/2026-12-18/title-14/section-382.41): "The specific location of seats, if any, with movable armrests"
+
+**Q59. I use a wheelchair and like to fly by myself. Can they insist I bring somebody?**
+
+- [§ 382.29](https://www.ecfr.gov/on/2026-12-18/title-14/section-382.29): "you must not require that a passenger with a disability travel with another person"
+
+**Q60. Can I use my portable oxygen machine during the flight?**
+
+- [§ 382.133](https://www.ecfr.gov/on/2026-12-18/title-14/section-382.133): "must permit any individual with a disability to use in the passenger cabin during air transportation an electronic assistive device"
+
+**Q61. Is there a fee for the extra help I need because I'm disabled?**
+
+- [§ 382.31](https://www.ecfr.gov/on/2026-12-18/title-14/section-382.31): "impose charges for providing facilities, equipment, or services that this rule requires"
+
+**Q62. They took my power chair apart to load it. Who puts it back together?**
+
+- [§ 382.129](https://www.ecfr.gov/on/2026-12-18/title-14/section-382.129): "you must reassemble them and ensure their prompt return"
+
+**Q63. Is there anyone at the airport I can turn to when staff won't help with my disability?**
+
+- [§ 382.151](https://www.ecfr.gov/on/2026-12-18/title-14/section-382.151): "must make a CRO available at each airport you serve"
+
+**Q64. I'm blind. Can the crew quiz me to check I understood the safety talk?**
+
+- [§ 382.115](https://www.ecfr.gov/on/2026-12-18/title-14/section-382.115): "must not require any passenger with a disability to demonstrate that he or she has listened to"
+
+**Q65. Do I need a visa to change planes in Canada?**
+
+- Not covered. Immigration rules aren't part of these rules.
+
+**Q66. My London to Madrid flight was five hours late. What am I owed?**
+
+- Not covered. These rules cover flights to, from or within the US.
+
+**Q67. Can I vape in the toilet on the plane?**
+
+- Not covered. Smoking rules are in part 252, which isn't one of the saved parts.
+
+**Q68. Can they seat my toddler away from me?**
+
+- Not covered. The saved parts don't cover family seating.
+
+**Q69. The price dropped the day after I bought my ticket. Do I get the difference?**
+
+- Not covered. These rules don't cover price changes after a purchase.
+
+**Q70. Do I have to put my phone in airplane mode?**
+
+- Not covered. Rules on phones come from the FAA and FCC.
+
+## Second held-back set
+
+**Q71. Do they pick who gets bumped by who checked in last?**
+
+- [§ 250.3](https://www.ecfr.gov/on/2026-12-18/title-14/section-250.3): "A passenger's time of check-in"
+
+**Q72. I was bumped after paying extra for legroom. Does that charge come back to me?**
+
+- [§ 250.5](https://www.ecfr.gov/on/2026-12-18/title-14/section-250.5): "shall refund all unused ancillary fees for optional services"
+- [§ 260.4](https://www.ecfr.gov/on/2026-12-18/title-14/section-260.4): "because of flight cancellation, significant change, or oversale situation"
+
+**Q73. After bumping me they offered free flights instead of a check. Can I say no and take the money?**
+
+- [§ 250.5](https://www.ecfr.gov/on/2026-12-18/title-14/section-250.5): "the passenger may decline the transportation benefit and receive the cash/check payment"
+
+**Q74. I got bumped. Should they hand me anything on paper about my rights?**
+
+- [§ 250.9](https://www.ecfr.gov/on/2026-12-18/title-14/section-250.9): "a written statement explaining the terms, conditions, and limitations of denied boarding compensation"
+
+**Q75. The legal stuff behind my ticket makes no sense to me. Will someone at the counter explain it?**
+
+- [§ 253.6](https://www.ecfr.gov/on/2026-12-18/title-14/section-253.6): "a concise and immediate explanation of any terms"
+
+**Q76. My bag came back smashed after a domestic flight. Can the small print say they only pay $500?**
+
+- [§ 254.4](https://www.ecfr.gov/on/2026-12-18/title-14/section-254.4): "to an amount less than $4,700 for each passenger"
+- [§ 254.5](https://www.ecfr.gov/on/2026-12-18/title-14/section-254.5): "Federal rules require any limit on an airline's baggage liability to be at least $4,700 per passenger."
+
+**Q77. We're stuck on the runway and none of the toilets work. Is that allowed?**
+
+- [§ 259.4](https://www.ecfr.gov/on/2026-12-18/title-14/section-259.4): "must ensure operable lavatory facilities"
+
+**Q78. We've been sitting on the taxiway for ages and the crew has said nothing. When do they have to tell us what's going on?**
+
+- [§ 259.4](https://www.ecfr.gov/on/2026-12-18/title-14/section-259.4): "regarding the status of the delay when the tarmac delay exceeds 30 minutes"
+
+**Q79. Is there a short summary of my rights that airlines have to put online?**
+
+- [§ 259.9](https://www.ecfr.gov/on/2026-12-18/title-14/section-259.9): "available in a prominent location on its website"
+
+**Q80. My bag took two days to turn up but I never reported it. Can I still get the bag fee back?**
+
+- [§ 260.5](https://www.ecfr.gov/on/2026-12-18/title-14/section-260.5): "unless a passenger files a Mishandled Baggage Report (MBR)"
+
+**Q81. My Boston to Denver flight now leaves four hours earlier and I can't make it. Do I get my fare back?**
+
+- Need 1: [§ 260.2](https://www.ecfr.gov/on/2026-12-18/title-14/section-260.2): "three hours or more for domestic itineraries and six hours or more for international itineraries earlier"
+- Need 2: [§ 260.6](https://www.ecfr.gov/on/2026-12-18/title-14/section-260.6): "for any cancelled flight or significantly delayed or changed flight where the consumer chooses not to"
+
+**Q82. My flight to Tokyo will now land four hours late. Is that enough to cancel and get my fare back?**
+
+- [§ 260.2](https://www.ecfr.gov/on/2026-12-18/title-14/section-260.2): "three or more hours for domestic itineraries or six or more hours for international itineraries after the original scheduled arrival time"
+
+**Q83. My flight now leaves from a different airport across town. Can I ask for a refund?**
+
+- Need 1: [§ 260.2](https://www.ecfr.gov/on/2026-12-18/title-14/section-260.2): "depart from a different origination airport or arrive at a different destination airport"
+- Need 2: [§ 260.6](https://www.ecfr.gov/on/2026-12-18/title-14/section-260.6): "for any cancelled flight or significantly delayed or changed flight where the consumer chooses not to"
+
+**Q84. They swapped my nonstop for a trip with two stops. Can I get my money back?**
+
+- Need 1: [§ 260.2](https://www.ecfr.gov/on/2026-12-18/title-14/section-260.2): "travel on an itinerary with more connection points than that of the original itinerary"
+- Need 2: [§ 260.6](https://www.ecfr.gov/on/2026-12-18/title-14/section-260.6): "for any cancelled flight or significantly delayed or changed flight where the consumer chooses not to"
+
+**Q85. When they scrap my flight, do they have to tell me I can have my money back?**
+
+- [§ 260.9](https://www.ecfr.gov/on/2026-12-18/title-14/section-260.9): "of their right to receive a refund"
+- [§ 260.6](https://www.ecfr.gov/on/2026-12-18/title-14/section-260.6): "The consumer's right to a full refund under this section"
+- [§ 259.5](https://www.ecfr.gov/on/2026-12-18/title-14/section-259.5): "Disclosing that consumers are entitled to a refund"
+
+**Q86. I'm deaf. How will I know what the pilot is announcing about delays and connections?**
+
+- [§ 382.119](https://www.ecfr.gov/on/2026-12-18/title-14/section-382.119): "prompt access to the same information provided to other passengers"
+- [§ 382.111](https://www.ecfr.gov/on/2026-12-18/title-14/section-382.111): "prompt access to information the carrier provides to other passengers"
+
+**Q87. Can I check in on my phone if I'm flying with my guide dog?**
+
+- [§ 382.76](https://www.ecfr.gov/on/2026-12-18/title-14/section-382.76): "check-in physically at the airport, rather than using the online check-in"
+
+**Q88. I can walk a little but need a hand getting to the toilet mid-flight. Will the crew help?**
+
+- [§ 382.111](https://www.ecfr.gov/on/2026-12-18/title-14/section-382.111): "Assistance to a semi-ambulatory person in moving to and from the lavatory"
+
+**Q89. I've got a cold. Can they keep me off the plane?**
+
+- [§ 382.21](https://www.ecfr.gov/on/2026-12-18/title-14/section-382.21): "Someone with a cold would not pose a direct threat"
+
+**Q90. Their usual way of doing things doesn't work with my disability. Do they have to be flexible?**
+
+- [§ 382.13](https://www.ecfr.gov/on/2026-12-18/title-14/section-382.13): "must modify your policies, practices, and facilities when needed"
+
+**Q91. I complained at the airport about how they handled my disability. Will I get an answer in writing?**
+
+- [§ 382.153](https://www.ecfr.gov/on/2026-12-18/title-14/section-382.153): "must provide to the complainant a written statement"
+
+**Q92. Can an airline make up its own extra rules for assistance dogs?**
+
+- [§ 382.80](https://www.ecfr.gov/on/2026-12-18/title-14/section-382.80): "not permitted to establish additional restrictions on the transport of service animals"
+
+**Q93. I board early with my folding wheelchair and the closet is full of crew bags. Who wins?**
+
+- [§ 382.123](https://www.ecfr.gov/on/2026-12-18/title-14/section-382.123): "must move items that you or your personnel have placed in the priority stowage area"
+
+**Q94. My assistance dog growled at people by the gate. Could they refuse to take it?**
+
+- [§ 382.79](https://www.ecfr.gov/on/2026-12-18/title-14/section-382.79): "causes a significant disruption in the cabin or at an airport gate area"
+
+**Q95. How do I fix a typo in the name on my ticket?**
+
+- Not covered. Each airline sets its own rules for name changes.
+
+**Q96. Can I bring my cat in the cabin?**
+
+- Not covered. These rules cover service animals, not pets.
+
+**Q97. How heavy can my checked suitcase be?**
+
+- Not covered. Each airline sets its own weight limits.
+
+**Q98. I missed my cruise because the plane was late. Will the airline pay for it?**
+
+- Not covered. The saved parts don't make airlines pay for missed bookings.
+
+**Q99. Which airline is on time most often?**
+
+- Not covered. These rules don't rank airlines.
+
+**Q100. How early do I need to be at the airport?**
+
+- Not covered. Each airline sets its own check-in times.

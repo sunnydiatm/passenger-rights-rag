@@ -113,3 +113,28 @@ Reading the Flash-Lite answers with definitions against the rules found:
 - Q15 says the airline can handle a wheelchair's repair, but not that the passenger can choose their own vendor instead.
 
 The rest match the rules. `gemini-3.8-flash` could not be scored, because every request returned a "high demand" error or timed out.
+
+## Fixing Q11 with more reasoning
+
+Q11 depends on a rule with two cases. If a paid service fails for everyone, the airline's duty to refund begins when it knows. If it fails for one passenger, it begins once that passenger reports it and the airline confirms it. Flash-Lite kept guessing which case applied, or described the airline's duty as the passenger's.
+
+Two fixes were tried, with fresh answers to Q11 each time:
+
+| Prompt | Reasoning | Q11 answers without that mistake |
+|---|---|---|
+| Unchanged | default | 0 of 2 |
+| Told to keep duties with whoever has them | default | 0 of 3 |
+| **Unchanged** | **medium** | **3 of 3** |
+| Told to keep duties with whoever has them | medium | 3 of 3 |
+| Told to keep duties with whoever has them | high | 3 of 3 |
+
+The extra instruction added nothing once the model reasoned more, so the prompt stays as it was. Gemini now answers with medium reasoning. Test answers took about 5 to 11 seconds. Ollama and OpenRouter are unchanged.
+
+All 20 tuning questions were then answered again: **16 of 16 citations and 4 of 4 refusals.** Reading them against the rules found:
+
+- Q11 is right, and explains both cases.
+- Q10 no longer says "cash refund", but now says the passenger "must explicitly reject" the credit. That is wrong: under § 260.6, not responding by the scheduled departure date also leads to a refund.
+- Q15 now says the airline must pay for repair or replacement, but still not that the passenger can choose the vendor.
+- Q01, Q05 and Q09 open with "Yes" though the question isn't a yes or no question. The facts are right.
+
+Answers vary between runs, even at temperature 0, so one clean reading doesn't prove that a mistake is gone.

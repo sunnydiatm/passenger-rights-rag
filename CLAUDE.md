@@ -45,4 +45,5 @@ Read `docs/PLAN.md` for the phases and what is still open, and `docs/RESULTS.md`
 - `gemini:gemini-3.5-flash-lite` is the best model so far: 16 of 16 citations and 4 of 4 refusals on the tuning questions. It answers with medium reasoning, which fixed Q11. Q10 now wrongly says the passenger must explicitly reject a credit, so phase 4 isn't ready to merge.
 - The added definitions helped Flash-Lite but made the local `gemma4:e2b` worse.
 - `README.md` is drafted. Its results need the held-back scores before it is finished.
-- Next: score `gemini:gemini-3.8-flash` when it stops returning "high demand" errors, and read every answer. Then score the held-back questions once, and open the pull requests, answers first.
+- The user chose to continue with Flash-Lite only, not `gemini-3.8-flash`.
+- Next: fix Q10 and read every answer again. Then score the held-back questions once, and open the pull requests, answers first.

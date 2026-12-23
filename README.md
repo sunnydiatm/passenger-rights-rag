@@ -44,7 +44,7 @@ The rewritten search and the Gemini answers both use `gemini-3.5-flash-lite`. An
 
 ## Limits
 
-- **A right citation isn't always a right answer.** Read against the rules, one of the 16 Gemini answers still misstates a rule, and two have smaller wording problems.
+- **A right citation isn't always a right answer.** Read against the rules, one of the 16 Gemini answers still misstates a rule, and a few have smaller wording problems.
 - **The test set is small.** One question moves a score by about 6 points, and each answer score is a single run.
 - **The rules would fit in one large prompt.** Search sends less text and shows its sources, but it isn't strictly necessary at this size.
 - **US rules only, as of December 18, 2026.** Other countries' rules, airlines' own promises and later changes aren't covered.

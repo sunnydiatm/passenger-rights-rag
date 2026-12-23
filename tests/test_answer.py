@@ -60,7 +60,13 @@ def test_rephrasing_is_quick_and_tidy():
     def stub(instructions, message, as_json=False, think=True):
         return f" {message} baggage {think}\n"
 
-    assert rephrase("My suitcase?", stub) == "My suitcase? baggage False"
+    assert rephrase("My suitcase?", stub) == ["My suitcase? baggage False"]
+
+
+def test_rewordings_are_read_one_per_line():
+    text = "1. Lost baggage?\n\n- 14 days late?\n* Damaged baggage?\nA fourth?"
+    found = rephrase("My suitcase?", lambda *args, **options: text)
+    assert found == ["Lost baggage?", "14 days late?", "Damaged baggage?"]
 
 
 def test_scoring_needs_every_citation_or_a_refusal():

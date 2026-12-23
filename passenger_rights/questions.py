@@ -9,6 +9,12 @@ from passenger_rights.rules import load_sections
 ROOT = Path(__file__).parents[1]
 QUESTIONS = ROOT / "data" / "questions.json"
 REVIEW = ROOT / "docs" / "QUESTIONS.md"
+SPLITS = {
+    "tuning": "Tuning",
+    "held_back": "Held back, scored on December 23, 2026",
+    "tuning_2": "Second tuning set",
+    "held_back_2": "Second held-back set",
+}
 INTRO = """# The test questions
 
 Made from `data/questions.json` by `uv run -m passenger_rights.questions`.
@@ -38,7 +44,7 @@ def review_page() -> str:
     """Write every question with its proof, for a person to check."""
     urls = {section.number: section.url for section in load_sections()}
     lines = [INTRO]
-    for split, heading in [("tuning", "Tuning"), ("held_back", "Held back")]:
+    for split, heading in SPLITS.items():
         lines.append(f"## {heading}\n")
         for question in [q for q in load_questions() if q.split == split]:
             lines.append(f"**{question.id}. {question.question}**\n")

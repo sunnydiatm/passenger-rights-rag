@@ -1,6 +1,6 @@
 # Search results
 
-From `uv run -m passenger_rights.evaluate`, on the 16 answerable tuning questions. The held-back questions were scored once, at the end. See [the final result](#the-final-result-held-back-questions).
+From `uv run -m passenger_rights.evaluate`, on the 16 answerable tuning questions. The held-back questions were scored once, at the end. See [the first held-back result](#the-first-held-back-result), and [the second](#the-second-held-back-result) for the current search.
 
 | Approach | Right section | Proof | Rank score | Time per question |
 |---|---|---|---|---|
@@ -158,7 +158,7 @@ With `uv run -m passenger_rights.evaluate_answers --runs 3`, every tuning questi
 
 The design was fixed at this point, and the held-back questions were scored next.
 
-## The final result: held-back questions
+## The first held-back result
 
 Scored once, on December 23, 2026, with `gemini-3.5-flash-lite` at commit `2b3980b`. Nothing was changed in response.
 
@@ -179,3 +179,39 @@ Scored once, on December 23, 2026, with `gemini-3.5-flash-lite` at commit `2b398
 Reading the other 13 answers against the rules found one with a serious gap. Q25 promises a refund of the bag fee, but leaves out that the passenger must file a Mishandled Baggage Report first (§ 260.5). The other 12 match the rules.
 
 So 12 of the 16 answerable questions got an answer that is both cited and right. The tuning scores were a little optimistic, as expected. The search is the part to improve next, and that needs new test questions, because these have now been seen.
+
+## Improving the search, with new questions
+
+The first held-back questions had been used, so 60 new ones were written and committed (`6820a07`) before any change to the search. Half are for tuning and half are held back, and each half has 24 the rules answer and 6 they don't. The disability rules were drawn at random, and the split was random within each topic. The same author wrote the questions and the search, after seeing the first misses, so they aren't fully independent.
+
+Rewordings often named the wrong part of the rules. So the new prompt asks for three versions with no rule numbers. Ten designs were compared on the 40 answerable tuning questions, old and new, with two sets of rewordings each. The main ones, by how often the proof reached the model:
+
+| Search | Set 1 | Set 2 | Total |
+|---|---|---|---|
+| One rewording, joined to the question (the old search) | 37 | 36 | 73 of 80 |
+| One rewording, scored separately, best variant | 38 | 38 | 76 of 80 |
+| Three rewordings, joined | 36 | 33 | 69 of 80 |
+| **Three rewordings, scored separately and averaged** | **40** | **38** | **78 of 80** |
+
+## The second held-back result
+
+Scored once, on December 23, 2026, with `gemini-3.5-flash-lite` at commit `fc47d71`. Nothing was changed in response.
+
+| Check | Second held-back set |
+|---|---|
+| Proof given to the model | 21 of 24 |
+| Right citations | **21 of 24** |
+| Right refusals | **5 of 6** |
+
+**The new search was not shown to be better.** The old search was run on the same questions, but Gemini's limit of 500 requests a day stopped it after 21 of the 24 rewordings. On those 21, each search gave the model the proof for 18, and each found two that the other missed. The gain on the tuning questions didn't carry over. The new search found the last three, so over all 24 it did at least as well.
+
+The higher score than the first held-back set (13 of 16) can't be credited to the search either, because the questions are different.
+
+Reading the answers against the rules:
+
+- All 21 cited answers match the rules.
+- Q72 and Q75 were wrongly answered "not covered", because the search missed the rule.
+- **Q91 is wrong.** It says a spoken disability complaint at the airport needs no written reply. § 382.153 requires one from the airline's complaints official.
+- **Q96 should have been refused.** Asked about a pet cat, it says that cats can't travel as service animals. That is true, but it reads as a ban on pets, which these rules don't cover.
+
+The same daily limit meant that the answers to the tuning questions were not scored again with the new search.

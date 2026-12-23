@@ -7,7 +7,7 @@ from dataclasses import dataclass
 
 from passenger_rights.answer import rephrase
 from passenger_rights.model import ask_model, cached, patient
-from passenger_rights.questions import Question, load_questions
+from passenger_rights.questions import SPLITS, Question, load_questions
 from passenger_rights.rules import Piece
 from passenger_rights.search import load_search
 
@@ -45,12 +45,12 @@ def score(question: Question, ranked: list[Piece]) -> Score:
 def main() -> None:
     """Print the results table and the questions each approach misses."""
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--held-back", action="store_true", help="the final score")
+    parser.add_argument("--split", choices=SPLITS, default="tuning")
     parser.add_argument(
         "--rephrase", action="store_true", help="also try a model's rewording"
     )
     options = parser.parse_args()
-    split = "held_back" if options.held_back else "tuning"
+    split = options.split
     questions = [q for q in load_questions() if q.split == split and q.needs]
     search = load_search()
     approaches: dict[str, Callable[[str], list[int]]] = {

@@ -4,7 +4,7 @@ import argparse
 
 from passenger_rights.answer import Answer, answer
 from passenger_rights.model import ask_model, cached, model_name, patient
-from passenger_rights.questions import Question, load_questions
+from passenger_rights.questions import SPLITS, Question, load_questions
 from passenger_rights.search import load_search
 
 
@@ -19,10 +19,10 @@ def is_right(question: Question, result: Answer) -> bool:
 def main() -> None:
     """Print the scores of each run, then every answer for a person to read."""
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--held-back", action="store_true", help="the final score")
+    parser.add_argument("--split", choices=SPLITS, default="tuning")
     parser.add_argument("--runs", type=int, default=1, help="times to ask each one")
     options = parser.parse_args()
-    split = "held_back" if options.held_back else "tuning"
+    split = options.split
     questions = [q for q in load_questions() if q.split == split]
     search = load_search()
     runs = []

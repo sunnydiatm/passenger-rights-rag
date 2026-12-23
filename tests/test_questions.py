@@ -1,7 +1,7 @@
 import re
 from collections import Counter
 
-from passenger_rights.questions import REVIEW, load_questions, review_page
+from passenger_rights.questions import REVIEW, SPLITS, load_questions, review_page
 from passenger_rights.rules import PARTS, load_sections
 
 QUESTIONS = load_questions()
@@ -15,8 +15,12 @@ def test_the_split_is_even():
         ("tuning", False): 4,
         ("held_back", True): 16,
         ("held_back", False): 4,
+        ("tuning_2", True): 24,
+        ("tuning_2", False): 6,
+        ("held_back_2", True): 24,
+        ("held_back_2", False): 6,
     }
-    assert len({q.id for q in QUESTIONS}) == 40
+    assert len({q.id for q in QUESTIONS}) == 100
 
 
 def test_every_proof_is_in_the_section_it_names():
@@ -30,8 +34,8 @@ def test_each_question_has_a_proof_or_a_reason():
     assert all(bool(q.needs) != bool(q.why_not) for q in QUESTIONS)
 
 
-def test_both_halves_cover_every_part():
-    for split in ["tuning", "held_back"]:
+def test_every_set_covers_every_part():
+    for split in SPLITS:
         found = {
             section.split(".")[0]
             for q in QUESTIONS

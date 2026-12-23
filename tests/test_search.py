@@ -56,7 +56,7 @@ def test_reranking_reorders_every_piece():
 def test_rephrasing_adds_to_the_search():
     assert SEARCH.combined("suitcase")[0] == 0
     assert SEARCH.combined("suitcase dog")[0] == 1
-    assert sorted(SEARCH.reranked("suitcase", "dog")) == [0, 1, 2]
+    assert sorted(SEARCH.reranked("suitcase", ["dog"])) == [0, 1, 2]
 
 
 def test_both_needs_must_be_found():
@@ -83,3 +83,13 @@ def test_every_proof_sits_inside_one_piece():
         for need in question.needs:
             for section, quote in need.items():
                 assert any(p.section == section and quote in p.text for p in pieces)
+
+
+def test_every_wording_counts_when_reranking():
+    class SharedWords:
+        def rerank(self, query, documents):
+            return [float(query in text) for text in documents]
+
+    search = Search(PIECES, StubEmbedder(), SharedWords())
+    assert search.reranked("dog")[0] == 1
+    assert search.reranked("dog", ["refunded", "refunded"])[0] == 2

@@ -31,6 +31,7 @@ question -> keyword search + meaning search -> combine -> rerank -> model -> ans
 3. **No vector database.** A few hundred pieces fit in memory, and a plain array searches them instantly. A database would earn its place with far more text.
 4. **No RAG framework.** The pipeline is short, and you can explain every line of it.
 5. **Rephrasing and answers use a language model**, set by `MODEL` as `provider:name`. It can be on Gemini or OpenRouter, or on this computer with Ollama for no cost.
+6. **Definitions follow the rules that use them.** When a passage uses a term that its part of the rules defines, the definition is added for the model to read. This helped the stronger model and hurt the small local one, as `docs/RESULTS.md` shows.
 
 ## Phase 1: The rules
 

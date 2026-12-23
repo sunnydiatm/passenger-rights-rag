@@ -30,7 +30,8 @@ question -> keyword search + meaning search -> combine -> rerank -> model -> ans
 2. **Search runs on this computer.** Small open models handle meaning search and reranking (`BAAI/bge-small-en-v1.5` and `ms-marco-MiniLM-L-6-v2`). They cost nothing and work without an account.
 3. **No vector database.** A few hundred pieces fit in memory, and a plain array searches them instantly. A database would earn its place with far more text.
 4. **No RAG framework.** The pipeline is short, and you can explain every line of it.
-5. **Only the written answer uses a hosted model**, through OpenRouter and `MODEL_NAME`, as in UnderCover.
+5. **Rephrasing and answers use a language model**, set by `MODEL` as `provider:name`. It can be on Gemini or OpenRouter, or on this computer with Ollama for no cost.
+6. **Definitions follow the rules that use them.** When a passage uses a term that its part of the rules defines, the definition is added for the model to read. This helped the stronger model and hurt the small local one, as `docs/RESULTS.md` shows.
 
 ## Phase 1: The rules
 
@@ -70,12 +71,13 @@ question -> keyword search + meaning search -> combine -> rerank -> model -> ans
 
 **Builds:** the written answers, and the refusal when the rules don't cover a question.
 
-**Needs:** OpenRouter, so it waits for the free allowance or credits.
+**Needs:** a language model, on Gemini, on OpenRouter or on this computer with Ollama.
 
-- [ ] Rewriting the question in the rules' wording before the search is scored on the tuning questions, and kept only if it clearly helps
-- [ ] Every answer cites at least one section, and code rejects a citation to a section the search didn't find
-- [ ] With a stub model, tests cover an answer, a refusal and a made-up citation
-- [ ] With a real model, the 40 questions are scored on correct citations and on refusing the 8 that have no answer
+- [x] Rewriting the question in the rules' wording before the search is scored on the tuning questions, and kept only if it clearly helps
+- [x] Every answer cites at least one section, and code rejects a citation to a section the search didn't find
+- [x] With a stub model, tests cover an answer, a refusal and a made-up citation
+- [x] With a real model, the 20 tuning questions are scored on correct citations and on refusing the 4 that have no answer. The held-back 20 are scored once, in phase 5
+- [ ] Every tuning answer is read against the rules, and none tells the passenger something false
 
 ## Phase 5: The demo
 
@@ -98,4 +100,4 @@ question -> keyword search + meaning search -> combine -> rerank -> model -> ans
 - Python with uv, in its own git repository. Each phase ends with a commit.
 - Work happens on a feature branch, such as `feature/search`. Nothing is pushed straight to `main`: a branch is merged through a pull request once it works and you have approved it.
 - The first run of phase 3 downloads the two search models.
-- Phase 4 needs `OPENROUTER_API_KEY` in this project's own `.env`, which git will ignore.
+- Phase 4 needs `GEMINI_API_KEY` or `OPENROUTER_API_KEY`, unless it uses Ollama, in this project's own `.env`, which git will ignore.

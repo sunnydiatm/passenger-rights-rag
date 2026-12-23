@@ -2,15 +2,19 @@
 
 import re
 import xml.etree.ElementTree as ET
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 
 RULES = Path(__file__).parents[1] / "data" / "rules"
 AS_OF = "2026-12-18"
+DEFINITIONS = {"250.1", "253.3", "254.3", "259.3", "260.2", "382.3"}
 PARTS = ["250", "253", "254", "259", "260", "382"]
 MAX_WORDS = 250
 # Amendment history and approval numbers are not part of the rule itself.
 NOT_RULES = {"HEAD", "CITA", "APPRO"}
+# A full stop that ends a sentence, and not one inside "U.S." or "e.g.,".
+SENTENCE_END = re.compile(r"(?<=[a-z0-9)”])\.[”)*]*(?=\s+[A-Z(“*]|$)")
+FINISHED = re.compile(r"\.[”)*]*$")
 
 
 @dataclass(frozen=True)
@@ -34,6 +38,12 @@ class Piece:
     title: str
     url: str
     text: str
+
+
+@dataclass(frozen=True)
+class Definition:
+    terms: tuple[str, ...]
+    piece: Piece
 
 
 def clean(element: ET.Element) -> str:
@@ -83,3 +93,77 @@ def split(section: Section) -> list[Piece]:
 def load_pieces() -> list[Piece]:
     """Split every section into pieces."""
     return [piece for section in load_sections() for piece in split(section)]
+
+
+def finish_sentences(ranking: list[int], pieces: list[Piece]) -> list[Piece]:
+    """Return the ranked pieces, finishing any sentence that a split cut short.
+
+    Lists are often split, and a rule can mean something else without its last item.
+    """
+    finished = []
+    for index in ranking:
+        piece = pieces[index]
+        after = pieces[index + 1] if index + 1 < len(pieces) else None
+        cut = after and after.section == piece.section and index + 1 not in ranking
+        if cut and not FINISHED.search(piece.text):
+            end = SENTENCE_END.search(after.text)
+            rest = after.text[: end.end()] if end else after.text
+            piece = replace(piece, text=f"{piece.text} {rest}")
+        finished.append(piece)
+    return finished
+
+
+def defined_terms(paragraph: ET.Element) -> tuple[str, ...]:
+    """Return the terms a paragraph defines, which the rules put in italics."""
+    before, means, _ = clean(paragraph).partition(" mean")
+    terms = [clean(e) for e in paragraph.iter("I")]
+    if not means or not terms or not before.startswith(terms[0]):
+        return ()
+    return tuple(term for term in terms if term in before)
+
+
+def load_definitions() -> list[Definition]:
+    """Read each defined term with its meaning, including any numbered list.
+
+    One-word terms, such as "carrier" and "safe", are left out: they appear in
+    almost every rule, so they would add text without explaining much.
+    """
+    found: list[tuple[tuple[str, ...], Section]] = []
+    for part in PARTS:
+        for element in ET.parse(RULES / f"{part}.xml").iter("DIV8"):
+            number = element.attrib["N"]
+            if number not in DEFINITIONS:
+                continue
+            title = clean(element.find("HEAD")).removeprefix(f"§ {number}").strip()
+            started = False
+            for paragraph in element.iter("P"):
+                if terms := defined_terms(paragraph):
+                    found.append((terms, Section(number, title, [])))
+                    started = True
+                if started:
+                    found[-1][1].paragraphs.append(clean(paragraph))
+    return [
+        Definition(phrases, Piece(s.number, s.title, s.url, s.text))
+        for terms, s in found
+        if (phrases := tuple(term for term in terms if " " in term))
+    ]
+
+
+def add_definitions(passages: list[Piece], known: list[Definition]) -> list[Piece]:
+    """Add the meaning of every defined term that the passages use.
+
+    A term only has its meaning within its own part of the rules.
+    """
+    added: dict[str, list[Piece]] = {}
+    for definition in known:
+        piece = definition.piece
+        part = piece.section.split(".")[0]
+        texts = [p.text for p in passages if p.section.split(".")[0] == part]
+        terms = "|".join(re.escape(term) for term in definition.terms)
+        used = any(re.search(rf"\b({terms})s?\b", t, re.IGNORECASE) for t in texts)
+        if used and not any(piece.text in text for text in texts):
+            added.setdefault(piece.section, []).append(piece)
+    return passages + [
+        Piece(section, group[0].title, group[0].url, " ".join(p.text for p in group))
+        for section, group in added.items()
+    ]

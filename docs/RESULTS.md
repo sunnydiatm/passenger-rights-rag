@@ -1,6 +1,6 @@
 # Search results
 
-From `uv run -m passenger_rights.evaluate`, on the 16 answerable tuning questions. The held-back questions have not been scored. They are for the final result.
+From `uv run -m passenger_rights.evaluate`, on the 16 answerable tuning questions. The held-back questions were scored once, at the end. See [the first held-back result](#the-first-held-back-result), and [the second](#the-second-held-back-result) for the current search.
 
 | Approach | Right section | Proof | Rank score | Time per question |
 |---|---|---|---|---|
@@ -51,6 +51,167 @@ The design stays as it was. Smaller pieces found one more proof but had a lower 
 
 Keeping 10 pieces instead of 5 finds 13 of 16, and meaning search alone matches that without the reranker's wait.
 
-## What is left
+## Rephrasing the question
 
-The remaining misses are mostly about wording: "basically free" against "zero fare ticket", "ceiling" against "limits to liability". The next thing to test is having a language model put the question into the rules' wording before the search. That needs OpenRouter, so it belongs to phase 4.
+The remaining misses were mostly about wording: "basically free" against "zero fare ticket". So a language model now puts the question into the rules' wording, and both versions are searched. From `uv run -m passenger_rights.evaluate --rephrase`, with `gemma4:e2b` running on a laptop:
+
+| Approach | Proof | Rank score | Time per question |
+|---|---|---|---|
+| Combined and reranked | 12 of 16 | 0.62 | 318 ms |
+| Reranked, question rephrased | 15 of 16 | 0.71 | 716 ms |
+
+**The first result was not trustworthy.** One run scored 15, but the prompt's example, "baggage" for a suitcase, came from a test question. With a neutral example, one run scored 11. So three versions of the prompt were run four times each, with the model's thinking turned off:
+
+| Example in the prompt | Rephrased only, average | Both versions searched, average |
+|---|---|---|
+| Suitcase | 13.8 | 13.2 |
+| Neutral | 13.5 | 13.8 |
+| **None** | 14.2 | **14.5** |
+
+All 24 runs beat 12, so rephrasing stays. The gaps between the versions are too small to mean much. The version with no example was chosen because it can't give away an answer.
+
+## Answers
+
+From `uv run -m passenger_rights.evaluate_answers`, on the tuning questions with `gemma4:e2b`:
+
+| Check | Score |
+|---|---|
+| Cites the right sections | 14 of 16 |
+| Refuses what the rules don't cover | 4 of 4 |
+
+Earlier versions of the prompt scored between 11 and 15 on citations, and 3 or 4 on refusals.
+
+**A right citation is not a right answer.** Reading each answer against the rules found problems that the score counts as right:
+
+- Q01 gives the right amount, but quotes the four-hour threshold for international flights. For a domestic flight it is two hours.
+- Q08 leaves out the 24-hour deadline.
+- Q09 answers the question, then wrongly promises compensation for a late flight. That rule is about overbooking.
+
+These are misreadings by a small model that had the right rule in front of it, so it was compared with a stronger one.
+
+## A stronger model, and adding definitions
+
+`gemini-3.5-flash-lite` was scored on the same questions. It fixed all three problems above, but wrongly said the rules don't cover Q13, a downgrade from business to economy. The search had found the refund rule, but not the definition that counts a downgrade as a significant change.
+
+That definition is one line in a long list, so it ranks badly for any question. Now, when a passage uses a term that its part of the rules defines, the definition is added after the five passages. One-word terms such as "carrier" are left out, because they appear almost everywhere. This adds 30 to 860 words to a question. The search and the prompts did not change.
+
+| Model | Definitions | Right citations | Right refusals |
+|---|---|---|---|
+| `gemma4:e2b` | no | 14 of 16 | 4 of 4 |
+| `gemma4:e2b` | yes | 13 of 16 | 3 of 4 |
+| `gemini-3.5-flash-lite` | no | 15 of 16 | 4 of 4 |
+| `gemini-3.5-flash-lite` | **yes** | **16 of 16** | **4 of 4** |
+
+- **The proof now reaches the model for all 16 questions,** up from 15 with Flash-Lite's rephrasing. This part doesn't depend on how the model answers.
+- **The small model got worse.** With the same searches, it lost Q08, and it answered Q34, about a flight from Paris to Rome, with US overbooking amounts. It had the right rule for Q08 both times, so the extra text seems to distract it.
+- **Each score is one run,** and one question is about 6 points. Q13 is also the question that prompted the change, so its gain is expected. The held-back questions are the fair test.
+
+Reading the Flash-Lite answers with definitions against the rules found:
+
+- Q11 gives the right refund, then says the passenger's "obligation to notify" begins when they notice the failure. The rule says the airline's obligation to refund begins once it knows, which can be when the passenger reports it. Without definitions, the answer had a different error: it assumed the wifi was down for everyone.
+- Q10 promises a "cash refund". The rule says the original form of payment.
+- Q15 says the airline can handle a wheelchair's repair, but not that the passenger can choose their own vendor instead.
+
+The rest match the rules. `gemini-3.8-flash` could not be scored, because every request returned a "high demand" error or timed out.
+
+## Fixing Q11 with more reasoning
+
+Q11 depends on a rule with two cases. If a paid service fails for everyone, the airline's duty to refund begins when it knows. If it fails for one passenger, it begins once that passenger reports it and the airline confirms it. Flash-Lite kept guessing which case applied, or described the airline's duty as the passenger's.
+
+Two fixes were tried, with fresh answers to Q11 each time:
+
+| Prompt | Reasoning | Q11 answers without that mistake |
+|---|---|---|
+| Unchanged | default | 0 of 2 |
+| Told to keep duties with whoever has them | default | 0 of 3 |
+| **Unchanged** | **medium** | **3 of 3** |
+| Told to keep duties with whoever has them | medium | 3 of 3 |
+| Told to keep duties with whoever has them | high | 3 of 3 |
+
+The extra instruction added nothing once the model reasoned more, so the prompt stays as it was. Gemini now answers with medium reasoning. Test answers took about 5 to 11 seconds. Ollama and OpenRouter are unchanged.
+
+All 20 tuning questions were then answered again: **16 of 16 citations and 4 of 4 refusals.** Reading them against the rules found:
+
+- Q11 is right, and explains both cases.
+- Q10 no longer says "cash refund", but now says the passenger "must explicitly reject" the credit. That is wrong: under § 260.6, not responding by the scheduled departure date also leads to a refund.
+- Q15 now says the airline must pay for repair or replacement, but still not that the passenger can choose the vendor.
+- Q01, Q05 and Q09 open with "Yes" though the question isn't a yes or no question. The facts are right.
+
+Answers vary between runs, even at temperature 0, so one clean reading doesn't prove that a mistake is gone.
+
+## Fixing Q10, and asking everything three times
+
+The passage behind Q10 stopped at "(iii) A consumer does not respond to an offer of:", because the section was split there. The rest was in the next piece, ranked sixth. Now a passage that stops mid-sentence is finished from the next piece. This affects 37 of the 251 pieces and typically adds about 50 words.
+
+With `uv run -m passenger_rights.evaluate_answers --runs 3`, every tuning question was then reworded and answered three times:
+
+| | Run 1 | Run 2 | Run 3 |
+|---|---|---|---|
+| Proof given to the model | 16 of 16 | 16 of 16 | 13 of 16 |
+| Right citations | 16 of 16 | 16 of 16 | 14 of 16 |
+| Right refusals | 4 of 4 | 4 of 4 | 4 of 4 |
+
+- **Q10 is right in all three runs.**
+- **The rewording is now the weakest part.** In run 3, Q06 and Q13 were answered "not covered". Their rewordings led the search away from the rule, so the model never saw it.
+- Q11 left out the one-passenger case in run 3, and said the airline's duty begins as soon as it knows.
+- Q01 says in two runs that payment must be made the same day. § 250.8 allows 24 hours when the replacement flight leaves first.
+
+The design was fixed at this point, and the held-back questions were scored next.
+
+## The first held-back result
+
+Scored once, on December 23, 2026, with `gemini-3.5-flash-lite` at commit `2b3980b`. Nothing was changed in response.
+
+| Check | Tuning, three runs | Held back, one run |
+|---|---|---|
+| Proof given to the model | 16, 16 and 13 of 16 | **13 of 16** |
+| Right citations | 16, 16 and 14 of 16 | **13 of 16** |
+| Right refusals | 4, 4 and 4 of 4 | **4 of 4** |
+
+**All three misses came from the search.** The model was not given the right rule, and answered "not covered" instead of making something up. But the rules do cover these questions, so that reply misleads the passenger:
+
+| Question | Rule it needed |
+|---|---|
+| Q17, told to leave a seat | § 250.7, on removing a passenger who has boarded |
+| Q20, where you can sue | § 253.10, on choice-of-forum clauses |
+| Q24, a flight landing four hours late | § 260.6 and its definition in § 260.2 |
+
+Reading the other 13 answers against the rules found one with a serious gap. Q25 promises a refund of the bag fee, but leaves out that the passenger must file a Mishandled Baggage Report first (§ 260.5). The other 12 match the rules.
+
+So 12 of the 16 answerable questions got an answer that is both cited and right. The tuning scores were a little optimistic, as expected. The search is the part to improve next, and that needs new test questions, because these have now been seen.
+
+## Improving the search, with new questions
+
+The first held-back questions had been used, so 60 new ones were written and committed (`6820a07`) before any change to the search. Half are for tuning and half are held back, and each half has 24 the rules answer and 6 they don't. The disability rules were drawn at random, and the split was random within each topic. The same author wrote the questions and the search, after seeing the first misses, so they aren't fully independent.
+
+Rewordings often named the wrong part of the rules. So the new prompt asks for three versions with no rule numbers. Ten designs were compared on the 40 answerable tuning questions, old and new, with two sets of rewordings each. The main ones, by how often the proof reached the model:
+
+| Search | Set 1 | Set 2 | Total |
+|---|---|---|---|
+| One rewording, joined to the question (the old search) | 37 | 36 | 73 of 80 |
+| One rewording, scored separately, best variant | 38 | 38 | 76 of 80 |
+| Three rewordings, joined | 36 | 33 | 69 of 80 |
+| **Three rewordings, scored separately and averaged** | **40** | **38** | **78 of 80** |
+
+## The second held-back result
+
+Scored once, on December 23, 2026, with `gemini-3.5-flash-lite` at commit `fc47d71`. Nothing was changed in response.
+
+| Check | Second held-back set |
+|---|---|
+| Proof given to the model | 21 of 24 |
+| Right citations | **21 of 24** |
+| Right refusals | **5 of 6** |
+
+**The new search was not shown to be better.** The old search was run on the same questions, but Gemini's limit of 500 requests a day stopped it after 21 of the 24 rewordings. On those 21, each search gave the model the proof for 18, and each found two that the other missed. The gain on the tuning questions didn't carry over. The new search found the last three, so over all 24 it did at least as well.
+
+The higher score than the first held-back set (13 of 16) can't be credited to the search either, because the questions are different.
+
+Reading the answers against the rules:
+
+- All 21 cited answers match the rules.
+- Q72 and Q75 were wrongly answered "not covered", because the search missed the rule.
+- **Q91 is wrong.** It says a spoken disability complaint at the airport needs no written reply. § 382.153 requires one from the airline's complaints official.
+- **Q96 should have been refused.** Asked about a pet cat, it says that cats can't travel as service animals. That is true, but it reads as a ban on pets, which these rules don't cover.
+
+The same daily limit meant that the answers to the tuning questions were not scored again with the new search.

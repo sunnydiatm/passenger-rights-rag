@@ -2,7 +2,7 @@
 
 import hashlib
 import re
-from collections.abc import Iterable
+from collections.abc import Iterable, Sequence
 from pathlib import Path
 from typing import Protocol
 
@@ -11,7 +11,7 @@ from fastembed import TextEmbedding
 from fastembed.rerank.cross_encoder import TextCrossEncoder
 from rank_bm25 import BM25Okapi
 
-from passenger_rights.rules import Piece, load_pieces
+from passenger_rights.rules import Definition, Piece, load_definitions, load_pieces
 
 CACHE = Path(__file__).parents[1] / ".cache"
 EMBEDDING_MODEL = "BAAI/bge-small-en-v1.5"
@@ -47,8 +47,15 @@ def combine(rankings: list[list[int]]) -> list[int]:
 class Search:
     """Every approach returns the positions of all pieces, best first."""
 
-    def __init__(self, pieces: list[Piece], embedder: Embedder, reranker: Reranker):
+    def __init__(
+        self,
+        pieces: list[Piece],
+        embedder: Embedder,
+        reranker: Reranker,
+        definitions: Iterable[Definition] = (),
+    ):
         self.pieces = pieces
+        self.definitions = list(definitions)
         self.texts = [f"{piece.title} {piece.text}" for piece in pieces]
         self.embedder = embedder
         self.reranker = reranker
@@ -69,14 +76,20 @@ class Search:
         """Merge the keyword and meaning rankings."""
         return combine([self.keyword(question), self.meaning(question)])
 
-    def reranked(self, question: str) -> list[int]:
-        """Reread the best combined results next to the question, and reorder them."""
-        ranking = self.combined(question)
+    def reranked(self, question: str, rewordings: Sequence[str] = ()) -> list[int]:
+        """Reread the best combined results next to the question, and reorder them.
+
+        Each rewording adds a search, and scores every result as the question does.
+        The average decides, so one poor rewording can't lead the search astray.
+        """
+        queries = [question, *rewordings]
+        ranking = combine([self.combined(query) for query in queries])
         top, rest = ranking[:RERANK_DEPTH], ranking[RERANK_DEPTH:]
         texts = [self.texts[index] for index in top]
-        scores = list(self.reranker.rerank(question, texts))
-        order = sorted(range(len(top)), key=lambda position: -scores[position])
-        return [top[position] for position in order] + rest
+        scores = np.mean(
+            [list(self.reranker.rerank(query, texts)) for query in queries], axis=0
+        )
+        return [top[position] for position in np.argsort(-scores, kind="stable")] + rest
 
 
 class CachedEmbedder:
@@ -104,4 +117,5 @@ def load_search() -> Search:
         load_pieces(),
         CachedEmbedder(TextEmbedding(EMBEDDING_MODEL, cache_dir=models)),
         TextCrossEncoder(RERANKING_MODEL, cache_dir=models),
+        load_definitions(),
     )

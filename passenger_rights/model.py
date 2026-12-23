@@ -21,6 +21,11 @@ class Provider:
     url: str
     key: str | None = None
     least_thinking: str = "none"
+    thinking: str | None = None
+
+    def effort(self, think: bool) -> str | None:
+        """Return how much to think, or None for the model's own default."""
+        return self.thinking if think else self.least_thinking
 
 
 PROVIDERS = {
@@ -28,7 +33,9 @@ PROVIDERS = {
     "gemini": Provider(
         "https://generativelanguage.googleapis.com/v1beta/openai",
         "GEMINI_API_KEY",
-        "low",
+        least_thinking="low",
+        # At its default, Flash-Lite mixed up whose duty a rule describes.
+        thinking="medium",
     ),
     "openrouter": Provider("https://openrouter.ai/api/v1", "OPENROUTER_API_KEY"),
     "ollama": Provider("http://localhost:11434/v1"),
@@ -72,6 +79,7 @@ def ask_model(
         if not key:
             raise SystemExit(f"Add {provider.key} to .env to use {name}.")
         headers["Authorization"] = f"Bearer {key}"
+    effort = provider.effort(think)
     response = httpx.post(
         f"{provider.url}/chat/completions",
         headers=headers,
@@ -82,7 +90,7 @@ def ask_model(
                 {"role": "user", "content": message},
             ],
             "temperature": 0,
-            **({} if think else {"reasoning_effort": provider.least_thinking}),
+            **({"reasoning_effort": effort} if effort else {}),
             **({"response_format": {"type": "json_object"}} if as_json else {}),
         },
         timeout=180,
@@ -126,7 +134,9 @@ def cached(model: Model) -> Model:
     def ask(
         instructions: str, message: str, as_json: bool = False, think: bool = True
     ) -> str:
-        text = "\n".join([model_name(), str(think), instructions, message])
+        provider, name = chosen_model()
+        thinking = (provider.thinking if think else None) or str(think)
+        text = "\n".join([name, thinking, instructions, message])
         key = hashlib.sha256(text.encode()).hexdigest()[:16]
         path = CACHE / "replies" / f"{key}.txt"
         if not path.exists():

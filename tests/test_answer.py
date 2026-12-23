@@ -76,15 +76,27 @@ def test_scoring_needs_every_citation_or_a_refusal():
 
 
 @pytest.mark.parametrize(
-    ("choice", "host", "name", "key", "effort"),
+    ("choice", "host", "name", "key", "efforts"),
     [
-        ("gemini:gemini-3.8-flash", "googleapis.com", "gemini-3.8-flash", "g", "low"),
-        ("openrouter:some/model:free", "openrouter.ai", "some/model:free", "o", "none"),
-        ("ollama:gemma4:e2b", "localhost", "gemma4:e2b", None, "none"),
+        (
+            "gemini:gemini-3.8-flash",
+            "googleapis.com",
+            "gemini-3.8-flash",
+            "g",
+            ("medium", "low"),
+        ),
+        (
+            "openrouter:some/model:free",
+            "openrouter.ai",
+            "some/model:free",
+            "o",
+            (None, "none"),
+        ),
+        ("ollama:gemma4:e2b", "localhost", "gemma4:e2b", None, (None, "none")),
     ],
 )
 def test_each_provider_gets_its_own_request(
-    monkeypatch, choice, host, name, key, effort
+    monkeypatch, choice, host, name, key, efforts
 ):
     monkeypatch.setenv("GEMINI_API_KEY", "g")
     monkeypatch.setenv("OPENROUTER_API_KEY", "o")
@@ -102,10 +114,10 @@ def test_each_provider_gets_its_own_request(
     assert sent["json"]["model"] == name
     assert sent["headers"] == ({"Authorization": f"Bearer {key}"} if key else {})
     assert "response_format" not in sent["json"]
-    assert "reasoning_effort" not in sent["json"]
+    assert sent["json"].get("reasoning_effort") == efforts[0]
 
     model.ask_model("Be brief.", "Hi", as_json=True, think=False)
-    assert sent["json"]["reasoning_effort"] == effort
+    assert sent["json"]["reasoning_effort"] == efforts[1]
     assert sent["json"]["response_format"] == {"type": "json_object"}
 
 

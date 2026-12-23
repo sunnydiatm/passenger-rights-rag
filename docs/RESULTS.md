@@ -214,4 +214,33 @@ Reading the answers against the rules:
 - **Q91 is wrong.** It says a spoken disability complaint at the airport needs no written reply. § 382.153 requires one from the airline's complaints official.
 - **Q96 should have been refused.** Asked about a pet cat, it says that cats can't travel as service animals. That is true, but it reads as a ban on pets, which these rules don't cover.
 
-The same daily limit meant that the answers to the tuning questions were not scored again with the new search.
+The same daily limit delayed scoring the tuning answers with the new search. That result is next.
+
+## The tuning answers with the current search
+
+Scored in one run that finished on December 24, 2026, with `gemini-3.5-flash-lite` at commit `e055be3`. Nothing was changed in response.
+
+| Check | First tuning set | Second tuning set | Both |
+|---|---|---|---|
+| Proof given to the model | 16 of 16 | 24 of 24 | 40 of 40 |
+| Right citations | 16 of 16 | 24 of 24 | **40 of 40** |
+| Right refusals | 4 of 4 | 6 of 6 | **10 of 10** |
+
+**This is not evidence that the search is perfect.** For the 40 answerable questions, the run reused rewordings saved while the search designs were being compared, and this design was chosen partly because it did best on them. Only the answers were new. The second held-back set, at 21 of 24, is the fairer estimate.
+
+All 50 answers were read against the full text of the rules. The 10 refusals are right. Among the 40 cited answers, one says something the rules don't:
+
+- **Q08 overstates the rule.** It says airlines must let you cancel without penalty for 24 hours. § 259.5 lets the airline choose: allow that, or hold a reservation at the quoted fare without payment. Someone who has already paid may not have the right it promises. The scorer can't see this, because the proof sentence saved with the question leaves out the other option too.
+
+Six more are true as far as they go, but could leave a passenger worse off:
+
+| Question | What is missing or unclear |
+|---|---|
+| Q13, moved to economy | "You must choose not to fly on the changed flight or accept alternative rebooking" can be read as saying that accepting a rebooking keeps the refund. It loses it. |
+| Q15, broken wheelchair | It still doesn't say that the airline must pay for repair or replacement, or that the passenger can choose the vendor (§ 382.130). |
+| Q45, undisclosed penalty | The answer is right, but one of its two citations, § 253.8, covers special cases. The general rule for its last sentence is § 253.4. |
+| Q46, clothes for a late bag | It says the airline "may" cover them. § 259.5 requires airlines to commit to paying reasonable expenses. |
+| Q54, which bag fee | It leaves out that no refund is due until the passenger files a Mishandled Baggage Report (§ 260.5). Q25 had the same gap. |
+| Q60, oxygen machine | It leaves out that the airline can ask for a doctor's statement and enough batteries for 150% of the flight, and can deny boarding without them (§ 382.133). |
+
+Q01, Q09 and Q12 still open with "Yes", and Q16 with "No", though none is a yes or no question. The facts in them are right.

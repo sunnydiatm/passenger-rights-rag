@@ -23,7 +23,7 @@ Read `docs/PLAN.md` for the phases and what is still open, and `docs/RESULTS.md`
 | `uv run -m passenger_rights.web` | Starts the web page at http://localhost:8020 |
 | `uv run -m passenger_rights.ask "question"` | Answers one question |
 | `uv run -m passenger_rights.evaluate --rephrase` | Scores the search on the tuning questions |
-| `uv run -m passenger_rights.evaluate_answers` | Scores the answers on the tuning questions |
+| `uv run -m passenger_rights.evaluate_answers` | Scores the answers on the first 20 tuning questions. Add `--split tuning_2` for the other 30 |
 | `uv run pytest` | Runs the tests |
 | `uv run ruff check && uv run ruff format --check` | Checks the code |
 
@@ -39,11 +39,12 @@ Read `docs/PLAN.md` for the phases and what is still open, and `docs/RESULTS.md`
 - OpenRouter's free models allow about 50 requests a day, and scoring the tuning answers takes about 40.
 - Replies are saved in `.cache/replies` for each model and prompt, so an interrupted scoring run carries on where it stopped. A rerun repeats saved replies, so it doesn't show how much a model varies.
 
-## Where things stand (December 23, 2026)
+## Where things stand (December 24, 2026)
 
 - All five phases are merged into `main`. Start new work on a new branch from `main`.
 - `main` needs a pull request with one approval. Only a repository admin can merge without it. Never use that override unless the user asks for it on that pull request.
-- Still open: score the tuning answers with the current search and read them against the rules. It is the last unticked check in phase 4, and takes about 100 requests.
+- Tuning answers with the current search: 40 of 40 citations and 10 of 10 refusals, over `tuning` and `tuning_2`. The rewordings were the saved ones used to choose the search, so don't quote this as a fair test.
+- Still open in phase 4: Q08 overstates the 24-hour cancellation rule in § 259.5. `docs/RESULTS.md` lists it with six weaker answers.
 - The user chose `gemini:gemini-3.5-flash-lite`, not `gemini-3.8-flash`.
 - First held-back set: 13 of 16 citations and 4 of 4 refusals. Second set, with the search that uses three rewordings: 21 of 24 and 5 of 6.
 - On the second set, the new search was not shown to beat the old one: 18 each on the 21 questions that could be compared.

@@ -4,6 +4,7 @@ import httpx
 import pytest
 from fastapi.testclient import TestClient
 
+from passenger_rights import model, web
 from passenger_rights.web import app
 from tests.test_search import SEARCH
 
@@ -55,3 +56,29 @@ def test_a_missing_model_is_explained():
 
 def test_an_empty_question_is_refused():
     assert client.post("/api/ask", json={"question": ""}).status_code == 422
+
+
+@pytest.mark.parametrize(
+    ("error", "failures", "calls", "status"),
+    [(503, 1, 3, 200), (503, 9, 3, 503), (429, 9, 1, 503), ("timeout", 9, 1, 503)],
+)
+def test_the_page_retries_only_an_overloaded_model(
+    monkeypatch, error, failures, calls, status
+):
+    asked = []
+
+    def ask_model(*args, **options):
+        asked.append(args)
+        if len(asked) > failures:
+            return json.dumps({"covered": False})
+        if error == "timeout":
+            raise httpx.ReadTimeout("slow")
+        request = httpx.Request("POST", "http://model")
+        httpx.Response(error, request=request).raise_for_status()
+
+    monkeypatch.setattr(model.time, "sleep", lambda seconds: None)
+    monkeypatch.setattr(web, "ask_model", ask_model)
+    monkeypatch.setattr(web, "load_search", lambda: SEARCH)
+    with TestClient(app) as started:
+        response = started.post("/api/ask", json={"question": "my bag is lost"})
+    assert (response.status_code, len(asked)) == (status, calls)

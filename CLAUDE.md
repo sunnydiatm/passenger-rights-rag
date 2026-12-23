@@ -35,7 +35,7 @@ Read `docs/PLAN.md` for the phases and what is still open, and `docs/RESULTS.md`
 - Without `MODEL`, the default is `ollama:gemma4:e2b`.
 - Don't use `gemini-3.5-flash`: Google sends its requests to 3.6, so the scores would carry the wrong name.
 - Google uses free-tier Gemini content to improve its products, so don't send personal details.
-- Scoring waits and tries again when a model is busy. The web page and `ask` don't.
+- Scoring waits and tries again when a model is busy. The web page retries twice, within about 6 seconds, and only when the model is overloaded. `ask` doesn't retry.
 - OpenRouter's free models allow about 50 requests a day, and scoring the tuning answers takes about 40.
 - Replies are saved in `.cache/replies` for each model and prompt, so an interrupted scoring run carries on where it stopped. A rerun repeats saved replies, so it doesn't show how much a model varies.
 

@@ -11,18 +11,19 @@ from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
 
 from passenger_rights.answer import Answer, answer
-from passenger_rights.model import ask_model
+from passenger_rights.model import ask_model, patient
 from passenger_rights.search import load_search
 
 PAGE = Path(__file__).with_name("page.html")
 PORT = 8020
+WAITS = (2, 4)
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     """Load the search models once, when the page starts."""
     app.state.search = load_search()
-    app.state.model = ask_model
+    app.state.model = patient(ask_model, WAITS, only_overloaded=True)
     yield
 
 

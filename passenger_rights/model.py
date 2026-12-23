@@ -99,20 +99,28 @@ def ask_model(
     return response.json()["choices"][0]["message"]["content"] or ""
 
 
-def patient(model: Model) -> Model:
-    """Wait and try again when the model is busy, for scoring runs."""
+def patient(
+    model: Model, waits: tuple[int, ...] = WAITS, only_overloaded: bool = False
+) -> Model:
+    """Wait and try again when the model is busy.
+
+    Scoring can wait out a request limit or a timeout. Someone at the web page
+    can't, so there only_overloaded leaves those as errors.
+    """
+    busy = (httpx.codes.SERVICE_UNAVAILABLE,) if only_overloaded else BUSY
 
     def ask(
         instructions: str, message: str, as_json: bool = False, think: bool = True
     ) -> str:
-        for wait in WAITS:
+        for wait in waits:
             try:
                 return model(instructions, message, as_json, think)
             except httpx.HTTPStatusError as error:
-                if error.response.status_code not in BUSY:
+                if error.response.status_code not in busy:
                     raise
             except httpx.TimeoutException:
-                pass
+                if only_overloaded:
+                    raise
             print(f"The model is busy. Trying again in {wait} seconds.", flush=True)
             time.sleep(wait)
         return model(instructions, message, as_json, think)

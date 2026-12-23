@@ -138,3 +138,22 @@ All 20 tuning questions were then answered again: **16 of 16 citations and 4 of 
 - Q01, Q05 and Q09 open with "Yes" though the question isn't a yes or no question. The facts are right.
 
 Answers vary between runs, even at temperature 0, so one clean reading doesn't prove that a mistake is gone.
+
+## Fixing Q10, and asking everything three times
+
+The passage behind Q10 stopped at "(iii) A consumer does not respond to an offer of:", because the section was split there. The rest was in the next piece, ranked sixth. Now a passage that stops mid-sentence is finished from the next piece. This affects 37 of the 251 pieces and typically adds about 50 words.
+
+With `uv run -m passenger_rights.evaluate_answers --runs 3`, every tuning question was then reworded and answered three times:
+
+| | Run 1 | Run 2 | Run 3 |
+|---|---|---|---|
+| Proof given to the model | 16 of 16 | 16 of 16 | 13 of 16 |
+| Right citations | 16 of 16 | 16 of 16 | 14 of 16 |
+| Right refusals | 4 of 4 | 4 of 4 | 4 of 4 |
+
+- **Q10 is right in all three runs.**
+- **The rewording is now the weakest part.** In run 3, Q06 and Q13 were answered "not covered". Their rewordings led the search away from the rule, so the model never saw it.
+- Q11 left out the one-passenger case in run 3, and said the airline's duty begins as soon as it knows.
+- Q01 says in two runs that payment must be made the same day. § 250.8 allows 24 hours when the replacement flight leaves first.
+
+The design was fixed at this point, and the held-back questions were scored next.

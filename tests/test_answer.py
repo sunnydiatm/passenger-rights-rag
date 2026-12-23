@@ -156,3 +156,5 @@ def test_replies_are_kept(monkeypatch, tmp_path):
     ask = model.cached(lambda *message: calls.append(message) or "Hello")
     assert [ask("a", "b"), ask("a", "b"), ask("a", "c")] == ["Hello"] * 3
     assert len(calls) == 2
+    again = model.cached(lambda *message: calls.append(message) or "Hi", run=2)
+    assert [again("a", "b"), ask("a", "b")] == ["Hi", "Hello"]

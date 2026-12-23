@@ -2,7 +2,7 @@
 
 import re
 import xml.etree.ElementTree as ET
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 
 RULES = Path(__file__).parents[1] / "data" / "rules"
@@ -12,6 +12,9 @@ PARTS = ["250", "253", "254", "259", "260", "382"]
 MAX_WORDS = 250
 # Amendment history and approval numbers are not part of the rule itself.
 NOT_RULES = {"HEAD", "CITA", "APPRO"}
+# A full stop that ends a sentence, and not one inside "U.S." or "e.g.,".
+SENTENCE_END = re.compile(r"(?<=[a-z0-9)”])\.[”)*]*(?=\s+[A-Z(“*]|$)")
+FINISHED = re.compile(r"\.[”)*]*$")
 
 
 @dataclass(frozen=True)
@@ -90,6 +93,24 @@ def split(section: Section) -> list[Piece]:
 def load_pieces() -> list[Piece]:
     """Split every section into pieces."""
     return [piece for section in load_sections() for piece in split(section)]
+
+
+def finish_sentences(ranking: list[int], pieces: list[Piece]) -> list[Piece]:
+    """Return the ranked pieces, finishing any sentence that a split cut short.
+
+    Lists are often split, and a rule can mean something else without its last item.
+    """
+    finished = []
+    for index in ranking:
+        piece = pieces[index]
+        after = pieces[index + 1] if index + 1 < len(pieces) else None
+        cut = after and after.section == piece.section and index + 1 not in ranking
+        if cut and not FINISHED.search(piece.text):
+            end = SENTENCE_END.search(after.text)
+            rest = after.text[: end.end()] if end else after.text
+            piece = replace(piece, text=f"{piece.text} {rest}")
+        finished.append(piece)
+    return finished
 
 
 def defined_terms(paragraph: ET.Element) -> tuple[str, ...]:

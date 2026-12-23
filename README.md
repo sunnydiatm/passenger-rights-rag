@@ -14,8 +14,8 @@ Passengers say "bumped" and "suitcase". The rules say "denied boarding" and "bag
 
 ## How it works
 
-1. A language model rewrites the question in the rules' wording.
-2. Keyword and meaning search run on both versions, and a reranker picks the best five passages.
+1. A language model rewrites the question three ways in the rules' wording.
+2. Keyword and meaning search run on every version. A reranker scores each passage against all of them and keeps the best five.
 3. Definitions of the terms those passages use are added, and sentences cut short are finished.
 4. The model answers from those passages only, or says the rules don't cover the question.
 5. Code rejects any answer that cites a section the model wasn't given.
@@ -24,31 +24,31 @@ Search runs on your computer. There is no vector database or RAG framework, beca
 
 ## Results
 
-The final test used 20 held-back questions, scored once with `gemini-3.5-flash-lite` after the design was fixed. The tuning questions were used to improve the design.
+Held-back questions are scored once, after the design is fixed. There have been two sets, both with `gemini-3.5-flash-lite`:
 
-| Check | Held back | Tuning, three runs |
+| Check | First set, earlier search | Second set, current search |
 |---|---|---|
-| Cites the right sections | **13 of 16** | 14 to 16 of 16 |
-| Refuses what isn't covered | **4 of 4** | 4 of 4 |
+| Cites the right sections | 13 of 16 | **21 of 24** |
+| Refuses what isn't covered | 4 of 4 | **5 of 6** |
 
-All three misses came from the search. The model never saw the right rule, so it said "not covered" rather than guess.
+**The sets have different questions, so this doesn't show that the search improved.** Where both searches could be compared, on 21 questions from the second set, each found the right rule for 18.
 
-Rewriting the question helped the search most. On the tuning questions, it found the proof in the top five for:
+Rewriting the question is what helped the search most. On the first 16 tuning questions, it found the proof in the top five for:
 
 | Search | Proof found |
 |---|---|
 | Keyword | 7 of 16 |
 | Meaning | 10 of 16 |
 | Combined and reranked | 12 of 16 |
-| **With the question rewritten** | **15 of 16** |
+| **With the question rewritten once** | **15 of 16** |
 
 [docs/RESULTS.md](docs/RESULTS.md) has every experiment, including the ones that didn't help.
 
 ## Limits
 
-- **A right citation isn't always a right answer.** Read against the rules, 12 of the 13 cited held-back answers were right. One promised a bag fee refund without saying that you must file a baggage report first.
-- **"Not covered" can be wrong.** It can mean that the search missed the rule. The rewording varies, so the same question can get a different result.
-- **The test set is small.** One question moves a score by about 6 points, and the held-back score is a single run.
+- **Some answers are wrong.** In the second set, all 21 cited answers matched the rules. But one told a passenger that a spoken disability complaint needs no written reply, when the rules require one.
+- **"Not covered" can be wrong.** It can mean that the search missed the rule, which happened twice in the second set. The rewording varies, so the same question can get a different result.
+- **The test sets are small.** One question moves a score by 4 to 6 points, and each held-back score is a single run.
 - **The rules would fit in one large prompt.** Search sends less text and shows its sources, but it isn't strictly necessary at this size.
 - **US rules only, as of December 18, 2026.** Other countries' rules, airlines' own promises and later changes aren't covered.
 

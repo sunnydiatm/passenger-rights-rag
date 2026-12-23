@@ -10,7 +10,7 @@ Read `docs/PLAN.md` for the phases and what is still open, and `docs/RESULTS.md`
 - Never push to `main`. Work on a feature branch, and open a pull request once the work functions. The user approves every merge.
 - Commit with this repo's Git identity, which uses a GitHub noreply address. Never put a personal email address in a commit.
 - Never commit `.env` or show the API key.
-- Don't score or tune on the held-back questions. They are scored once, at the end of phase 5, with `--held-back`.
+- Don't score or tune on the held-back questions. Each set is scored once, with `--split`. Both `held_back` and `held_back_2` have been scored, so another search change needs new questions.
 - Don't edit `docs/QUESTIONS.md` by hand. `passenger_rights/questions.py` generates it from `data/questions.json`.
 - Tests never call a real model.
 - A right citation isn't a right answer. Read the answers against the rules before calling a model good enough.
@@ -43,5 +43,6 @@ Read `docs/PLAN.md` for the phases and what is still open, and `docs/RESULTS.md`
 
 - `main` has phases 1 to 3. `feature/answers` has phase 4, and `feature/web` builds on it with the web page and the README. Each has a pull request for the user to review, answers first.
 - The user chose `gemini:gemini-3.5-flash-lite`, not `gemini-3.8-flash`.
-- The held-back questions were scored once, on December 23: 13 of 16 citations and 4 of 4 refusals. Don't score them again or tune on them.
-- The search is the weakest part. The question is reworded differently each time, and some rewordings miss the rule. Improving it needs new test questions.
+- First held-back set: 13 of 16 citations and 4 of 4 refusals. Second set, with the search that uses three rewordings: 21 of 24 and 5 of 6.
+- On the second set, the new search was not shown to beat the old one: 18 each on the 21 questions that could be compared.
+- The tuning answers haven't been scored with the new search. Gemini's free tier allows 15 requests a minute and 500 a day for Flash-Lite.

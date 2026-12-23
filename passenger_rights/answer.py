@@ -31,8 +31,10 @@ Reply with JSON and nothing else:
 - sections: the number of every section the answer relies on."""
 REPHRASE = """Rewrite an airline passenger's question in the wording that US federal
 regulations would use, so that a search of the regulations finds the right section.
-Do not answer the question.
-Reply with one sentence and nothing else."""
+Give three versions, one per line, that differ in the terms they use.
+Do not name a part or section number. Do not answer the question.
+Reply with the three lines and nothing else."""
+REWORDINGS = 3
 
 
 @dataclass(frozen=True)
@@ -43,9 +45,11 @@ class Answer:
     passages: list[Piece] = field(default_factory=list)
 
 
-def rephrase(question: str, model: Model) -> str:
-    """Put a question in the rules' own wording, for the search."""
-    return model(REPHRASE, question, think=False).strip()
+def rephrase(question: str, model: Model) -> list[str]:
+    """Put a question in the rules' own wording, a few ways, for the search."""
+    lines = model(REPHRASE, question, think=False).splitlines()
+    versions = [re.sub(r"^\s*(?:[-*•]|\d+[.)])\s*", "", line).strip() for line in lines]
+    return [version for version in versions if version][:REWORDINGS]
 
 
 def read_reply(reply: str, passages: list[Piece]) -> Answer:

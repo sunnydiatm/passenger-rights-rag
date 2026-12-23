@@ -2,7 +2,7 @@
 
 import hashlib
 import re
-from collections.abc import Iterable
+from collections.abc import Iterable, Sequence
 from pathlib import Path
 from typing import Protocol
 
@@ -76,21 +76,20 @@ class Search:
         """Merge the keyword and meaning rankings."""
         return combine([self.keyword(question), self.meaning(question)])
 
-    def reranked(self, question: str, rephrased: str = "") -> list[int]:
+    def reranked(self, question: str, rewordings: Sequence[str] = ()) -> list[int]:
         """Reread the best combined results next to the question, and reorder them.
 
-        A rephrased question adds a second search, so it can't lose what the
-        original one found.
+        Each rewording adds a search, and scores every result as the question does.
+        The average decides, so one poor rewording can't lead the search astray.
         """
-        ranking = self.combined(question)
-        if rephrased:
-            question = f"{question} {rephrased}"
-            ranking = combine([ranking, self.combined(question)])
+        queries = [question, *rewordings]
+        ranking = combine([self.combined(query) for query in queries])
         top, rest = ranking[:RERANK_DEPTH], ranking[RERANK_DEPTH:]
         texts = [self.texts[index] for index in top]
-        scores = list(self.reranker.rerank(question, texts))
-        order = sorted(range(len(top)), key=lambda position: -scores[position])
-        return [top[position] for position in order] + rest
+        scores = np.mean(
+            [list(self.reranker.rerank(query, texts)) for query in queries], axis=0
+        )
+        return [top[position] for position in np.argsort(-scores, kind="stable")] + rest
 
 
 class CachedEmbedder:

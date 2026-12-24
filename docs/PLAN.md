@@ -77,7 +77,7 @@ question -> keyword search + meaning search -> combine -> rerank -> model -> ans
 - [x] Every answer cites at least one section, and code rejects a citation to a section the search didn't find
 - [x] With a stub model, tests cover an answer, a refusal and a made-up citation
 - [x] With a real model, the 20 tuning questions are scored on correct citations and on refusing the 4 that have no answer. The held-back 20 are scored once, in phase 5
-- [x] Every tuning answer is read against the rules, and none tells the passenger something false. Q08 did until a note was added. Five are still incomplete or unclear, as `docs/RESULTS.md` lists
+- [x] Every tuning answer is read against the rules, and none tells the passenger something false. Q08 did until a note was added. Four are still incomplete, as `docs/RESULTS.md` lists
 
 ## Phase 5: The demo
 

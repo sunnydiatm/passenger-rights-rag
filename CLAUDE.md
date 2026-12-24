@@ -44,7 +44,9 @@ Read `docs/PLAN.md` for the phases and what is still open, and `docs/RESULTS.md`
 - All five phases are merged into `main`. Start new work on a new branch from `main`.
 - `main` needs a pull request with one approval. Only a repository admin can merge without it. Never use that override unless the user asks for it on that pull request.
 - Tuning answers with the current search: 40 of 40 citations and 10 of 10 refusals, over `tuning` and `tuning_2`. The rewordings were the saved ones used to choose the search, so don't quote this as a fair test.
-- Q08 overstated the 24-hour cancellation rule, and Q13 was unclear about what gives up a refund. Notes in `NOTES` in `rules.py`, which only the model sees, fixed both. Prompt changes didn't. Q15, Q46, Q54 and Q60 are still incomplete.
+- Seven notes in `NOTES` in `rules.py`, which only the model sees, fixed Q08, Q13, Q15, Q46, Q54 and Q60. General prompt changes didn't work, or caused mistakes in other answers that the score didn't show.
+- After changing a note, read every changed answer. A note's instructions can leak into an answer.
+- The notes were written from the tuning questions, so a fair score of the answers needs new questions.
 - The user chose `gemini:gemini-3.5-flash-lite`, not `gemini-3.8-flash`.
 - First held-back set: 13 of 16 citations and 4 of 4 refusals. Second set, with the search that uses three rewordings: 21 of 24 and 5 of 6.
 - On the second set, the new search was not shown to beat the old one: 18 each on the 21 questions that could be compared.

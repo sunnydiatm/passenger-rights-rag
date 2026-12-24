@@ -24,6 +24,33 @@ NOTES = {
         "be misread. Write: you get this refund unless you accept the changed flight, "
         "a rebooking, a voucher or a credit."
     ),
+    "unless a passenger files a Mishandled Baggage Report (MBR) for the lost or "
+    "delayed bag with the carrier that operated the flight, or for multiple-carrier "
+    "itineraries, the carrier that operated the last segment of the consumer's "
+    "itinerary.": (
+        "this report is a condition for the refund of the bag fee only. Being repaid "
+        "for other expenses doesn't depend on it."
+    ),
+    "carriers must refund the highest per bag fee or fees charged for the multiple "
+    "bags.": (
+        "when you explain this, also say that the passenger must file a Mishandled "
+        "Baggage Report first."
+    ),
+    "to an amount less than $4,700 for each passenger.": (
+        "the airline must cover losses and reasonable expenses that the passenger can "
+        'prove, up to any limit it sets, so don\'t write that it "may" cover them.'
+    ),
+    "shall be the original purchase price of the device.": (
+        "when you explain this for a wheelchair or scooter, also say that the airline "
+        "must pay to repair or replace it, and that the passenger can choose to use "
+        "their own vendor."
+    ),
+    "(6) For POCs, the requirement of § 382.23(b)(1)(ii) to present to the operating "
+    "carrier at the airport a physician's statement (medical certificate).": (
+        "if the passenger uses an oxygen machine, tell them that the airline can ask "
+        "for this statement and for enough charged batteries for 150% of the longest "
+        "expected flight time, and can deny boarding without them."
+    ),
 }
 # Amendment history and approval numbers are not part of the rule itself.
 NOT_RULES = {"HEAD", "CITA", "APPRO"}

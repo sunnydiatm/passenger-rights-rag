@@ -252,7 +252,7 @@ The model had the whole rule in front of it, "held at the quoted fare without pa
 | Fix | Right |
 |---|---|
 | None | 0 of 3 |
-| Told to give every option when the airline can choose | 0 of 5 |
+| Told to give every option when the airline can choose | 1 of 5 |
 | The same idea, worded more strongly, with high reasoning | 0 of 3 |
 | Copies out the rule before answering | 0 of 3 |
 | Copies out the rule, and the stronger instruction | 2 of 3 |

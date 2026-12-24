@@ -285,4 +285,31 @@ The facts in Q13 were right, but the model copied the rule's own phrasing, "choo
 
 All 50 tuning questions were scored again: still **40 of 40 citations and 10 of 10 refusals**. Q10, Q12, Q13 and Q50 changed, and all four match the rules. Three new questions were also answered correctly on the refund: a 40-minute change (no refund), a rebooking already accepted (no refund), and a downgraded passenger who flew anyway (only part of the fare). The last one relied on an overbooking rule, § 250.6, without saying that it covers only oversold flights.
 
-This note goes further than the one for Q08, because it tells the model what to write. That makes this sentence reliable, but it is our wording, not the model's. Q15, Q46, Q54 and Q60 are still incomplete.
+This note goes further than the one for Q08, because it tells the model what to write. That makes this sentence reliable, but it is our wording, not the model's. Q15, Q46, Q54 and Q60 were still incomplete.
+
+## Completing Q15, Q46, Q54 and Q60
+
+**A general fix was tried first, and rejected.** Most of the missing details had reached the model, so the prompt was changed to make it check for steps, papers, payments and choices before answering. It completed the four answers, and all 50 questions still scored 40 of 40 and 10 of 10. But reading them showed new mistakes in answers that had been right:
+
+- Q10 said the passenger "must reject the offered credit". Someone who never replies is owed a refund too.
+- Q55 said the refund must be requested first. Some refunds are automatic.
+- Q06 said the liability cap "ensures you receive at least this minimum". It is a limit, not a payment.
+- Q16 said staff must stay with the passenger, and Q45 added a confusing rule about tickets sold abroad.
+
+The score saw none of this.
+
+**Five more notes were added instead.** They reach only the questions that find those passages:
+
+| Question | What the answer now includes | Tries |
+|---|---|---|
+| Q15 | The airline must pay for repair or replacement | 6 of 6 |
+| Q15 | The passenger can choose the vendor | 5 of 6 |
+| Q46 | The airline "must" cover expenses, not "may" | 5 of 5 |
+| Q54 | A Mishandled Baggage Report comes first | 5 of 5 |
+| Q60 | The doctor's statement, the batteries, and that boarding can be denied | 5 of 5 |
+
+**Notes have their own risk.** An early version of the baggage note leaked into Q53, which told the passenger "When you explain a refund of a bag fee, note that...". Notes that only stated facts didn't leak, but were often ignored. Moving that note to a more specific rule fixed the leak, and no answer in the final run contains a note's instructions.
+
+All 50 were scored again: **40 of 40 citations and 10 of 10 refusals**. Eight answers differ from the run before, and all were read against the rules. No false statements were found. Q53 now also mentions the baggage report, which is true but not needed. Four new questions, about a lost cane, a damaged scooter, a cracked suitcase and a CPAP machine, were answered acceptably.
+
+**The tuning score can no longer show how good the answers are.** There are now seven notes, all written after reading these questions. A fair measure of the answers needs new questions.

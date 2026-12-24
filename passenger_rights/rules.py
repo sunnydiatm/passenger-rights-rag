@@ -10,6 +10,15 @@ AS_OF = "2026-12-18"
 DEFINITIONS = {"250.1", "253.3", "254.3", "259.3", "260.2", "382.3"}
 PARTS = ["250", "253", "254", "259", "260", "382"]
 MAX_WORDS = 250
+# Our own notes on wording that the model misreads, keyed by the words they follow.
+# Only the model sees them. Passages shown to a passenger keep the official text.
+NOTES = {
+    "for at least twenty-four hours after the reservation is made if the reservation "
+    "is made one week or more prior to a flight's departure;": (
+        "the airline chooses which of these two it offers, so a passenger who has "
+        "already paid may not be able to cancel for free."
+    ),
+}
 # Amendment history and approval numbers are not part of the rule itself.
 NOT_RULES = {"HEAD", "CITA", "APPRO"}
 # A full stop that ends a sentence, and not one inside "U.S." or "e.g.,".
@@ -111,6 +120,13 @@ def finish_sentences(ranking: list[int], pieces: list[Piece]) -> list[Piece]:
             piece = replace(piece, text=f"{piece.text} {rest}")
         finished.append(piece)
     return finished
+
+
+def add_notes(text: str) -> str:
+    """Add our notes after the wording they explain, marked as notes."""
+    for words, note in NOTES.items():
+        text = text.replace(words, f"{words} [Note: {note}]")
+    return text
 
 
 def defined_terms(paragraph: ET.Element) -> tuple[str, ...]:

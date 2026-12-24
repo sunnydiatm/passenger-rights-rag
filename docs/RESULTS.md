@@ -244,3 +244,24 @@ Six more are true as far as they go, but could leave a passenger worse off:
 | Q60, oxygen machine | It leaves out that the airline can ask for a doctor's statement and enough batteries for 150% of the flight, and can deny boarding without them (§ 382.133). |
 
 Q01, Q09 and Q12 still open with "Yes", and Q16 with "No", though none is a yes or no question. The facts in them are right.
+
+## Fixing Q08 with a note
+
+The model had the whole rule in front of it, "held at the quoted fare without payment, or cancelled without penalty", and kept only the second half. Each fix was tried on Q08 with fresh answers. An answer counts if it makes clear that free cancellation is the airline's choice:
+
+| Fix | Right |
+|---|---|
+| None | 0 of 3 |
+| Told to give every option when the airline can choose | 1 of 5 |
+| The same idea, worded more strongly, with high reasoning | 0 of 3 |
+| Copies out the rule before answering | 0 of 3 |
+| Copies out the rule, and the stronger instruction | 2 of 3 |
+| Copies out the rule, and lists the airline's choices | 4 of 8 |
+| A second request checks the draft against the rule | 0 of 5 |
+| **A note beside the rule, saying that the airline chooses** | **6 of 6** |
+
+So the model now reads a short note after that wording, marked as a note. The passages shown to the passenger keep the official text. Three new wordings of the question were also answered correctly.
+
+**This is a hand-written fix for one rule, not a general one.** The note is our reading of § 259.5, and the model may misread other rules that offer a choice. A note must match the wording of the rules exactly, and a test fails if an updated copy changes it.
+
+The note changed what the model read for the questions that find this passage. All 50 tuning questions were scored again: still **40 of 40 citations and 10 of 10 refusals**. Ten answers changed, and all ten were read against the rules. Q08 is right, Q45 now cites only the right section, and none got worse. Q13 is still unclear, and Q15, Q46, Q54 and Q60 did not change.

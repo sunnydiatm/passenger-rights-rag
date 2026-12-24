@@ -6,7 +6,7 @@ from dataclasses import dataclass, field
 from typing import Literal
 
 from passenger_rights.model import Model
-from passenger_rights.rules import Piece, add_definitions, finish_sentences
+from passenger_rights.rules import Piece, add_definitions, add_notes, finish_sentences
 from passenger_rights.search import Search
 
 PASSAGES = 5
@@ -76,7 +76,9 @@ def answer(question: str, search: Search, model: Model) -> Answer:
     ranking = search.reranked(question, rephrase(question, model))[:PASSAGES]
     found = finish_sentences(ranking, search.pieces)
     passages = add_definitions(found, search.definitions)
-    context = "\n\n".join(f"[{p.section}] {p.title}\n{p.text}" for p in passages)
+    context = "\n\n".join(
+        f"[{p.section}] {p.title}\n{add_notes(p.text)}" for p in passages
+    )
     message = f"Passages:\n\n{context}\n\nQuestion: {question}"
     reply = model(INSTRUCTIONS, message, as_json=True)
     return read_reply(reply, passages)

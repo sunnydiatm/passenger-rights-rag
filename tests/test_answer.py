@@ -3,7 +3,7 @@ import json
 import httpx
 import pytest
 
-from passenger_rights import model
+from passenger_rights import model, rules
 from passenger_rights.answer import NOT_COVERED, answer, read_reply, rephrase
 from passenger_rights.evaluate_answers import is_right
 from passenger_rights.questions import Question
@@ -26,6 +26,19 @@ def test_an_answer_carries_its_citations():
     assert [piece.section for piece in result.citations] == ["1.1"]
     assert "[1.1] Bags\nA lost bag is paid for." in seen[1]
     assert seen[1].endswith("Question: my bag is lost")
+
+
+def test_only_the_model_sees_our_notes(monkeypatch):
+    monkeypatch.setattr(rules, "NOTES", {"A lost bag is paid for.": "in cash."})
+    seen = []
+
+    def stub(instructions, message, as_json=False, think=True):
+        seen.append(message)
+        return reply()
+
+    result = answer("my bag is lost", SEARCH, stub)
+    assert "A lost bag is paid for. [Note: in cash.]" in seen[1]
+    assert not any("[Note:" in piece.text for piece in result.passages)
 
 
 def test_a_question_the_rules_do_not_cover_is_refused():

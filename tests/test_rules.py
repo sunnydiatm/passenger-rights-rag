@@ -2,9 +2,11 @@ from collections import Counter
 
 from passenger_rights.rules import (
     MAX_WORDS,
+    NOTES,
     Definition,
     Piece,
     add_definitions,
+    add_notes,
     finish_sentences,
     load_definitions,
     load_pieces,
@@ -93,3 +95,14 @@ def test_a_sentence_that_was_cut_short_is_finished():
     assert [p.text for p in finish_sentences([0, 2], pieces)] == [whole, pieces[2].text]
     assert finish_sentences([0, 1], pieces) == pieces[:2]
     assert finish_sentences([1, 3], pieces) == [pieces[1], pieces[3]]
+
+
+def test_every_note_follows_wording_that_is_in_the_rules_once():
+    for words, note in NOTES.items():
+        matches = [piece.text for piece in load_pieces() if words in piece.text]
+        assert len(matches) == 1
+        assert f"{words} [Note: {note}]" in add_notes(matches[0])
+
+
+def test_text_without_that_wording_gets_no_note():
+    assert add_notes("A lost bag is paid for.") == "A lost bag is paid for."

@@ -42,7 +42,7 @@ Read `docs/PLAN.md` for the phases and what is still open, and `docs/RESULTS.md`
 ## Where things stand (December 24, 2026)
 
 - All five phases are merged into `main`. Start new work on a new branch from `main`.
-- `main` needs a pull request with one approval. Only a repository admin can merge without it. Never use that override unless the user asks for it on that pull request.
+- `main` needs a pull request, but no approval on GitHub. The user still approves every merge, so never merge without their go-ahead for that pull request.
 - Tuning answers with the current search: 40 of 40 citations and 10 of 10 refusals, over `tuning` and `tuning_2`. The rewordings were the saved ones used to choose the search, so don't quote this as a fair test.
 - Seven notes in `NOTES` in `rules.py`, which only the model sees, fixed Q08, Q13, Q15, Q46, Q54 and Q60. General prompt changes didn't work, or caused mistakes in other answers that the score didn't show.
 - After changing a note, read every changed answer. A note's instructions can leak into an answer.

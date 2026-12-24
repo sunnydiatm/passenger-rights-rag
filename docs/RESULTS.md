@@ -265,3 +265,24 @@ So the model now reads a short note after that wording, marked as a note. The pa
 **This is a hand-written fix for one rule, not a general one.** The note is our reading of § 259.5, and the model may misread other rules that offer a choice. A note must match the wording of the rules exactly, and a test fails if an updated copy changes it.
 
 The note changed what the model read for the questions that find this passage. All 50 tuning questions were scored again: still **40 of 40 citations and 10 of 10 refusals**. Ten answers changed, and all ten were read against the rules. Q08 is right, Q45 now cites only the right section, and none got worse. Q13 is still unclear, and Q15, Q46, Q54 and Q60 did not change.
+
+## Fixing Q13 with a note
+
+The facts in Q13 were right, but the model copied the rule's own phrasing, "chooses not to fly or accept rebooking". That can be read as saying that accepting a rebooking keeps the refund. An answer counts here if it makes clear that accepting any alternative gives the refund up:
+
+| Fix | Clear |
+|---|---|
+| None | 0 of 4 |
+| Told to say what would lose a right | 3 of 5, but those 3 dropped a needed citation |
+| Told not to write "if you choose not to do A or B" | 3 of 6 |
+| A note that states the consequence | 1 of 5 |
+| A note that restates the rule in plain words | 0 of 6 |
+| That note, and the instruction above it | 1 of 5 |
+| A note that says how to word it, "you must turn down" | 7 of 7, but wrong |
+| **A note that says how to word it, "unless you accept"** | **7 of 7** |
+
+"You must turn down" was rejected because § 260.6 also gives a refund to someone who never replies.
+
+All 50 tuning questions were scored again: still **40 of 40 citations and 10 of 10 refusals**. Q10, Q12, Q13 and Q50 changed, and all four match the rules. Three new questions were also answered correctly on the refund: a 40-minute change (no refund), a rebooking already accepted (no refund), and a downgraded passenger who flew anyway (only part of the fare). The last one relied on an overbooking rule, § 250.6, without saying that it covers only oversold flights.
+
+This note goes further than the one for Q08, because it tells the model what to write. That makes this sentence reliable, but it is our wording, not the model's. Q15, Q46, Q54 and Q60 are still incomplete.

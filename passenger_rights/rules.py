@@ -18,6 +18,12 @@ NOTES = {
         "the airline chooses which of these two it offers, so a passenger who has "
         "already paid may not be able to cancel for free."
     ),
+    "Accept any voucher, credit, or other form of compensation offered by the air "
+    "carrier or foreign air carrier pursuant to paragraph (c) of this section.": (
+        'when you explain this refund, don\'t write "if you choose not to", which can '
+        "be misread. Write: you get this refund unless you accept the changed flight, "
+        "a rebooking, a voucher or a credit."
+    ),
 }
 # Amendment history and approval numbers are not part of the rule itself.
 NOT_RULES = {"HEAD", "CITA", "APPRO"}

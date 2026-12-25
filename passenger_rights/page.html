@@ -102,6 +102,11 @@ footer p { margin: .5rem 0 .75rem; font-size: .875rem; line-height: 1.4; }
 <script>
 const $ = (id) => document.getElementById(id);
 let current = null;
+const STEPS = {
+  rewording: "Rewording your question to match the rules…",
+  searching: "Searching the rules…",
+  writing: "Writing an answer from these passages…",
+};
 
 function make(tag, text, className) {
   const element = document.createElement(tag);
@@ -132,20 +137,49 @@ function sources(citations) {
   return list;
 }
 
-function passages(result) {
-  const cited = new Set(result.citations.map((piece) => piece.section));
+function passages(pieces) {
   const all = document.createElement("details");
-  const label = result.status === "answered" ? "Passages the search found" : "Closest passages, in case they help";
-  all.append(make("summary", `${label} (${result.passages.length})`, "muted"));
-  all.append(...result.passages.map((piece) => {
+  all.open = true;
+  all.append(make("summary", `Passages the search found (${pieces.length})`, "muted"));
+  all.append(...pieces.map((piece) => {
     const passage = make("details", "", "passage");
     const summary = document.createElement("summary");
-    const style = cited.has(piece.section) ? "sign" : "sign plain";
-    summary.append(make("span", `§ ${piece.section}`, style), piece.title);
+    const sign = make("span", `§ ${piece.section}`, "sign plain");
+    sign.dataset.section = piece.section;
+    summary.append(sign, piece.title);
     passage.append(summary, make("p", piece.text));
     return passage;
   }));
   return all;
+}
+
+function showProgress(message, { step, passages: pieces }) {
+  message.replaceChildren(make("p", STEPS[step], "muted"));
+  if (pieces.length) message.append(passages(pieces));
+}
+
+// Keeps the passages on the page, so one being read stays open. Says if one is.
+function showAnswer(message, result) {
+  const all = message.querySelector("details");
+  const cited = new Set(result.citations.map((piece) => piece.section));
+  for (const sign of all.querySelectorAll(".sign")) sign.classList.toggle("plain", !cited.has(sign.dataset.section));
+  if (result.status !== "answered") all.firstChild.textContent = `Closest passages, in case they help (${result.passages.length})`;
+  const reading = all.querySelector(".passage[open]") !== null;
+  all.open = reading;
+  message.firstChild.replaceWith(make("p", result.text), ...(cited.size ? [sources(result.citations)] : []));
+  return reading;
+}
+
+async function* readEvents(response) {
+  const reader = response.body.pipeThrough(new TextDecoderStream()).getReader();
+  let text = "";
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) return;
+    const lines = (text + value).split("\n");
+    text = lines.pop();
+    for (const line of lines) yield JSON.parse(line);
+  }
 }
 
 function showError(message, text, question) {
@@ -166,9 +200,11 @@ async function ask(question) {
   $("clear").hidden = false;
   $("send").disabled = true;
   const asked = addMessage("asked", question);
-  const message = addMessage("answer", "Searching the rules. This can take up to half a minute.");
+  const message = addMessage("answer", STEPS.rewording);
   message.firstChild.className = "muted";
   message.scrollIntoView({ block: "end" });
+  let problem = "The page can't reach its server. Check that it is still running.";
+  let reading = false;
   try {
     const response = await fetch("/api/ask", {
       method: "POST",
@@ -176,21 +212,28 @@ async function ask(question) {
       body: JSON.stringify({ question }),
       signal: request.signal,
     });
-    const body = await response.json().catch(() => ({}));
+    problem = "Something went wrong while answering.";
     if (response.ok) {
-      message.replaceChildren(make("p", body.text));
-      if (body.citations.length) message.append(sources(body.citations));
-      message.append(passages(body));
-    } else {
-      showError(message, typeof body.detail === "string" ? body.detail : "Something went wrong while answering.", question);
+      for await (const event of readEvents(response)) {
+        if (event.progress) {
+          showProgress(message, event.progress);
+          if (event.progress.passages.length) asked.scrollIntoView({ block: "start" });
+        } else if (event.answer) {
+          reading = showAnswer(message, event.answer);
+          problem = "";
+        } else if (event.error) {
+          problem = event.error;
+        }
+      }
     }
   } catch {
-    if (!request.signal.aborted) showError(message, "The page can't reach its server. Check that it is still running.", question);
+    // The problem to show is already set.
   }
   if (current !== request) return;
+  if (problem) showError(message, problem, question);
   current = null;
   $("send").disabled = false;
-  asked.scrollIntoView({ block: "start" });
+  if (!reading) asked.scrollIntoView({ block: "start" });
 }
 
 $("form").addEventListener("submit", (event) => {

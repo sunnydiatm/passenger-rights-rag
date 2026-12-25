@@ -40,7 +40,7 @@ Rewriting the question is what helped the search most. On the first 16 tuning qu
 | Keyword | 7 of 16 |
 | Meaning | 10 of 16 |
 | Combined and reranked | 12 of 16 |
-| **With the question rewritten once** | **15 of 16** |
+| **With the question rewritten once** | **14.5 of 16**, the average of four runs |
 
 [docs/RESULTS.md](docs/RESULTS.md) has every experiment, including the ones that didn't help.
 

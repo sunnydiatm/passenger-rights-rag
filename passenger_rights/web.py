@@ -11,7 +11,7 @@ from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
 
 from passenger_rights.answer import Answer, answer
-from passenger_rights.model import ask_model, patient
+from passenger_rights.model import ask_model, authorization, chosen_model, patient
 from passenger_rights.search import load_search
 
 PAGE = Path(__file__).with_name("page.html")
@@ -45,7 +45,7 @@ def ask(body: Ask, request: Request) -> Answer:
     """Answer a question, with its citations and the passages behind it."""
     state = request.app.state
     try:
-        return answer(body.question, state.search, state.model)
+        return answer(body.question, state.search, state.model, fall_back=True)
     except httpx.HTTPStatusError as error:
         if error.response.status_code == httpx.codes.TOO_MANY_REQUESTS:
             raise HTTPException(
@@ -62,6 +62,12 @@ def ask(body: Ask, request: Request) -> Answer:
         ) from error
 
 
-if __name__ == "__main__":
+def main() -> None:
+    """Start the page, unless the model isn't set up."""
+    authorization(*chosen_model())
     print(f"Open http://localhost:{PORT}")
     uvicorn.run(app, port=PORT, log_level="warning")
+
+
+if __name__ == "__main__":
+    main()

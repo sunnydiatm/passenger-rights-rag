@@ -2,6 +2,7 @@
 
 import json
 import re
+from collections.abc import Iterator
 from dataclasses import dataclass, field
 from typing import Literal
 
@@ -47,6 +48,14 @@ class Answer:
     passages: list[Piece] = field(default_factory=list)
 
 
+@dataclass(frozen=True)
+class Progress:
+    """A step that is starting, with the passages once they are found."""
+
+    step: Literal["rewording", "searching", "writing"]
+    passages: list[Piece] = field(default_factory=list)
+
+
 def rephrase(question: str, model: Model) -> list[str]:
     """Put a question in the rules' own wording, a few ways, for the search."""
     lines = model(REPHRASE, question, think=False).splitlines()
@@ -87,26 +96,37 @@ def read_reply(reply: str, passages: list[Piece]) -> Answer:
     return Answer("answered", text, citations, passages)
 
 
-def answer(
+def answer_steps(
     question: str, search: Search, model: Model, fall_back: bool = False
-) -> Answer:
-    """Find the best passages and answer from them.
+) -> Iterator[Progress | Answer]:
+    """Find the best passages and answer from them, reporting each step first.
 
     With fall_back, a model error while rewording leaves only the question to search
     with. Scoring doesn't use it, so that a score never mixes two kinds of search.
     """
+    yield Progress("rewording")
     try:
         rewordings = rephrase(question, model)
     except httpx.HTTPStatusError:
         if not fall_back:
             raise
         rewordings = []
+    yield Progress("searching")
     ranking = search.reranked(question, rewordings)[:PASSAGES]
     found = finish_sentences(ranking, search.pieces)
     passages = add_definitions(found, search.definitions)
+    yield Progress("writing", passages)
     context = "\n\n".join(
         f"[{p.section}] {p.title}\n{add_notes(p.text)}" for p in passages
     )
     message = f"Passages:\n\n{context}\n\nQuestion: {question}"
     reply = model(INSTRUCTIONS, message, as_json=True)
-    return read_reply(reply, passages)
+    yield read_reply(reply, passages)
+
+
+def answer(
+    question: str, search: Search, model: Model, fall_back: bool = False
+) -> Answer:
+    """Answer a question without reporting the steps."""
+    *_, result = answer_steps(question, search, model, fall_back)
+    return result

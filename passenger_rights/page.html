@@ -18,77 +18,90 @@
   --rule-text: Charter, "Bitstream Charter", Georgia, serif;
 }
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 body {
-  margin: 0; background: var(--page); color: var(--ink);
+  margin: 0; height: 100dvh; display: flex; flex-direction: column;
+  background: var(--page); color: var(--ink);
   font: 1rem/1.55 "Helvetica Neue", Helvetica, Arial, sans-serif;
 }
-main { max-width: 46rem; margin: 0 auto; padding: 3rem 1.25rem 4rem; }
-h1 { margin: 0 0 .5rem; font-size: 2rem; line-height: 1.15; text-wrap: balance; }
-h2 { margin: 2rem 0 .75rem; font-size: 1.125rem; }
+header, footer { flex: none; }
+.column { width: 100%; max-width: 46rem; margin: 0 auto; padding: 0 1.25rem; }
+.bar { display: flex; align-items: center; justify-content: space-between; min-height: 3.5rem; }
+h1 { margin: 0; font-size: 1.125rem; }
+h2 { margin: 0 0 .5rem; font-size: 1.75rem; line-height: 1.2; text-wrap: balance; }
 p { margin: 0 0 .75rem; text-wrap: pretty; }
 .muted { color: var(--muted); }
-form { display: flex; gap: .5rem; margin: 1.5rem 0 .75rem; }
-input, button { font: inherit; color: inherit; border-radius: .375rem; }
-input {
-  flex: 1; min-width: 0; padding: .75rem .875rem;
-  border: 1px solid var(--line); background: var(--panel);
-}
-.ask {
-  padding: .75rem 1.25rem; border: 0; background: var(--sign);
-  color: var(--sign-ink); font-weight: 700; cursor: pointer;
-}
-.ask:disabled { opacity: .55; cursor: default; }
-:focus-visible { outline: 3px solid light-dark(#0b62c4, #7db7ff); outline-offset: 2px; }
-.examples { display: flex; flex-wrap: wrap; gap: .25rem 1rem; padding: 0; margin: 0; list-style: none; }
-.examples button {
+button, textarea { font: inherit; color: inherit; border-radius: .375rem; }
+button { cursor: pointer; }
+.link {
   padding: .25rem 0; border: 0; background: none; text-align: left;
-  text-decoration: underline; text-underline-offset: 3px; cursor: pointer;
+  text-decoration: underline; text-underline-offset: 3px;
 }
-#result { margin-top: 2.5rem; }
-#asked { margin: 0 0 .75rem; font-size: 1.375rem; line-height: 1.3; }
-#text { font-size: 1.125rem; max-width: 40rem; }
-.sources { padding: 0; margin: 0; list-style: none; }
-.sources li { display: flex; gap: .75rem; align-items: baseline; margin-bottom: .625rem; }
+main { flex: 1; min-height: 0; overflow-y: auto; }
+#welcome { padding-top: 2.5rem; }
+.examples { padding: 0; margin: 1.25rem 0 0; list-style: none; }
+.examples li { margin-bottom: .5rem; }
+#log { padding-top: 1rem; padding-bottom: 1rem; }
+.message { margin-bottom: 1.5rem; overflow-wrap: anywhere; }
+.asked {
+  width: fit-content; max-width: 85%; margin-left: auto; padding: .625rem .875rem;
+  border-radius: .75rem; background: var(--sign); color: var(--sign-ink); white-space: pre-wrap;
+}
+.sources { padding: 0; margin: 0 0 .75rem; list-style: none; }
+.sources li { display: flex; gap: .75rem; align-items: baseline; margin-bottom: .5rem; }
 a { color: inherit; text-underline-offset: 3px; }
 .sign {
   flex: none; padding: .0625rem .5rem; border-radius: .25rem; background: var(--sign);
   color: var(--sign-ink); font-weight: 700; font-variant-numeric: tabular-nums;
 }
 .sign.plain { background: none; color: inherit; outline: 1px solid var(--line); }
-details { margin-bottom: .5rem; padding: .75rem 1rem; border-radius: .5rem; background: var(--panel); }
 summary { cursor: pointer; }
-summary .sign { margin: 0 .5rem 0 .25rem; }
-details p { margin: .75rem 0 0; font-family: var(--rule-text); overflow-wrap: anywhere; }
-footer { margin-top: 3rem; font-size: .9375rem; }
-@media (max-width: 30rem) { main { padding-top: 1.75rem; } form { flex-direction: column; } }
+.passage { margin-top: .5rem; padding: .75rem 1rem; border-radius: .5rem; background: var(--panel); }
+.passage .sign { margin: 0 .5rem 0 .25rem; }
+.passage p { margin: .75rem 0 0; font-family: var(--rule-text); }
+form { display: flex; gap: .5rem; align-items: flex-end; padding-top: .75rem; }
+textarea {
+  flex: 1; min-width: 0; max-height: 9rem; padding: .6875rem .875rem; resize: none;
+  field-sizing: content; border: 1px solid var(--line); background: var(--panel);
+}
+.send {
+  padding: .75rem 1.25rem; border: 0; background: var(--sign);
+  color: var(--sign-ink); font-weight: 700;
+}
+button:disabled { opacity: .55; cursor: default; }
+:focus-visible { outline: 3px solid light-dark(#0b62c4, #7db7ff); outline-offset: 2px; }
+footer p { margin: .5rem 0 .75rem; font-size: .875rem; line-height: 1.4; }
 </style>
 </head>
 <body>
-<main>
-  <h1>What are you owed when a flight goes wrong?</h1>
-  <p class="muted">Answers from the US Department of Transportation's rules, with the section each one comes from.</p>
+<header class="column bar">
+  <h1>Passenger rights</h1>
+  <button class="link" type="button" id="clear" hidden>New chat</button>
+</header>
 
-  <form id="form">
-    <input id="question" aria-label="Your question" placeholder="My flight was canceled. Can I get my money back?" minlength="3" maxlength="500" required autocomplete="off">
-    <button class="ask" id="ask">Ask</button>
-  </form>
-  <ul class="examples" aria-label="Example questions">
-    <li><button type="button">I got bumped from a full flight. What am I owed?</button></li>
-    <li><button type="button">Can an airline refuse my service dog because of its breed?</button></li>
-    <li><button type="button">How big can my carry-on bag be?</button></li>
-  </ul>
-
-  <section id="result" aria-live="polite" hidden>
-    <h2 id="asked"></h2>
-    <p id="text"></p>
-    <div id="cited" hidden><h2>Where this comes from</h2><ul class="sources" id="sources"></ul></div>
-    <div id="read" hidden><h2 id="found"></h2><div id="passages"></div></div>
+<main id="scroll">
+  <section class="column" id="welcome">
+    <h2>What are you owed when a flight goes wrong?</h2>
+    <p class="muted">Answers from the US Department of Transportation's rules, with the section each one comes from. Each question is answered on its own, so include the details every time.</p>
+    <ul class="examples" aria-label="Example questions">
+      <li><button class="link" type="button">I got bumped from a full flight. What am I owed?</button></li>
+      <li><button class="link" type="button">Can an airline refuse my service dog because of its breed?</button></li>
+      <li><button class="link" type="button">How big can my carry-on bag be?</button></li>
+    </ul>
   </section>
-
-  <footer class="muted">Not legal advice. An AI model writes the answers and can get them wrong, so check the linked rule. Covers flights to, from or within the US, using the rules as of December 18, 2026.</footer>
+  <div class="column" id="log" role="log" aria-label="Conversation"></div>
 </main>
+
+<footer class="column">
+  <form id="form">
+    <textarea id="question" rows="1" aria-label="Your question" placeholder="Ask about your flight" minlength="3" maxlength="500" required></textarea>
+    <button class="send" id="send">Send</button>
+  </form>
+  <p class="muted">Not legal advice. An AI model writes the answers and can get them wrong, so check the linked rule. Covers flights to, from or within the US, using the rules as of December 18, 2026.</p>
+</footer>
 <script>
 const $ = (id) => document.getElementById(id);
+let current = null;
 
 function make(tag, text, className) {
   const element = document.createElement(tag);
@@ -97,9 +110,17 @@ function make(tag, text, className) {
   return element;
 }
 
-function show(result) {
-  $("text").textContent = result.text;
-  $("sources").replaceChildren(...result.citations.map((piece) => {
+function addMessage(who, text) {
+  const message = make("div", "", `message ${who}`);
+  message.append(make(who === "asked" ? "span" : "p", text));
+  $("log").append(message);
+  return message;
+}
+
+function sources(citations) {
+  const list = make("ul", "", "sources");
+  list.setAttribute("aria-label", "Rules cited");
+  list.append(...citations.map((piece) => {
     const item = document.createElement("li");
     const link = make("a", piece.title);
     link.href = piece.url;
@@ -108,50 +129,94 @@ function show(result) {
     item.append(make("span", `§ ${piece.section}`, "sign"), link);
     return item;
   }));
-  $("cited").hidden = result.citations.length === 0;
+  return list;
+}
+
+function passages(result) {
   const cited = new Set(result.citations.map((piece) => piece.section));
-  $("passages").replaceChildren(...result.passages.map((piece) => {
-    const details = document.createElement("details");
+  const all = document.createElement("details");
+  const label = result.status === "answered" ? "Passages the search found" : "Closest passages, in case they help";
+  all.append(make("summary", `${label} (${result.passages.length})`, "muted"));
+  all.append(...result.passages.map((piece) => {
+    const passage = make("details", "", "passage");
     const summary = document.createElement("summary");
     const style = cited.has(piece.section) ? "sign" : "sign plain";
     summary.append(make("span", `§ ${piece.section}`, style), piece.title);
-    details.append(summary, make("p", piece.text));
-    return details;
+    passage.append(summary, make("p", piece.text));
+    return passage;
   }));
-  $("found").textContent = result.status === "answered" ? "Passages the search found" : "Closest passages, in case they help";
-  $("read").hidden = false;
+  return all;
+}
+
+function showError(message, text, question) {
+  const again = make("button", "Try again", "link");
+  again.type = "button";
+  again.addEventListener("click", () => {
+    if (current) return;
+    message.previousElementSibling.remove();
+    message.remove();
+    ask(question);
+  });
+  message.replaceChildren(make("p", text), again);
 }
 
 async function ask(question) {
-  $("result").hidden = false;
-  $("cited").hidden = $("read").hidden = true;
-  $("asked").textContent = question;
-  $("text").textContent = "Searching the rules and writing an answer. This can take up to half a minute.";
-  $("ask").disabled = true;
+  const request = current = new AbortController();
+  $("welcome").hidden = true;
+  $("clear").hidden = false;
+  $("send").disabled = true;
+  const asked = addMessage("asked", question);
+  const message = addMessage("answer", "Searching the rules. This can take up to half a minute.");
+  message.firstChild.className = "muted";
+  message.scrollIntoView({ block: "end" });
   try {
     const response = await fetch("/api/ask", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ question }),
+      signal: request.signal,
     });
-    const body = await response.json();
-    if (response.ok) show(body);
-    else $("text").textContent = typeof body.detail === "string" ? body.detail : "Ask a question of 3 to 500 characters.";
+    const body = await response.json().catch(() => ({}));
+    if (response.ok) {
+      message.replaceChildren(make("p", body.text));
+      if (body.citations.length) message.append(sources(body.citations));
+      message.append(passages(body));
+    } else {
+      showError(message, typeof body.detail === "string" ? body.detail : "Something went wrong while answering.", question);
+    }
   } catch {
-    $("text").textContent = "The page can't reach its server. Check that it is still running.";
+    if (!request.signal.aborted) showError(message, "The page can't reach its server. Check that it is still running.", question);
   }
-  $("ask").disabled = false;
+  if (current !== request) return;
+  current = null;
+  $("send").disabled = false;
+  asked.scrollIntoView({ block: "start" });
 }
 
 $("form").addEventListener("submit", (event) => {
   event.preventDefault();
-  if (!$("ask").disabled) ask($("question").value.trim());
+  const question = $("question").value.trim();
+  if (current || question.length < 3) return;
+  $("question").value = "";
+  ask(question);
+});
+$("question").addEventListener("keydown", (event) => {
+  if (event.key !== "Enter" || event.shiftKey || event.isComposing) return;
+  event.preventDefault();
+  if (!current) $("form").requestSubmit();
+});
+$("clear").addEventListener("click", () => {
+  current?.abort();
+  current = null;
+  $("log").replaceChildren();
+  $("welcome").hidden = false;
+  $("clear").hidden = true;
+  $("send").disabled = false;
+  $("question").focus();
 });
 document.querySelectorAll(".examples button").forEach((button) => {
   button.addEventListener("click", () => {
-    if ($("ask").disabled) return;
-    $("question").value = button.textContent;
-    ask(button.textContent);
+    if (!current) ask(button.textContent);
   });
 });
 </script>

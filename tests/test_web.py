@@ -54,13 +54,41 @@ def test_a_missing_model_is_explained():
     assert "Check that it is running" in response.json()["detail"]
 
 
+def test_a_failed_rewording_still_gets_an_answer():
+    record = {"covered": True, "answer": "You are paid.", "sections": ["1.1"]}
+
+    def ask_model(instructions, message, as_json=False, think=True):
+        if not as_json:
+            request = httpx.Request("POST", "http://model")
+            httpx.Response(503, request=request).raise_for_status()
+        return json.dumps(record)
+
+    use(ask_model)
+    response = client.post("/api/ask", json={"question": "my bag is lost"})
+    assert (response.status_code, response.json()["status"]) == (200, "answered")
+
+
+@pytest.mark.parametrize(("key", "starts"), [("", False), ("g", True)])
+def test_the_page_starts_only_with_a_key(monkeypatch, key, starts):
+    started = []
+    monkeypatch.setenv("MODEL", "gemini:gemini-3.8-flash")
+    monkeypatch.setenv("GEMINI_API_KEY", key)
+    monkeypatch.setattr(web.uvicorn, "run", lambda *a, **options: started.append(a))
+    if starts:
+        web.main()
+    else:
+        with pytest.raises(SystemExit, match="GEMINI_API_KEY"):
+            web.main()
+    assert bool(started) == starts
+
+
 def test_an_empty_question_is_refused():
     assert client.post("/api/ask", json={"question": ""}).status_code == 422
 
 
 @pytest.mark.parametrize(
     ("error", "failures", "calls", "status"),
-    [(503, 1, 3, 200), (503, 9, 3, 503), (429, 9, 1, 503), ("timeout", 9, 1, 503)],
+    [(503, 1, 3, 200), (503, 9, 6, 503), (429, 9, 2, 503), ("timeout", 9, 1, 503)],
 )
 def test_the_page_retries_only_an_overloaded_model(
     monkeypatch, error, failures, calls, status

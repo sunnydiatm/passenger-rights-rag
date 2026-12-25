@@ -5,6 +5,8 @@ import re
 from dataclasses import dataclass, field
 from typing import Literal
 
+import httpx
+
 from passenger_rights.model import Model
 from passenger_rights.rules import Piece, add_definitions, add_notes, finish_sentences
 from passenger_rights.search import Search
@@ -52,28 +54,54 @@ def rephrase(question: str, model: Model) -> list[str]:
     return [version for version in versions if version][:REWORDINGS]
 
 
+def section_numbers(value: object) -> list[str]:
+    """Read the cited section numbers, or none if any citation has no number.
+
+    A paragraph, as in 260.6(a), counts as a citation of its section.
+    """
+    cited = value if isinstance(value, list) else [value]
+    # Some sections end in a letter, such as 250.2b.
+    numbers = [re.findall(r"\d+\.\d+[a-z]?", str(citation)) for citation in cited]
+    return [n for found in numbers for n in found] if all(numbers) else []
+
+
 def read_reply(reply: str, passages: list[Piece]) -> Answer:
     """Turn the model's reply into an answer, unless it can't be backed up."""
     unverified = Answer("unverified", UNVERIFIED, passages=passages)
     found = re.search(r"\{.*\}", reply, re.DOTALL)
     try:
-        record = json.loads(found.group()) if found else {}
+        # Numbers stay as text, or section 250.10 would become 250.1.
+        record = json.loads(found.group(), parse_float=str) if found else {}
     except json.JSONDecodeError:
         return unverified
-    if record.get("covered") is False:
+    if str(record.get("covered")).lower() == "false":
         return Answer("not_covered", NOT_COVERED, passages=passages)
     text = record.get("answer")
-    sections = [str(s).strip("§ ") for s in record.get("sections") or []]
+    sections = section_numbers(record.get("sections"))
     sources = {piece.section: piece for piece in reversed(passages)}
-    if not text or not sections or any(s not in sources for s in sections):
+    if not isinstance(text, str) or not text:
+        return unverified
+    if not sections or any(section not in sources for section in sections):
         return unverified
     citations = [sources[section] for section in dict.fromkeys(sections)]
     return Answer("answered", text, citations, passages)
 
 
-def answer(question: str, search: Search, model: Model) -> Answer:
-    """Find the best passages and answer from them."""
-    ranking = search.reranked(question, rephrase(question, model))[:PASSAGES]
+def answer(
+    question: str, search: Search, model: Model, fall_back: bool = False
+) -> Answer:
+    """Find the best passages and answer from them.
+
+    With fall_back, a model error while rewording leaves only the question to search
+    with. Scoring doesn't use it, so that a score never mixes two kinds of search.
+    """
+    try:
+        rewordings = rephrase(question, model)
+    except httpx.HTTPStatusError:
+        if not fall_back:
+            raise
+        rewordings = []
+    ranking = search.reranked(question, rewordings)[:PASSAGES]
     found = finish_sentences(ranking, search.pieces)
     passages = add_definitions(found, search.definitions)
     context = "\n\n".join(

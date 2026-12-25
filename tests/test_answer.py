@@ -4,9 +4,16 @@ import httpx
 import pytest
 
 from passenger_rights import model, rules
-from passenger_rights.answer import NOT_COVERED, answer, read_reply, rephrase
+from passenger_rights.answer import (
+    NOT_COVERED,
+    answer,
+    read_reply,
+    rephrase,
+    section_numbers,
+)
 from passenger_rights.evaluate_answers import is_right
 from passenger_rights.questions import Question
+from passenger_rights.rules import Piece
 from tests.test_search import PIECES, SEARCH
 
 
@@ -62,6 +69,54 @@ def test_an_answer_that_cannot_be_backed_up_is_rejected(text):
     result = read_reply(text, PIECES)
     assert result.status == "unverified"
     assert result.citations == []
+
+
+NUMBERS = ("250.1", "250.2", "250.2b", "250.6", "250.10")
+
+
+def test_every_section_number_can_be_cited():
+    for section in rules.load_sections():
+        assert section_numbers([f"§ {section.number}(a)"]) == [section.number]
+
+
+@pytest.mark.parametrize(
+    ("sections", "cited"),
+    [
+        ('["250.6(a)"]', ["250.6"]),
+        ('["§ 250.6(b)(1)", "250.10"]', ["250.6", "250.10"]),
+        ('"250.6"', ["250.6"]),
+        ("250.6", ["250.6"]),
+        ("[250.10]", ["250.10"]),
+        ('["250.2b(a)"]', ["250.2b"]),
+        ('["250.6", "the refund rule"]', []),
+        ('["250.60"]', []),
+        ("null", []),
+        ("250", []),
+    ],
+)
+def test_citations_are_read_however_they_are_written(sections, cited):
+    passages = [Piece(n, "Rule", "url", "") for n in NUMBERS]
+    text = f'{{"covered": true, "answer": "Yes.", "sections": {sections}}}'
+    result = read_reply(text, passages)
+    assert [piece.section for piece in result.citations] == cited
+    assert result.status == ("answered" if cited else "unverified")
+
+
+def test_a_refusal_written_as_text_is_still_a_refusal():
+    assert read_reply(reply("false"), PIECES).status == "not_covered"
+
+
+def test_an_answer_that_is_not_text_is_rejected():
+    assert read_reply(reply(text={"amount": 5}), PIECES).status == "unverified"
+
+
+def test_scoring_stops_when_rewording_fails():
+    def fail(*args, **options):
+        request = httpx.Request("POST", "http://model")
+        httpx.Response(503, request=request).raise_for_status()
+
+    with pytest.raises(httpx.HTTPStatusError):
+        answer("my bag is lost", SEARCH, fail)
 
 
 def test_a_reply_wrapped_in_other_text_is_read():

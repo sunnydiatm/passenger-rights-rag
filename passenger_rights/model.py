@@ -68,21 +68,25 @@ def model_name() -> str:
     return chosen_model()[1]
 
 
+def authorization(provider: Provider, name: str) -> dict[str, str]:
+    """Return the header that carries the provider's key, if it needs one."""
+    if not provider.key:
+        return {}
+    key = os.getenv(provider.key)
+    if not key:
+        raise SystemExit(f"Add {provider.key} to .env to use {name}.")
+    return {"Authorization": f"Bearer {key}"}
+
+
 def ask_model(
     instructions: str, message: str, as_json: bool = False, think: bool = True
 ) -> str:
     """Ask the chosen model."""
     provider, name = chosen_model()
-    headers = {}
-    if provider.key:
-        key = os.getenv(provider.key)
-        if not key:
-            raise SystemExit(f"Add {provider.key} to .env to use {name}.")
-        headers["Authorization"] = f"Bearer {key}"
     effort = provider.effort(think)
     response = httpx.post(
         f"{provider.url}/chat/completions",
-        headers=headers,
+        headers=authorization(provider, name),
         json={
             "model": name,
             "messages": [

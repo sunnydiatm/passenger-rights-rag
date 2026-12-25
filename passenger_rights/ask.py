@@ -9,7 +9,8 @@ from passenger_rights.search import load_search
 
 def main() -> None:
     """Print the answer and its citations."""
-    result = answer(" ".join(sys.argv[1:]), load_search(), ask_model)
+    question = " ".join(sys.argv[1:])
+    result = answer(question, load_search(), ask_model, fall_back=True)
     print(f"\n{result.text}\n")
     for piece in result.citations:
         print(f"§ {piece.section} {piece.title}\n{piece.url}\n")

@@ -14,6 +14,7 @@ SPLITS = {
     "held_back": "Held back, scored on December 23, 2026",
     "tuning_2": "Second tuning set",
     "held_back_2": "Second held-back set",
+    "held_back_3": "Third held-back set, not scored yet",
 }
 INTRO = """# The test questions
 
@@ -32,6 +33,8 @@ class Question:
     # Each need maps the sections that can meet it to the sentence that proves it.
     needs: list[dict[str, str]]
     why_not: str = ""
+    # What a right answer has to say, for scoring more than its citations.
+    expected: str = ""
 
 
 def load_questions() -> list[Question]:
@@ -53,6 +56,8 @@ def review_page() -> str:
                 for section, quote in need.items():
                     link = f"[§ {section}]({urls[section]})"
                     lines.append(f'- {label}{link}: "{quote}"')
+            if question.expected:
+                lines.append(f"- A right answer: {question.expected}")
             if question.why_not:
                 lines.append(f"- Not covered. {question.why_not}")
             lines.append("")

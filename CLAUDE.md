@@ -10,7 +10,7 @@ Read `docs/PLAN.md` for the phases and what is still open, and `docs/RESULTS.md`
 - Never push to `main`. Work on a feature branch, and open a pull request once the work functions. The user approves every merge.
 - Commit with this repo's Git identity, which uses a GitHub noreply address. Never put a personal email address in a commit.
 - Never commit `.env` or show the API key.
-- Don't score or tune on the held-back questions. Each set is scored once, with `--split`. Both `held_back` and `held_back_2` have been scored, so another search change needs new questions.
+- Don't score or tune on the held-back questions. Each set is scored once, with `--split`. `held_back` and `held_back_2` have been scored. `held_back_3` has not: don't run the search or a model on it until the user has reviewed its questions and the designs to compare are fixed.
 - Don't edit `docs/QUESTIONS.md` by hand. `passenger_rights/questions.py` generates it from `data/questions.json`.
 - Tests never call a real model.
 - A right citation isn't a right answer. Read the answers against the rules before calling a model good enough.

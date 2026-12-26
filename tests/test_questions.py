@@ -1,7 +1,7 @@
 import re
 from collections import Counter
 
-from passenger_rights.questions import REVIEW, SPLITS, load_questions, review_page
+from evals.questions import REVIEW, SPLITS, load_questions, review_page
 from passenger_rights.rules import PARTS, load_sections
 
 QUESTIONS = load_questions()

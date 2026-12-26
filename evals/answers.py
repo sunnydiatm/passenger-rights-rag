@@ -1,8 +1,11 @@
 """Score the written answers: right citations, and refusing what isn't covered."""
 
 import argparse
+import json
 from collections.abc import Callable
+from pathlib import Path
 
+from evals.questions import SPLITS, Question, load_questions
 from passenger_rights.answer import (
     Answer,
     answer,
@@ -11,7 +14,6 @@ from passenger_rights.answer import (
     whole_rules,
 )
 from passenger_rights.model import Model, ask_model, cached, model_name, patient
-from passenger_rights.questions import SPLITS, Question, load_questions
 from passenger_rights.search import load_search
 
 
@@ -43,6 +45,7 @@ def main() -> None:
     parser.add_argument(
         "--design", choices=["search", "all", "retry"], default="search"
     )
+    parser.add_argument("--save", type=Path, help="write the answers here, to grade")
     options = parser.parse_args()
     split = options.split
     questions = [q for q in load_questions() if q.split == split]
@@ -51,6 +54,23 @@ def main() -> None:
     for run in range(1, options.runs + 1):
         model = cached(patient(ask_model), run)
         runs.append([ask(q.question, model) for q in questions])
+    if options.save:
+        rows = [
+            {
+                "id": q.id,
+                "design": options.design,
+                "run": run,
+                "status": result.status,
+                "sections": [piece.section for piece in result.citations],
+                "answer": result.text,
+                "grade": "",
+                "why": "",
+            }
+            for run, results in enumerate(runs, 1)
+            for q, result in zip(questions, results, strict=True)
+        ]
+        text = json.dumps(rows, indent=1, ensure_ascii=False)
+        options.save.write_text(text + "\n", encoding="utf-8")
     print(f"{model_name()}, {split} questions, {options.design} design\n")
     for run, results in enumerate(runs, 1):
         scored = list(zip(questions, results, strict=True))

@@ -7,18 +7,18 @@ from pathlib import Path
 from passenger_rights.rules import load_sections
 
 ROOT = Path(__file__).parents[1]
-QUESTIONS = ROOT / "data" / "questions.json"
+QUESTIONS = Path(__file__).with_name("questions.json")
 REVIEW = ROOT / "docs" / "QUESTIONS.md"
 SPLITS = {
     "tuning": "Tuning",
     "held_back": "Held back, scored on December 23, 2026",
     "tuning_2": "Second tuning set",
     "held_back_2": "Second held-back set",
-    "held_back_3": "Third held-back set, not scored yet",
+    "held_back_3": "Third held-back set, scored on December 26, 2026",
 }
 INTRO = """# The test questions
 
-Made from `data/questions.json` by `uv run -m passenger_rights.questions`.
+Made from `evals/questions.json` by `uv run -m evals.questions`.
 
 A question with two needs is only fully answered by finding both. Where a need lists
 several sections, any one of them is enough.

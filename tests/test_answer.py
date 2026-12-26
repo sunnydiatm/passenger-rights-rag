@@ -3,6 +3,8 @@ import json
 import httpx
 import pytest
 
+from evals.answers import is_right
+from evals.questions import Question
 from passenger_rights import model, rules
 from passenger_rights.answer import (
     NOT_COVERED,
@@ -14,8 +16,6 @@ from passenger_rights.answer import (
     section_numbers,
     whole_rules,
 )
-from passenger_rights.evaluate_answers import is_right
-from passenger_rights.questions import Question
 from passenger_rights.rules import Piece
 from tests.test_search import PIECES, SEARCH
 

@@ -1,6 +1,6 @@
 # The test questions
 
-Made from `data/questions.json` by `uv run -m passenger_rights.questions`.
+Made from `evals/questions.json` by `uv run -m evals.questions`.
 
 A question with two needs is only fully answered by finding both. Where a need lists
 several sections, any one of them is enough.
@@ -444,7 +444,7 @@ several sections, any one of them is enough.
 
 - Not covered. Each airline sets its own check-in times.
 
-## Third held-back set, not scored yet
+## Third held-back set, scored on December 26, 2026
 
 **Q101. Is it even legal for airlines to sell more tickets than there are seats?**
 

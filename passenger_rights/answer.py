@@ -3,13 +3,19 @@
 import json
 import re
 from collections.abc import Iterator
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from typing import Literal
 
 import httpx
 
 from passenger_rights.model import Model
-from passenger_rights.rules import Piece, add_definitions, add_notes, finish_sentences
+from passenger_rights.rules import (
+    Piece,
+    add_definitions,
+    add_notes,
+    finish_sentences,
+    load_sections,
+)
 from passenger_rights.search import Search
 
 PASSAGES = 5
@@ -96,6 +102,37 @@ def read_reply(reply: str, passages: list[Piece]) -> Answer:
     return Answer("answered", text, citations, passages)
 
 
+def write_answer(question: str, passages: list[Piece], model: Model) -> Answer:
+    """Answer from the passages, and check the citations."""
+    context = "\n\n".join(
+        f"[{p.section}] {p.title}\n{add_notes(p.text)}" for p in passages
+    )
+    message = f"Passages:\n\n{context}\n\nQuestion: {question}"
+    return read_reply(model(INSTRUCTIONS, message, as_json=True), passages)
+
+
+def whole_rules() -> list[Piece]:
+    """Return every section whole, for a model that reads all the rules at once."""
+    return [Piece(s.number, s.title, s.url, s.text) for s in load_sections()]
+
+
+def answer_from_all(question: str, rules: list[Piece], model: Model) -> Answer:
+    """Answer from all the rules, without a search."""
+    result = write_answer(question, rules, model)
+    return replace(result, passages=result.citations)
+
+
+def answer_with_retry(
+    question: str, search: Search, rules: list[Piece], model: Model
+) -> Answer:
+    """Answer from the search, and from all the rules if that finds no answer."""
+    result = answer(question, search, model)
+    if result.status == "answered":
+        return result
+    retried = answer_from_all(question, rules, model)
+    return retried if retried.status == "answered" else result
+
+
 def answer_steps(
     question: str, search: Search, model: Model, fall_back: bool = False
 ) -> Iterator[Progress | Answer]:
@@ -116,12 +153,7 @@ def answer_steps(
     found = finish_sentences(ranking, search.pieces)
     passages = add_definitions(found, search.definitions)
     yield Progress("writing", passages)
-    context = "\n\n".join(
-        f"[{p.section}] {p.title}\n{add_notes(p.text)}" for p in passages
-    )
-    message = f"Passages:\n\n{context}\n\nQuestion: {question}"
-    reply = model(INSTRUCTIONS, message, as_json=True)
-    yield read_reply(reply, passages)
+    yield write_answer(question, passages, model)
 
 
 def answer(

@@ -981,5 +981,414 @@
     "question": "How early do I need to be at the airport?",
     "needs": [],
     "why_not": "Each airline sets its own check-in times."
+  },
+  {
+    "id": "Q101",
+    "split": "held_back_3",
+    "question": "Is it even legal for airlines to sell more tickets than there are seats?",
+    "needs": [
+      {
+        "250.11": "Airline flights may be overbooked"
+      }
+    ],
+    "expected": "Yes. Flights may be overbooked, but the airline must ask for volunteers first, and most people bumped against their will are owed compensation."
+  },
+  {
+    "id": "Q102",
+    "split": "held_back_3",
+    "question": "They bumped me and rushed me onto another plane before anyone could pay me. When should the money reach me?",
+    "needs": [
+      {
+        "250.8": "tender shall be made by mail or other means within 24 hours after the time the denied boarding occurs",
+        "250.9": "the payment shall be sent to the passenger within 24 hours"
+      }
+    ],
+    "expected": "Within 24 hours of being bumped."
+  },
+  {
+    "id": "Q103",
+    "split": "held_back_3",
+    "question": "My dad felt ill while our plane sat on the taxiway for two hours. Did the airline have to get him help?",
+    "needs": [
+      {
+        "259.4": "adequate medical attention if needed, during a tarmac delay"
+      }
+    ],
+    "expected": "Yes. The airline must make sure there is adequate medical attention, if needed, during a tarmac delay."
+  },
+  {
+    "id": "Q104",
+    "split": "held_back_3",
+    "question": "I've caught something seriously contagious and can't travel. If I ask for a flight credit, how long will it last?",
+    "needs": [
+      {
+        "259.5": "do not expire for at least five years from the date of issuance to a consumer due to a serious communicable disease"
+      }
+    ],
+    "expected": "At least five years from the date it is issued."
+  },
+  {
+    "id": "Q105",
+    "split": "held_back_3",
+    "question": "Where can I find the address for sending the airline a complaint?",
+    "needs": [
+      {
+        "259.7": "on all e-ticket confirmations and, upon request, at each ticket counter and boarding gate"
+      }
+    ],
+    "expected": "On the airline's website, on e-ticket confirmations, and on request at its ticket counters and gates."
+  },
+  {
+    "id": "Q106",
+    "split": "held_back_3",
+    "question": "I used miles to book and now they owe me a refund. Do I get miles back, or money?",
+    "needs": [
+      {
+        "260.10": "the refund must be issued promptly in the original form of payment",
+        "259.5": "Providing prompt refunds in the original form of payment"
+      }
+    ],
+    "expected": "Miles, because refunds go back the way you paid, unless you agree to a cash equivalent."
+  },
+  {
+    "id": "Q107",
+    "split": "held_back_3",
+    "question": "I was bumped and offered a check, but I think I'm owed more. Can I say no and sue?",
+    "needs": [
+      {
+        "250.9": "the passenger may decline the payment and seek to recover damages in a court of law or in some other manner"
+      }
+    ],
+    "expected": "Yes. You can decline the payment and seek damages in court. Accepting it may end the airline's liability."
+  },
+  {
+    "id": "Q108",
+    "split": "held_back_3",
+    "question": "Is there a deadline for making a claim against the airline, and who can tell me what it is?",
+    "needs": [
+      {
+        "253.5": "Claim restrictions, including time periods within which passengers must file a claim"
+      }
+    ],
+    "expected": "The airline's terms may set a deadline. You can ask anywhere in the US that sells its tickets."
+  },
+  {
+    "id": "Q109",
+    "split": "held_back_3",
+    "question": "My wife uses a wheelchair, and the plane they switched us to lacks the accessible toilet she needs. If she cancels, can I get my own fare back too?",
+    "needs": [
+      {
+        "260.6": "must also provide a full and prompt refund to any individuals in the same reservation",
+        "259.5": "properly refunding passengers with disabilities and individuals in the same reservation"
+      }
+    ],
+    "expected": "Yes, if you are both on the same reservation and you don't want to travel without her."
+  },
+  {
+    "id": "Q110",
+    "split": "held_back_3",
+    "question": "Does an airline have to say publicly what it does about food and hotels when it cancels?",
+    "needs": [
+      {
+        "259.9": "Compensation (regarding rebooking options, refunds, meals, and lodging) for flight cancellations",
+        "259.5": "Identifying the services it provides to mitigate passenger inconveniences resulting from flight cancellations and misconnections"
+      }
+    ],
+    "expected": "Yes. It must publish this, but these rules don't say that it must provide food or a hotel after a cancellation."
+  },
+  {
+    "id": "Q111",
+    "split": "held_back_3",
+    "question": "I paid $300 one way from Austin to Chicago, got bumped, and will land 90 minutes later than planned. How much do they owe me?",
+    "needs": [
+      {
+        "250.5": "more than one hour but less than two hours after the planned arrival time",
+        "250.9": "1 to 2 hour arrival delay: 200% of one-way fare"
+      }
+    ],
+    "expected": "At least $600, which is 200% of the one-way fare and under the $1,075 limit."
+  },
+  {
+    "id": "Q112",
+    "split": "held_back_3",
+    "question": "Does the airline have to warn me on my ticket that there's a cap on what it pays for lost bags?",
+    "needs": [
+      {
+        "254.5": "Notice of any monetary limitation on its baggage liability to passengers",
+        "253.5": "Limits on the air carrier's liability for personal injury or death of passengers, and for loss, damage, or delay of goods and baggage"
+      }
+    ],
+    "expected": "Yes. Written notice must come on or with the ticket."
+  },
+  {
+    "id": "Q113",
+    "split": "held_back_3",
+    "question": "Can I ring the airline to check whether my flight is late?",
+    "needs": [
+      {
+        "259.8": "via the carrier's telephone reservation system upon inquiry by any person"
+      }
+    ],
+    "expected": "Yes. The status must be available by phone to anyone who asks, and also on the website and at the gate."
+  },
+  {
+    "id": "Q114",
+    "split": "held_back_3",
+    "question": "I paid extra for a window seat, but they changed planes and put me in the middle. Do I get that charge back?",
+    "needs": [
+      {
+        "260.4": "service not provided because of aircraft substitution, equipment malfunction"
+      }
+    ],
+    "expected": "Yes, the seat fee must be refunded. If only some passengers were affected, you need to tell the airline."
+  },
+  {
+    "id": "Q115",
+    "split": "held_back_3",
+    "question": "They want to give me free flights if I give up my seat on a full plane. Do they have to tell me the catches first?",
+    "needs": [
+      {
+        "250.2b": "the carrier must disclose all material restrictions, including but not limited to administrative fees",
+        "259.5": "Disclosing any material restrictions, conditions, or limitations on travel credits, vouchers, or other compensation offered"
+      }
+    ],
+    "expected": "Yes. All material restrictions, such as fees and blackout dates, must be disclosed before you decide."
+  },
+  {
+    "id": "Q116",
+    "split": "held_back_3",
+    "question": "They wouldn't let my service dog on the plane. Will I get the reason in writing?",
+    "needs": [
+      {
+        "382.79": "either at the airport, or within 10 calendar days of the refusal of transportation"
+      }
+    ],
+    "expected": "Yes, at the airport or within 10 calendar days."
+  },
+  {
+    "id": "Q117",
+    "split": "held_back_3",
+    "question": "My son has Tourette's and shouts without meaning to. Can they turn him away because it bothers people?",
+    "needs": [
+      {
+        "382.19": "disability results in appearance or involuntary behavior that may offend, annoy, or inconvenience crewmembers"
+      }
+    ],
+    "expected": "No. Annoying or offending others isn't a valid reason. They can refuse only on safety grounds."
+  },
+  {
+    "id": "Q118",
+    "split": "held_back_3",
+    "question": "My wheelchair is tricky to take apart. Can I leave the baggage staff a note on how to do it?",
+    "needs": [
+      {
+        "382.129": "you must permit passengers with a disability to provide written directions concerning the disassembly"
+      }
+    ],
+    "expected": "Yes. They must accept written directions and follow them as far as feasible."
+  },
+  {
+    "id": "Q119",
+    "split": "held_back_3",
+    "question": "I need someone to push my wheelchair between two flights on different airlines. Which airline sorts that out?",
+    "needs": [
+      {
+        "382.91": "the carrier that operated the arriving flight (i.e., the one that operates the first of the two flights that are connecting) is responsible"
+      }
+    ],
+    "expected": "The airline that flew you in, even if the flights are on separate tickets."
+  },
+  {
+    "id": "Q120",
+    "split": "held_back_3",
+    "question": "I have arthritis and need an aisle seat, but this airline lets people sit anywhere. How do I make sure I get one?",
+    "needs": [
+      {
+        "382.85": "On flights where advance seat assignments are not offered, you must provide seating accommodations under this section by allowing passengers to board",
+        "382.93": "offer preboarding to passengers with a disability"
+      }
+    ],
+    "expected": "Tell the airline about your disability. It must let you board before others, so that you can choose a seat."
+  },
+  {
+    "id": "Q121",
+    "split": "held_back_3",
+    "question": "They stopped me flying because I was contagious. Can I use my ticket later without paying more?",
+    "needs": [
+      {
+        "382.21": "up to 90 days from the date of the postponed travel"
+      }
+    ],
+    "expected": "Yes, at the same fare and without penalty for up to 90 days, or you can choose a refund."
+  },
+  {
+    "id": "Q122",
+    "split": "held_back_3",
+    "question": "There's no lift at this little airport. Can the staff pick me up and carry me onto the plane if I'm fine with it?",
+    "needs": [
+      {
+        "382.101": "you must never use hand-carrying"
+      }
+    ],
+    "expected": "No, not even with your consent, except to evacuate you in an emergency. They must help in another way that you agree to."
+  },
+  {
+    "id": "Q123",
+    "split": "held_back_3",
+    "question": "I'm blind. Will I be able to use the self check-in machines at the airport?",
+    "needs": [
+      {
+        "382.57": "You must ensure that at least 25 percent of automated kiosks you own, lease, or control in each location"
+      }
+    ],
+    "expected": "At US airports with 10,000 or more boardings a year, at least 25% of an airline's machines in each location must be accessible."
+  },
+  {
+    "id": "Q124",
+    "split": "held_back_3",
+    "question": "Can they make me sit at the back because I'm disabled?",
+    "needs": [
+      {
+        "382.87": "you must not exclude any passenger with a disability from any seat or require that a passenger with a disability sit in any particular seat"
+      }
+    ],
+    "expected": "No, unless a safety requirement calls for it."
+  },
+  {
+    "id": "Q125",
+    "split": "held_back_3",
+    "question": "I can't bend my leg, and I only asked for a seat with extra room on the morning of my flight. Do they have to move somebody for me?",
+    "needs": [
+      {
+        "382.83": "you are not required to reassign a seat assigned to another passenger in order to do so"
+      }
+    ],
+    "expected": "It depends on how the airline sets seats aside. If it blocks seats, you had to ask 24 hours ahead. If it has priority seats, it must move others if you checked in at least an hour before the standard time. Otherwise it only has to do what is practicable."
+  },
+  {
+    "id": "Q126",
+    "split": "held_back_3",
+    "question": "My father can't feed himself. Will the cabin crew do it for him?",
+    "needs": [
+      {
+        "382.113": "Assistance in actual eating"
+      }
+    ],
+    "expected": "They don't have to. Help with actual eating isn't required."
+  },
+  {
+    "id": "Q127",
+    "split": "held_back_3",
+    "question": "How do I report an airline to the government for breaking the disability rules?",
+    "needs": [
+      {
+        "382.159": "may seek assistance or file an informal complaint at the Department of Transportation"
+      }
+    ],
+    "expected": "Complain to the Department of Transportation, online or by mail, within six months of the incident."
+  },
+  {
+    "id": "Q128",
+    "split": "held_back_3",
+    "question": "I'm bringing a breathing machine on board. How much earlier can they make me check in?",
+    "needs": [
+      {
+        "382.133": "check-in up to one hour before that carrier's general check-in deadline",
+        "382.27": "check-in one hour before the check-in time for the general public to use his/her ventilator, respirator, CPAP machine or POC"
+      }
+    ],
+    "expected": "Up to one hour before the airline's general check-in deadline."
+  },
+  {
+    "id": "Q129",
+    "split": "held_back_3",
+    "question": "What share of the aisle seats should have an armrest that moves out of the way?",
+    "needs": [
+      {
+        "382.61": "movable aisle armrests on at least one-half of the aisle seats"
+      }
+    ],
+    "expected": "At least half of the aisle seats in rows where passengers with mobility impairments may sit, on planes with 30 or more seats. Older planes may be exempt."
+  },
+  {
+    "id": "Q130",
+    "split": "held_back_3",
+    "question": "My service dog is too big to fit by my feet without crowding the person next to me. What happens?",
+    "needs": [
+      {
+        "382.77": "you must offer the passenger the opportunity to move with the animal to another seat location"
+      }
+    ],
+    "expected": "They must offer another seat in the same class if one works. If not, they must offer the hold for free or a later flight, if there is space."
+  },
+  {
+    "id": "Q131",
+    "split": "held_back_3",
+    "question": "Is the person in front of me allowed to lean their seat all the way back?",
+    "needs": [],
+    "why_not": "These rules say nothing about reclining seats."
+  },
+  {
+    "id": "Q132",
+    "split": "held_back_3",
+    "question": "Can I drink my own duty-free whisky on the plane?",
+    "needs": [],
+    "why_not": "Alcohol on board is covered by safety rules that aren't among the saved parts."
+  },
+  {
+    "id": "Q133",
+    "split": "held_back_3",
+    "question": "Can I put a power bank in my checked suitcase?",
+    "needs": [],
+    "why_not": "A near miss. Part 382 mentions batteries only for mobility aids and medical devices. Hazardous materials rules cover the rest."
+  },
+  {
+    "id": "Q134",
+    "split": "held_back_3",
+    "question": "I'm eight months pregnant. Until what week can I fly?",
+    "needs": [],
+    "why_not": "A near miss. Part 382 covers disabilities and medical certificates, but sets no limit for pregnancy. Each airline sets its own."
+  },
+  {
+    "id": "Q135",
+    "split": "held_back_3",
+    "question": "My Toronto to Vancouver flight was canceled. Can I get my money back?",
+    "needs": [],
+    "why_not": "These rules cover flights to, from or within the US. Canadian rules apply here."
+  },
+  {
+    "id": "Q136",
+    "split": "held_back_3",
+    "question": "Can I give my ticket to my brother if I can't go?",
+    "needs": [],
+    "why_not": "A near miss. Section 259.5 makes some travel credits transferable, but no rule here covers passing on a ticket."
+  },
+  {
+    "id": "Q137",
+    "split": "held_back_3",
+    "question": "What does it cost to move my trip to another day?",
+    "needs": [],
+    "why_not": "Each airline sets its own change fees. These rules cover changes made by the airline."
+  },
+  {
+    "id": "Q138",
+    "split": "held_back_3",
+    "question": "Do I get a hot meal on a six-hour flight?",
+    "needs": [],
+    "why_not": "A near miss. Section 259.4 requires food only during a long tarmac delay."
+  },
+  {
+    "id": "Q139",
+    "split": "held_back_3",
+    "question": "Can I sit in the exit row with my newborn?",
+    "needs": [],
+    "why_not": "A near miss. Section 382.87 mentions exit seating, but the rule itself is in part 121, which isn't saved."
+  },
+  {
+    "id": "Q140",
+    "split": "held_back_3",
+    "question": "Can border officers look through my phone when I land?",
+    "needs": [],
+    "why_not": "Border searches aren't part of these rules."
   }
 ]

@@ -443,3 +443,204 @@ several sections, any one of them is enough.
 **Q100. How early do I need to be at the airport?**
 
 - Not covered. Each airline sets its own check-in times.
+
+## Third held-back set, not scored yet
+
+**Q101. Is it even legal for airlines to sell more tickets than there are seats?**
+
+- [§ 250.11](https://www.ecfr.gov/on/2026-12-18/title-14/section-250.11): "Airline flights may be overbooked"
+- A right answer: Yes. Flights may be overbooked, but the airline must ask for volunteers first, and most people bumped against their will are owed compensation.
+
+**Q102. They bumped me and rushed me onto another plane before anyone could pay me. When should the money reach me?**
+
+- [§ 250.8](https://www.ecfr.gov/on/2026-12-18/title-14/section-250.8): "tender shall be made by mail or other means within 24 hours after the time the denied boarding occurs"
+- [§ 250.9](https://www.ecfr.gov/on/2026-12-18/title-14/section-250.9): "the payment shall be sent to the passenger within 24 hours"
+- A right answer: Within 24 hours of being bumped.
+
+**Q103. My dad felt ill while our plane sat on the taxiway for two hours. Did the airline have to get him help?**
+
+- [§ 259.4](https://www.ecfr.gov/on/2026-12-18/title-14/section-259.4): "adequate medical attention if needed, during a tarmac delay"
+- A right answer: Yes. The airline must make sure there is adequate medical attention, if needed, during a tarmac delay.
+
+**Q104. I've caught something seriously contagious and can't travel. If I ask for a flight credit, how long will it last?**
+
+- [§ 259.5](https://www.ecfr.gov/on/2026-12-18/title-14/section-259.5): "do not expire for at least five years from the date of issuance to a consumer due to a serious communicable disease"
+- A right answer: At least five years from the date it is issued.
+
+**Q105. Where can I find the address for sending the airline a complaint?**
+
+- [§ 259.7](https://www.ecfr.gov/on/2026-12-18/title-14/section-259.7): "on all e-ticket confirmations and, upon request, at each ticket counter and boarding gate"
+- A right answer: On the airline's website, on e-ticket confirmations, and on request at its ticket counters and gates.
+
+**Q106. I used miles to book and now they owe me a refund. Do I get miles back, or money?**
+
+- [§ 260.10](https://www.ecfr.gov/on/2026-12-18/title-14/section-260.10): "the refund must be issued promptly in the original form of payment"
+- [§ 259.5](https://www.ecfr.gov/on/2026-12-18/title-14/section-259.5): "Providing prompt refunds in the original form of payment"
+- A right answer: Miles, because refunds go back the way you paid, unless you agree to a cash equivalent.
+
+**Q107. I was bumped and offered a check, but I think I'm owed more. Can I say no and sue?**
+
+- [§ 250.9](https://www.ecfr.gov/on/2026-12-18/title-14/section-250.9): "the passenger may decline the payment and seek to recover damages in a court of law or in some other manner"
+- A right answer: Yes. You can decline the payment and seek damages in court. Accepting it may end the airline's liability.
+
+**Q108. Is there a deadline for making a claim against the airline, and who can tell me what it is?**
+
+- [§ 253.5](https://www.ecfr.gov/on/2026-12-18/title-14/section-253.5): "Claim restrictions, including time periods within which passengers must file a claim"
+- A right answer: The airline's terms may set a deadline. You can ask anywhere in the US that sells its tickets.
+
+**Q109. My wife uses a wheelchair, and the plane they switched us to lacks the accessible toilet she needs. If she cancels, can I get my own fare back too?**
+
+- [§ 260.6](https://www.ecfr.gov/on/2026-12-18/title-14/section-260.6): "must also provide a full and prompt refund to any individuals in the same reservation"
+- [§ 259.5](https://www.ecfr.gov/on/2026-12-18/title-14/section-259.5): "properly refunding passengers with disabilities and individuals in the same reservation"
+- A right answer: Yes, if you are both on the same reservation and you don't want to travel without her.
+
+**Q110. Does an airline have to say publicly what it does about food and hotels when it cancels?**
+
+- [§ 259.9](https://www.ecfr.gov/on/2026-12-18/title-14/section-259.9): "Compensation (regarding rebooking options, refunds, meals, and lodging) for flight cancellations"
+- [§ 259.5](https://www.ecfr.gov/on/2026-12-18/title-14/section-259.5): "Identifying the services it provides to mitigate passenger inconveniences resulting from flight cancellations and misconnections"
+- A right answer: Yes. It must publish this, but these rules don't say that it must provide food or a hotel after a cancellation.
+
+**Q111. I paid $300 one way from Austin to Chicago, got bumped, and will land 90 minutes later than planned. How much do they owe me?**
+
+- [§ 250.5](https://www.ecfr.gov/on/2026-12-18/title-14/section-250.5): "more than one hour but less than two hours after the planned arrival time"
+- [§ 250.9](https://www.ecfr.gov/on/2026-12-18/title-14/section-250.9): "1 to 2 hour arrival delay: 200% of one-way fare"
+- A right answer: At least $600, which is 200% of the one-way fare and under the $1,075 limit.
+
+**Q112. Does the airline have to warn me on my ticket that there's a cap on what it pays for lost bags?**
+
+- [§ 254.5](https://www.ecfr.gov/on/2026-12-18/title-14/section-254.5): "Notice of any monetary limitation on its baggage liability to passengers"
+- [§ 253.5](https://www.ecfr.gov/on/2026-12-18/title-14/section-253.5): "Limits on the air carrier's liability for personal injury or death of passengers, and for loss, damage, or delay of goods and baggage"
+- A right answer: Yes. Written notice must come on or with the ticket.
+
+**Q113. Can I ring the airline to check whether my flight is late?**
+
+- [§ 259.8](https://www.ecfr.gov/on/2026-12-18/title-14/section-259.8): "via the carrier's telephone reservation system upon inquiry by any person"
+- A right answer: Yes. The status must be available by phone to anyone who asks, and also on the website and at the gate.
+
+**Q114. I paid extra for a window seat, but they changed planes and put me in the middle. Do I get that charge back?**
+
+- [§ 260.4](https://www.ecfr.gov/on/2026-12-18/title-14/section-260.4): "service not provided because of aircraft substitution, equipment malfunction"
+- A right answer: Yes, the seat fee must be refunded. If only some passengers were affected, you need to tell the airline.
+
+**Q115. They want to give me free flights if I give up my seat on a full plane. Do they have to tell me the catches first?**
+
+- [§ 250.2b](https://www.ecfr.gov/on/2026-12-18/title-14/section-250.2b): "the carrier must disclose all material restrictions, including but not limited to administrative fees"
+- [§ 259.5](https://www.ecfr.gov/on/2026-12-18/title-14/section-259.5): "Disclosing any material restrictions, conditions, or limitations on travel credits, vouchers, or other compensation offered"
+- A right answer: Yes. All material restrictions, such as fees and blackout dates, must be disclosed before you decide.
+
+**Q116. They wouldn't let my service dog on the plane. Will I get the reason in writing?**
+
+- [§ 382.79](https://www.ecfr.gov/on/2026-12-18/title-14/section-382.79): "either at the airport, or within 10 calendar days of the refusal of transportation"
+- A right answer: Yes, at the airport or within 10 calendar days.
+
+**Q117. My son has Tourette's and shouts without meaning to. Can they turn him away because it bothers people?**
+
+- [§ 382.19](https://www.ecfr.gov/on/2026-12-18/title-14/section-382.19): "disability results in appearance or involuntary behavior that may offend, annoy, or inconvenience crewmembers"
+- A right answer: No. Annoying or offending others isn't a valid reason. They can refuse only on safety grounds.
+
+**Q118. My wheelchair is tricky to take apart. Can I leave the baggage staff a note on how to do it?**
+
+- [§ 382.129](https://www.ecfr.gov/on/2026-12-18/title-14/section-382.129): "you must permit passengers with a disability to provide written directions concerning the disassembly"
+- A right answer: Yes. They must accept written directions and follow them as far as feasible.
+
+**Q119. I need someone to push my wheelchair between two flights on different airlines. Which airline sorts that out?**
+
+- [§ 382.91](https://www.ecfr.gov/on/2026-12-18/title-14/section-382.91): "the carrier that operated the arriving flight (i.e., the one that operates the first of the two flights that are connecting) is responsible"
+- A right answer: The airline that flew you in, even if the flights are on separate tickets.
+
+**Q120. I have arthritis and need an aisle seat, but this airline lets people sit anywhere. How do I make sure I get one?**
+
+- [§ 382.85](https://www.ecfr.gov/on/2026-12-18/title-14/section-382.85): "On flights where advance seat assignments are not offered, you must provide seating accommodations under this section by allowing passengers to board"
+- [§ 382.93](https://www.ecfr.gov/on/2026-12-18/title-14/section-382.93): "offer preboarding to passengers with a disability"
+- A right answer: Tell the airline about your disability. It must let you board before others, so that you can choose a seat.
+
+**Q121. They stopped me flying because I was contagious. Can I use my ticket later without paying more?**
+
+- [§ 382.21](https://www.ecfr.gov/on/2026-12-18/title-14/section-382.21): "up to 90 days from the date of the postponed travel"
+- A right answer: Yes, at the same fare and without penalty for up to 90 days, or you can choose a refund.
+
+**Q122. There's no lift at this little airport. Can the staff pick me up and carry me onto the plane if I'm fine with it?**
+
+- [§ 382.101](https://www.ecfr.gov/on/2026-12-18/title-14/section-382.101): "you must never use hand-carrying"
+- A right answer: No, not even with your consent, except to evacuate you in an emergency. They must help in another way that you agree to.
+
+**Q123. I'm blind. Will I be able to use the self check-in machines at the airport?**
+
+- [§ 382.57](https://www.ecfr.gov/on/2026-12-18/title-14/section-382.57): "You must ensure that at least 25 percent of automated kiosks you own, lease, or control in each location"
+- A right answer: At US airports with 10,000 or more boardings a year, at least 25% of an airline's machines in each location must be accessible.
+
+**Q124. Can they make me sit at the back because I'm disabled?**
+
+- [§ 382.87](https://www.ecfr.gov/on/2026-12-18/title-14/section-382.87): "you must not exclude any passenger with a disability from any seat or require that a passenger with a disability sit in any particular seat"
+- A right answer: No, unless a safety requirement calls for it.
+
+**Q125. I can't bend my leg, and I only asked for a seat with extra room on the morning of my flight. Do they have to move somebody for me?**
+
+- [§ 382.83](https://www.ecfr.gov/on/2026-12-18/title-14/section-382.83): "you are not required to reassign a seat assigned to another passenger in order to do so"
+- A right answer: It depends on how the airline sets seats aside. If it blocks seats, you had to ask 24 hours ahead. If it has priority seats, it must move others if you checked in at least an hour before the standard time. Otherwise it only has to do what is practicable.
+
+**Q126. My father can't feed himself. Will the cabin crew do it for him?**
+
+- [§ 382.113](https://www.ecfr.gov/on/2026-12-18/title-14/section-382.113): "Assistance in actual eating"
+- A right answer: They don't have to. Help with actual eating isn't required.
+
+**Q127. How do I report an airline to the government for breaking the disability rules?**
+
+- [§ 382.159](https://www.ecfr.gov/on/2026-12-18/title-14/section-382.159): "may seek assistance or file an informal complaint at the Department of Transportation"
+- A right answer: Complain to the Department of Transportation, online or by mail, within six months of the incident.
+
+**Q128. I'm bringing a breathing machine on board. How much earlier can they make me check in?**
+
+- [§ 382.133](https://www.ecfr.gov/on/2026-12-18/title-14/section-382.133): "check-in up to one hour before that carrier's general check-in deadline"
+- [§ 382.27](https://www.ecfr.gov/on/2026-12-18/title-14/section-382.27): "check-in one hour before the check-in time for the general public to use his/her ventilator, respirator, CPAP machine or POC"
+- A right answer: Up to one hour before the airline's general check-in deadline.
+
+**Q129. What share of the aisle seats should have an armrest that moves out of the way?**
+
+- [§ 382.61](https://www.ecfr.gov/on/2026-12-18/title-14/section-382.61): "movable aisle armrests on at least one-half of the aisle seats"
+- A right answer: At least half of the aisle seats in rows where passengers with mobility impairments may sit, on planes with 30 or more seats. Older planes may be exempt.
+
+**Q130. My service dog is too big to fit by my feet without crowding the person next to me. What happens?**
+
+- [§ 382.77](https://www.ecfr.gov/on/2026-12-18/title-14/section-382.77): "you must offer the passenger the opportunity to move with the animal to another seat location"
+- A right answer: They must offer another seat in the same class if one works. If not, they must offer the hold for free or a later flight, if there is space.
+
+**Q131. Is the person in front of me allowed to lean their seat all the way back?**
+
+- Not covered. These rules say nothing about reclining seats.
+
+**Q132. Can I drink my own duty-free whisky on the plane?**
+
+- Not covered. Alcohol on board is covered by safety rules that aren't among the saved parts.
+
+**Q133. Can I put a power bank in my checked suitcase?**
+
+- Not covered. A near miss. Part 382 mentions batteries only for mobility aids and medical devices. Hazardous materials rules cover the rest.
+
+**Q134. I'm eight months pregnant. Until what week can I fly?**
+
+- Not covered. A near miss. Part 382 covers disabilities and medical certificates, but sets no limit for pregnancy. Each airline sets its own.
+
+**Q135. My Toronto to Vancouver flight was canceled. Can I get my money back?**
+
+- Not covered. These rules cover flights to, from or within the US. Canadian rules apply here.
+
+**Q136. Can I give my ticket to my brother if I can't go?**
+
+- Not covered. A near miss. Section 259.5 makes some travel credits transferable, but no rule here covers passing on a ticket.
+
+**Q137. What does it cost to move my trip to another day?**
+
+- Not covered. Each airline sets its own change fees. These rules cover changes made by the airline.
+
+**Q138. Do I get a hot meal on a six-hour flight?**
+
+- Not covered. A near miss. Section 259.4 requires food only during a long tarmac delay.
+
+**Q139. Can I sit in the exit row with my newborn?**
+
+- Not covered. A near miss. Section 382.87 mentions exit seating, but the rule itself is in part 121, which isn't saved.
+
+**Q140. Can border officers look through my phone when I land?**
+
+- Not covered. Border searches aren't part of these rules.

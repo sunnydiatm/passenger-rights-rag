@@ -19,8 +19,10 @@ def test_the_split_is_even():
         ("tuning_2", False): 6,
         ("held_back_2", True): 24,
         ("held_back_2", False): 6,
+        ("held_back_3", True): 30,
+        ("held_back_3", False): 10,
     }
-    assert len({q.id for q in QUESTIONS}) == 100
+    assert len({q.id for q in QUESTIONS}) == 140
 
 
 def test_every_proof_is_in_the_section_it_names():
@@ -32,6 +34,11 @@ def test_every_proof_is_in_the_section_it_names():
 
 def test_each_question_has_a_proof_or_a_reason():
     assert all(bool(q.needs) != bool(q.why_not) for q in QUESTIONS)
+
+
+def test_the_newest_questions_say_what_a_right_answer_is():
+    newest = [q for q in QUESTIONS if q.split == "held_back_3"]
+    assert all(bool(q.expected) == bool(q.needs) for q in newest)
 
 
 def test_every_set_covers_every_part():

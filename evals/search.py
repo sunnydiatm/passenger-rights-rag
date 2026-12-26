@@ -5,9 +5,9 @@ import time
 from collections.abc import Callable
 from dataclasses import dataclass
 
+from evals.questions import SPLITS, Question, load_questions
 from passenger_rights.answer import rephrase
 from passenger_rights.model import ask_model, cached, patient
-from passenger_rights.questions import SPLITS, Question, load_questions
 from passenger_rights.rules import Piece
 from passenger_rights.search import load_search
 

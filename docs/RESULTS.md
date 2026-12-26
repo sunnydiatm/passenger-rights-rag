@@ -1,6 +1,6 @@
 # Search results
 
-From `uv run -m passenger_rights.evaluate`, on the 16 answerable tuning questions. The held-back questions were scored once, at the end. See [the first held-back result](#the-first-held-back-result), and [the second](#the-second-held-back-result) for the current search.
+From `uv run -m evals.search`, on the 16 answerable tuning questions. The held-back questions were scored once, at the end. See [the first held-back result](#the-first-held-back-result), and [the second](#the-second-held-back-result) for the current search.
 
 | Approach | Right section | Proof | Rank score | Time per question |
 |---|---|---|---|---|
@@ -53,7 +53,7 @@ Keeping 10 pieces instead of 5 finds 13 of 16, and meaning search alone matches 
 
 ## Rephrasing the question
 
-The remaining misses were mostly about wording: "basically free" against "zero fare ticket". So a language model now puts the question into the rules' wording, and both versions are searched. From `uv run -m passenger_rights.evaluate --rephrase`, with `gemma4:e2b` running on a laptop:
+The remaining misses were mostly about wording: "basically free" against "zero fare ticket". So a language model now puts the question into the rules' wording, and both versions are searched. From `uv run -m evals.search --rephrase`, with `gemma4:e2b` running on a laptop:
 
 | Approach | Proof | Rank score | Time per question |
 |---|---|---|---|
@@ -72,7 +72,7 @@ All 24 runs beat 12, so rephrasing stays. The gaps between the versions are too 
 
 ## Answers
 
-From `uv run -m passenger_rights.evaluate_answers`, on the tuning questions with `gemma4:e2b`:
+From `uv run -m evals.answers`, on the tuning questions with `gemma4:e2b`:
 
 | Check | Score |
 |---|---|
@@ -143,7 +143,7 @@ Answers vary between runs, even at temperature 0, so one clean reading doesn't p
 
 The passage behind Q10 stopped at "(iii) A consumer does not respond to an offer of:", because the section was split there. The rest was in the next piece, ranked sixth. Now a passage that stops mid-sentence is finished from the next piece. This affects 37 of the 251 pieces and typically adds about 50 words.
 
-With `uv run -m passenger_rights.evaluate_answers --runs 3`, every tuning question was then reworded and answered three times:
+With `uv run -m evals.answers --runs 3`, every tuning question was then reworded and answered three times:
 
 | | Run 1 | Run 2 | Run 3 |
 |---|---|---|---|
@@ -313,3 +313,24 @@ The score saw none of this.
 All 50 were scored again: **40 of 40 citations and 10 of 10 refusals**. Eight answers differ from the run before, and all were read against the rules. No false statements were found. Q53 now also mentions the baggage report, which is true but not needed. Four new questions, about a lost cane, a damaged scooter, a cracked suitcase and a CPAP machine, were answered acceptably.
 
 **The tuning score can no longer show how good the answers are.** There are now seven notes, all written after reading these questions. A fair measure of the answers needs new questions.
+
+## Three designs compared
+
+Five of the six misses on the first two held-back sets were rules that the search didn't find. So on December 26, 2026, the search was compared with two designs that can read all the rules, about 58,000 tokens. Both use the same prompt and notes.
+
+On the tuning questions all three scored 40 of 40 citations and 10 of 10 refusals, so those couldn't separate them. The designs and the way to judge them were then committed (`2073197`), and 40 new questions were asked three times with each. Every answer was graded against a right answer written beforehand:
+
+| Design | Right answers | Right citations | Right refusals |
+|---|---|---|---|
+| Search | 69 of 90 | 80 of 90 | 30 of 30 |
+| Search, then all the rules if no answer is found | 79 of 90 | 90 of 90 | 30 of 30 |
+| All the rules, with no search | 82 of 90 | 90 of 90 | 30 of 30 |
+
+- **The search gave no answer 10 times, and missed the rule every time.** It happened on Q108, Q120 and Q127 in every run, and on Q121 in one. Reading all the rules answered all 10 correctly.
+- **The retry never made an answer worse.** It also never turned a right refusal into a wrong answer, though five of the ten questions to refuse were near misses.
+- **The retry can't fix a wrong answer,** because it only runs when there is none. All 11 of its imperfect answers came from the search.
+- **All the rules and the retry are too close to separate:** 82 against 79, and most of the gap is one question, Q123.
+- **Right citations overstate the answers.** Both designs that read all the rules cited the right section 90 times out of 90, but 8 and 11 of those answers were incomplete or wrong.
+- **No design got Q114 or Q125 right.** Both rules depend on something that the passenger didn't say, and the answers don't explain all the cases.
+
+[evals/README.md](../evals/README.md) lists every question that went wrong, and `evals/results` has every answer with its grade.

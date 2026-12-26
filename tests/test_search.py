@@ -1,7 +1,7 @@
 import numpy as np
 
-from passenger_rights.evaluate import score
-from passenger_rights.questions import Question, load_questions
+from evals.questions import Question, load_questions
+from evals.search import score
 from passenger_rights.rules import Piece, load_pieces
 from passenger_rights.search import Search, combine
 

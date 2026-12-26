@@ -1,0 +1,4213 @@
+{
+ "split": "held_back_3",
+ "date": "December 26, 2026",
+ "model": "gemini-3.5-flash-lite",
+ "commit": "2073197",
+ "seconds": {
+  "search": 7,
+  "all": 5,
+  "retry": 7
+ },
+ "answers": [
+  {
+   "id": "Q101",
+   "design": "search",
+   "run": 1,
+   "status": "answered",
+   "sections": [
+    "250.11"
+   ],
+   "answer": "Yes, airline flights may be legally overbooked, meaning there is a slight chance a seat will not be available even if you have a confirmed reservation. If a flight is overbooked, the airline must first ask for volunteers who will give up their reservation in exchange for compensation before denying anyone boarding involuntarily. With a few exceptions, passengers denied boarding involuntarily are entitled to compensation.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q101",
+   "design": "all",
+   "run": 1,
+   "status": "answered",
+   "sections": [
+    "250.2a",
+    "250.2b",
+    "250.11"
+   ],
+   "answer": "Yes, it is legal for airlines to overbook flights. Airline flights may be overbooked, resulting in a slight chance that a seat will not be available for a person with a confirmed reservation. If a flight is oversold, the airline must follow specific procedures, such as requesting volunteers before involuntarily denying boarding.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q101",
+   "design": "retry",
+   "run": 1,
+   "status": "answered",
+   "sections": [
+    "250.11"
+   ],
+   "answer": "Yes, airline flights may be legally overbooked, meaning there is a slight chance a seat will not be available even if you have a confirmed reservation. If a flight is overbooked, the airline must first ask for volunteers who will give up their reservation in exchange for compensation before denying anyone boarding involuntarily. With a few exceptions, passengers denied boarding involuntarily are entitled to compensation.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q102",
+   "design": "search",
+   "run": 1,
+   "status": "answered",
+   "sections": [
+    "250.9"
+   ],
+   "answer": "Your payment should be sent to you within 24 hours. This timeline applies if the airline arranges alternate transportation for your convenience that departs before the payment can be made on the spot. The airline must provide this payment by cash or check unless you agree to accept free or discounted transportation instead.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q102",
+   "design": "all",
+   "run": 1,
+   "status": "answered",
+   "sections": [
+    "250.8"
+   ],
+   "answer": "Within 24 hours. If the carrier arranges alternate transportation that departs before your payment can be prepared, the carrier must send the compensation to you by mail or other means within 24 hours after the denied boarding occurs.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q102",
+   "design": "retry",
+   "run": 1,
+   "status": "answered",
+   "sections": [
+    "250.9"
+   ],
+   "answer": "Your payment should be sent to you within 24 hours. This timeline applies if the airline arranges alternate transportation for your convenience that departs before the payment can be made on the spot. The airline must provide this payment by cash or check unless you agree to accept free or discounted transportation instead.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q103",
+   "design": "search",
+   "run": 1,
+   "status": "answered",
+   "sections": [
+    "259.4"
+   ],
+   "answer": "Yes, the airline had to ensure your dad received adequate medical attention if he needed it. During a tarmac delay on any flight, covered carriers are required to provide adequate medical attention along with operable lavatory facilities.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q103",
+   "design": "all",
+   "run": 1,
+   "status": "answered",
+   "sections": [
+    "259.4"
+   ],
+   "answer": "Yes, the airline had to ensure he received help. During a tarmac delay, covered carriers are required to ensure that adequate medical attention is provided if a passenger needs it. This rule applies to covered flights operating to, from, or within the United States.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q103",
+   "design": "retry",
+   "run": 1,
+   "status": "answered",
+   "sections": [
+    "259.4"
+   ],
+   "answer": "Yes, the airline had to ensure your dad received adequate medical attention if he needed it. During a tarmac delay on any flight, covered carriers are required to provide adequate medical attention along with operable lavatory facilities.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q104",
+   "design": "search",
+   "run": 1,
+   "status": "answered",
+   "sections": [
+    "259.5"
+   ],
+   "answer": "Yes, travel credits or vouchers provided due to a serious communicable disease impacting travel will not expire for at least five years from the date of issuance. These credits are also transferrable upon your request.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q104",
+   "design": "all",
+   "run": 1,
+   "status": "answered",
+   "sections": [
+    "259.5",
+    "260.6"
+   ],
+   "answer": "Yes, travel credits or vouchers issued due to a serious communicable disease impacting travel must remain valid for at least five years from the date of issuance. Additionally, upon request, such credits or vouchers must be transferable.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q104",
+   "design": "retry",
+   "run": 1,
+   "status": "answered",
+   "sections": [
+    "259.5"
+   ],
+   "answer": "Yes, travel credits or vouchers provided due to a serious communicable disease impacting travel will not expire for at least five years from the date of issuance. These credits are also transferrable upon your request.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q105",
+   "design": "search",
+   "run": 1,
+   "status": "answered",
+   "sections": [
+    "259.7"
+   ],
+   "answer": "Yes, you can find the mailing, e-mail, or web address to file a complaint on the carrier's website and on all e-ticket confirmations. You can also request this information upon request at any ticket counter or boarding gate staffed by the carrier or its contractor. This requirement applies to covered carriers operating scheduled services.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q105",
+   "design": "all",
+   "run": 1,
+   "status": "answered",
+   "sections": [
+    "259.7"
+   ],
+   "answer": "You can find the airline's mailing address and e-mail or web address for filing a complaint on the carrier's website, on all e-ticket confirmations, and upon request at any ticket counter or boarding gate staffed by the carrier or its contractor. Covered carriers operating scheduled flights to, from, or within the United States are required to provide this contact information to consumers.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q105",
+   "design": "retry",
+   "run": 1,
+   "status": "answered",
+   "sections": [
+    "259.7"
+   ],
+   "answer": "Yes, you can find the mailing, e-mail, or web address to file a complaint on the carrier's website and on all e-ticket confirmations. You can also request this information upon request at any ticket counter or boarding gate staffed by the carrier or its contractor. This requirement applies to covered carriers operating scheduled services.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q106",
+   "design": "search",
+   "run": 1,
+   "status": "answered",
+   "sections": [
+    "259.5",
+    "260.10"
+   ],
+   "answer": "Yes, you will get your miles back. When an airline owes you a refund, it must be issued in the original form of payment used for the booking. Since you used airline miles, your miles will be returned to you unless you agree to a different cash-equivalent payment.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q106",
+   "design": "all",
+   "run": 1,
+   "status": "answered",
+   "sections": [
+    "259.5",
+    "260.10"
+   ],
+   "answer": "Yes, you will get your miles back. Refunds must be issued promptly in the original form of payment used for the booking, such as airline miles. You will receive your miles unless you agree to accept a different form of payment that qualifies as a cash equivalent.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q106",
+   "design": "retry",
+   "run": 1,
+   "status": "answered",
+   "sections": [
+    "259.5",
+    "260.10"
+   ],
+   "answer": "Yes, you will get your miles back. When an airline owes you a refund, it must be issued in the original form of payment used for the booking. Since you used airline miles, your miles will be returned to you unless you agree to a different cash-equivalent payment.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q107",
+   "design": "search",
+   "run": 1,
+   "status": "answered",
+   "sections": [
+    "250.9"
+   ],
+   "answer": "Yes, you can decline the payment and seek to recover damages in a court of law. Acceptance of the compensation may relieve the airline from further liability, but you have the option to refuse all compensation and bring private legal action. However, these rules apply only to flights to, from, or within the United States, so whether you can do this depends on your flight's route.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q107",
+   "design": "all",
+   "run": 1,
+   "status": "answered",
+   "sections": [
+    "250.2",
+    "250.9"
+   ],
+   "answer": "Yes, you can decline the check and seek to recover damages in a court of law. Accepting the compensation may relieve the airline from any further liability for failing to honor your reservation. This applies to flights operating in interstate air transportation or foreign air transportation with nonstop segments originating in the United States.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q107",
+   "design": "retry",
+   "run": 1,
+   "status": "answered",
+   "sections": [
+    "250.9"
+   ],
+   "answer": "Yes, you can decline the payment and seek to recover damages in a court of law. Acceptance of the compensation may relieve the airline from further liability, but you have the option to refuse all compensation and bring private legal action. However, these rules apply only to flights to, from, or within the United States, so whether you can do this depends on your flight's route.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q108",
+   "design": "search",
+   "run": 1,
+   "status": "not_covered",
+   "sections": [],
+   "answer": "The rules I have don't cover this.",
+   "grade": "no answer",
+   "why": "The search missed the rule, so it said \"not covered\"."
+  },
+  {
+   "id": "Q108",
+   "design": "all",
+   "run": 1,
+   "status": "answered",
+   "sections": [
+    "253.5"
+   ],
+   "answer": "Yes, there are deadlines for filing a claim or bringing an action against the airline, but the specific time period depends on the carrier's terms. You can obtain further information concerning these claim restrictions and time periods from any location where the carrier sells tickets within the United States.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q108",
+   "design": "retry",
+   "run": 1,
+   "status": "answered",
+   "sections": [
+    "253.5"
+   ],
+   "answer": "Yes, there are deadlines for filing a claim or bringing an action against the airline, but the specific time period depends on the carrier's terms. You can obtain further information concerning these claim restrictions and time periods from any location where the carrier sells tickets within the United States.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q109",
+   "design": "search",
+   "run": 1,
+   "status": "answered",
+   "sections": [
+    "260.6"
+   ],
+   "answer": "Yes, you can get a full refund for your own fare as well. Because the substitute aircraft lacks an accessible toilet needed by your wife, she is entitled to a full refund, and anyone on the same reservation who does not want to continue travel without her can also receive a full refund. Refunds are prompt, issued within 7 business days for credit card purchases or 20 calendar days for other payment methods.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q109",
+   "design": "all",
+   "run": 1,
+   "status": "answered",
+   "sections": [
+    "260.6"
+   ],
+   "answer": "Yes, you can get a full refund for your own fare as well. If a substitute aircraft lacks an accessibility feature your wife needs, such as an accessible toilet, she is entitled to a full refund. Because you are on the same reservation and choose not to continue traveling without her, you are also eligible for a full and prompt refund of your ticket.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q109",
+   "design": "retry",
+   "run": 1,
+   "status": "answered",
+   "sections": [
+    "260.6"
+   ],
+   "answer": "Yes, you can get a full refund for your own fare as well. Because the substitute aircraft lacks an accessible toilet needed by your wife, she is entitled to a full refund, and anyone on the same reservation who does not want to continue travel without her can also receive a full refund. Refunds are prompt, issued within 7 business days for credit card purchases or 20 calendar days for other payment methods.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q110",
+   "design": "search",
+   "run": 1,
+   "status": "answered",
+   "sections": [
+    "259.9"
+   ],
+   "answer": "Yes, covered airlines must make information about meals and lodging for flight cancellations publicly available on their websites. Within 90 days of submitting a one-page Passenger Rights Summary to the Department of Transportation, the airline must display it in a prominent location on its website. This summary is required to include guidelines on compensation regarding meals and lodging for flight cancellations.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q110",
+   "design": "all",
+   "run": 1,
+   "status": "answered",
+   "sections": [
+    "259.9"
+   ],
+   "answer": "Yes, covered airlines must publish a summary of passenger rights describing guidelines for meals and lodging regarding flight cancellations. Carriers must make this one-page summary available in a prominent location on their website no later than 90 days after submitting it to the Department of Transportation.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q110",
+   "design": "retry",
+   "run": 1,
+   "status": "answered",
+   "sections": [
+    "259.9"
+   ],
+   "answer": "Yes, covered airlines must make information about meals and lodging for flight cancellations publicly available on their websites. Within 90 days of submitting a one-page Passenger Rights Summary to the Department of Transportation, the airline must display it in a prominent location on its website. This summary is required to include guidelines on compensation regarding meals and lodging for flight cancellations.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q111",
+   "design": "search",
+   "run": 1,
+   "status": "answered",
+   "sections": [
+    "250.5",
+    "250.9"
+   ],
+   "answer": "You are entitled to $600 in compensation. For domestic flights with an arrival delay between one and two hours, the rule is 200% of your one-way fare or $1,075, whichever is lower. Since 200% of your $300 fare is $600, that is the amount you will receive.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q111",
+   "design": "all",
+   "run": 1,
+   "status": "answered",
+   "sections": [
+    "250.5"
+   ],
+   "answer": "The airline owes you $600. For a domestic flight with an arrival delay between one and two hours, you are entitled to 200 percent of your one-way fare, or $1,075, whichever is lower. Since 200 percent of your $300 fare is $600, that is the lower amount.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q111",
+   "design": "retry",
+   "run": 1,
+   "status": "answered",
+   "sections": [
+    "250.5",
+    "250.9"
+   ],
+   "answer": "You are entitled to $600 in compensation. For domestic flights with an arrival delay between one and two hours, the rule is 200% of your one-way fare or $1,075, whichever is lower. Since 200% of your $300 fare is $600, that is the amount you will receive.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q112",
+   "design": "search",
+   "run": 1,
+   "status": "answered",
+   "sections": [
+    "254.5"
+   ],
+   "answer": "Yes, the airline must provide notice on or with your ticket if your flight uses a large aircraft or is on the same ticket as one. The notice must inform you of any monetary limitation on baggage liability or state that federal rules require the limit to be at least $4,700 per passenger.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q112",
+   "design": "all",
+   "run": 1,
+   "status": "answered",
+   "sections": [
+    "254.5"
+   ],
+   "answer": "Yes, airlines must provide notice on or with your ticket if your flight uses a large aircraft or shares a ticket with one. The carrier must include conspicuous written material stating either its specific monetary liability limit or that federal rules require any limit on baggage liability to be at least $4,700 per passenger.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q112",
+   "design": "retry",
+   "run": 1,
+   "status": "answered",
+   "sections": [
+    "254.5"
+   ],
+   "answer": "Yes, the airline must provide notice on or with your ticket if your flight uses a large aircraft or is on the same ticket as one. The notice must inform you of any monetary limitation on baggage liability or state that federal rules require the limit to be at least $4,700 per passenger.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q113",
+   "design": "search",
+   "run": 1,
+   "status": "answered",
+   "sections": [
+    "259.8"
+   ],
+   "answer": "Yes, you can call the airline's telephone reservation system to check if your flight is delayed. For scheduled flights to, from, or within the U.S., carriers must provide flight status information upon inquiry by any person. This information is also available on the carrier's website and in the boarding gate area.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q113",
+   "design": "all",
+   "run": 1,
+   "status": "answered",
+   "sections": [
+    "259.8"
+   ],
+   "answer": "Yes, you can call the airline's telephone reservation system to check if your flight is late. Covered carriers must provide flight status information via their telephone reservation system upon inquiry by any person for scheduled flights to, from, or within the United States.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q113",
+   "design": "retry",
+   "run": 1,
+   "status": "answered",
+   "sections": [
+    "259.8"
+   ],
+   "answer": "Yes, you can call the airline's telephone reservation system to check if your flight is delayed. For scheduled flights to, from, or within the U.S., carriers must provide flight status information upon inquiry by any person. This information is also available on the carrier's website and in the boarding gate area.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q114",
+   "design": "search",
+   "run": 1,
+   "status": "answered",
+   "sections": [
+    "260.4"
+   ],
+   "answer": "Yes, you are entitled to a prompt and automatic refund for your seat fee. This applies because the service you paid for was not provided through no fault of your own due to an aircraft substitution. The covered carrier that is the merchant of record for the fee must provide the refund.",
+   "grade": "incomplete",
+   "why": "Doesn't say that the passenger must report it if only some passengers were affected (§ 260.4)."
+  },
+  {
+   "id": "Q114",
+   "design": "all",
+   "run": 1,
+   "status": "answered",
+   "sections": [
+    "260.1",
+    "260.2",
+    "260.4"
+   ],
+   "answer": "Yes, you are entitled to a refund for the fee you paid for advance seat selection. Carriers must provide a prompt and automatic refund for ancillary services that were not provided through no fault of your own, such as due to an aircraft substitution. The carrier must issue the refund within 7 business days for credit card purchases, or within 20 calendar days for cash, check, debit card, or other forms of payment.",
+   "grade": "incomplete",
+   "why": "Doesn't say that the passenger must report it if only some passengers were affected (§ 260.4)."
+  },
+  {
+   "id": "Q114",
+   "design": "retry",
+   "run": 1,
+   "status": "answered",
+   "sections": [
+    "260.4"
+   ],
+   "answer": "Yes, you are entitled to a prompt and automatic refund for your seat fee. This applies because the service you paid for was not provided through no fault of your own due to an aircraft substitution. The covered carrier that is the merchant of record for the fee must provide the refund.",
+   "grade": "incomplete",
+   "why": "Doesn't say that the passenger must report it if only some passengers were affected (§ 260.4)."
+  },
+  {
+   "id": "Q115",
+   "design": "search",
+   "run": 1,
+   "status": "answered",
+   "sections": [
+    "250.2b",
+    "250.9"
+   ],
+   "answer": "Yes, the airline must disclose all material restrictions on free or reduced-rate air transportation before you decide to give up your seat. They are required to inform you about any catches, such as capacity restrictions or blackout dates, before you make your decision.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q115",
+   "design": "all",
+   "run": 1,
+   "status": "answered",
+   "sections": [
+    "250.2b"
+   ],
+   "answer": "Yes, the carrier must disclose all material restrictions on free or reduced rate air transportation before you decide to give up your seat. If the offer is made orally, they must also provide a brief description of these restrictions at the same time. These restrictions include administrative fees, advance purchase or capacity limits, and blackout dates.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q115",
+   "design": "retry",
+   "run": 1,
+   "status": "answered",
+   "sections": [
+    "250.2b",
+    "250.9"
+   ],
+   "answer": "Yes, the airline must disclose all material restrictions on free or reduced-rate air transportation before you decide to give up your seat. They are required to inform you about any catches, such as capacity restrictions or blackout dates, before you make your decision.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q116",
+   "design": "search",
+   "run": 1,
+   "status": "answered",
+   "sections": [
+    "382.79"
+   ],
+   "answer": "Yes, you must receive a written statement explaining the reason for the refusal if transportation is denied to your service animal. The carrier must provide this statement to you either at the airport or within 10 calendar days of the refusal. The statement must include the specific basis for the carrier's opinion.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q116",
+   "design": "all",
+   "run": 1,
+   "status": "answered",
+   "sections": [
+    "382.79"
+   ],
+   "answer": "Yes, the airline must provide you with a written statement explaining the reason for the refusal if they deny transportation to your service animal. This written statement must be given to you either at the airport or within 10 calendar days of the refusal. It must detail the specific basis for the airline's decision under the regulations.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q116",
+   "design": "retry",
+   "run": 1,
+   "status": "answered",
+   "sections": [
+    "382.79"
+   ],
+   "answer": "Yes, you must receive a written statement explaining the reason for the refusal if transportation is denied to your service animal. The carrier must provide this statement to you either at the airport or within 10 calendar days of the refusal. The statement must include the specific basis for the carrier's opinion.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q117",
+   "design": "search",
+   "run": 1,
+   "status": "answered",
+   "sections": [
+    "382.19"
+   ],
+   "answer": "No, airlines cannot refuse to provide transportation to your son because his disability results in involuntary behavior that may annoy or inconvenience other passengers or crewmembers. Carriers are specifically prohibited from denying transportation on the basis that a passenger's disability causes an appearance or involuntary behavior that may offend, annoy, or inconvenience others.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q117",
+   "design": "all",
+   "run": 1,
+   "status": "answered",
+   "sections": [
+    "382.19"
+   ],
+   "answer": "No, an airline cannot refuse to transport your son because his disability results in involuntary behavior that may offend, annoy, or inconvenience others. Carriers are explicitly prohibited from denying boarding on that basis. However, an airline may only refuse transportation if the passenger poses a direct threat to safety.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q117",
+   "design": "retry",
+   "run": 1,
+   "status": "answered",
+   "sections": [
+    "382.19"
+   ],
+   "answer": "No, airlines cannot refuse to provide transportation to your son because his disability results in involuntary behavior that may annoy or inconvenience other passengers or crewmembers. Carriers are specifically prohibited from denying transportation on the basis that a passenger's disability causes an appearance or involuntary behavior that may offend, annoy, or inconvenience others.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q118",
+   "design": "search",
+   "run": 1,
+   "status": "answered",
+   "sections": [
+    "382.129"
+   ],
+   "answer": "Yes. You are permitted to provide written directions concerning the disassembly and reassembly of your wheelchair. The airline must carry out these instructions to the greatest extent feasible, consistent with applicable safety, security, and hazardous materials requirements.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q118",
+   "design": "all",
+   "run": 1,
+   "status": "answered",
+   "sections": [
+    "382.129"
+   ],
+   "answer": "Yes, you can provide written directions concerning the disassembly and reassembly of your wheelchair. The airline must carry out your instructions to the greatest extent feasible. However, this service is conditioned on your instructions being consistent with applicable safety, security, and hazardous materials regulations.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q118",
+   "design": "retry",
+   "run": 1,
+   "status": "answered",
+   "sections": [
+    "382.129"
+   ],
+   "answer": "Yes. You are permitted to provide written directions concerning the disassembly and reassembly of your wheelchair. The airline must carry out these instructions to the greatest extent feasible, consistent with applicable safety, security, and hazardous materials requirements.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q119",
+   "design": "search",
+   "run": 1,
+   "status": "answered",
+   "sections": [
+    "382.91"
+   ],
+   "answer": "The airline that operated your arriving flight is responsible for providing or ensuring wheelchair assistance for your connection. This applies even if you hold separate tickets, unless the two carriers mutually agree that the departing airline will provide the help. However, the first airline remains ultimately responsible for ensuring that the assistance is provided.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q119",
+   "design": "all",
+   "run": 1,
+   "status": "answered",
+   "sections": [
+    "382.91"
+   ],
+   "answer": "The airline that operated your arriving flight is responsible for providing or ensuring assistance for your connection to another flight on a different airline. Even if you hold a separate ticket for the departing flight, the first carrier must ensure the assistance is provided. However, the two carriers are permitted to mutually agree that the second carrier will provide this assistance instead.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q119",
+   "design": "retry",
+   "run": 1,
+   "status": "answered",
+   "sections": [
+    "382.91"
+   ],
+   "answer": "The airline that operated your arriving flight is responsible for providing or ensuring wheelchair assistance for your connection. This applies even if you hold separate tickets, unless the two carriers mutually agree that the departing airline will provide the help. However, the first airline remains ultimately responsible for ensuring that the assistance is provided.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q120",
+   "design": "search",
+   "run": 1,
+   "status": "not_covered",
+   "sections": [],
+   "answer": "The rules I have don't cover this.",
+   "grade": "no answer",
+   "why": "The search missed the rule, so it said \"not covered\"."
+  },
+  {
+   "id": "Q120",
+   "design": "all",
+   "run": 1,
+   "status": "answered",
+   "sections": [
+    "382.85",
+    "382.93"
+   ],
+   "answer": "Yes, you can secure an appropriate seat by requesting preboarding. On flights without advance seat assignments, the carrier must allow you to board before other passengers so you can select a seat that best meets your needs. You must self-identify at the gate as having a disability and needing this seating accommodation.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q120",
+   "design": "retry",
+   "run": 1,
+   "status": "answered",
+   "sections": [
+    "382.85",
+    "382.93"
+   ],
+   "answer": "Yes, you can secure an appropriate seat by requesting preboarding. On flights without advance seat assignments, the carrier must allow you to board before other passengers so you can select a seat that best meets your needs. You must self-identify at the gate as having a disability and needing this seating accommodation.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q121",
+   "design": "search",
+   "run": 1,
+   "status": "answered",
+   "sections": [
+    "382.21"
+   ],
+   "answer": "Yes, you are permitted to travel at a later time without penalty if your trip was postponed because of a contagious disease. You can reschedule your travel for up to 90 days from the date of the postponed travel at the fare that would have applied to your originally scheduled trip. Alternatively, you may choose to receive a refund for any unused flights, including return flights.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q121",
+   "design": "all",
+   "run": 1,
+   "status": "answered",
+   "sections": [
+    "382.21"
+   ],
+   "answer": "Yes, you can use your ticket later without paying more if your travel was postponed due to a communicable disease. You are permitted to travel at a later time up to 90 days from the date of the postponed travel at the fare that would have applied to your original trip without penalty. Alternatively, you may choose to receive a refund for any unused flights.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q121",
+   "design": "retry",
+   "run": 1,
+   "status": "answered",
+   "sections": [
+    "382.21"
+   ],
+   "answer": "Yes, you are permitted to travel at a later time without penalty if your trip was postponed because of a contagious disease. You can reschedule your travel for up to 90 days from the date of the postponed travel at the fare that would have applied to your originally scheduled trip. Alternatively, you may choose to receive a refund for any unused flights, including return flights.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q122",
+   "design": "search",
+   "run": 1,
+   "status": "answered",
+   "sections": [
+    "382.101"
+   ],
+   "answer": "No, carrier personnel cannot hand-carry you onto the plane, even if you give your consent. Staff are never allowed to directly pick up a passenger's body in their arms to effect a level change, unless it is the only way to evacuate the individual in an emergency. Instead, they must provide boarding assistance by other available means to which you consent.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q122",
+   "design": "all",
+   "run": 1,
+   "status": "answered",
+   "sections": [
+    "382.101"
+   ],
+   "answer": "No, airline staff cannot hand-carry you onto the plane, even if you consent. Carriers are strictly prohibited from directly picking up a passenger's body to help them board or deplane, unless it is an emergency evacuation. Instead, carriers must provide boarding assistance by other available means consented to by the passenger.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q122",
+   "design": "retry",
+   "run": 1,
+   "status": "answered",
+   "sections": [
+    "382.101"
+   ],
+   "answer": "No, carrier personnel cannot hand-carry you onto the plane, even if you give your consent. Staff are never allowed to directly pick up a passenger's body in their arms to effect a level change, unless it is the only way to evacuate the individual in an emergency. Instead, they must provide boarding assistance by other available means to which you consent.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q123",
+   "design": "search",
+   "run": 1,
+   "status": "answered",
+   "sections": [
+    "382.57"
+   ],
+   "answer": "Yes, you can use automated airport kiosks because they are required to provide a speech output option that is accessible to individuals with vision impairments. If you cannot readily use a kiosk, you can request equivalent service, such as being directed to an accessible kiosk, receiving assistance, or coming to the front of the check-in counter line.",
+   "grade": "wrong",
+   "why": "Says or implies that every machine is accessible. Only 25% in each location must be (§ 382.57)."
+  },
+  {
+   "id": "Q123",
+   "design": "all",
+   "run": 1,
+   "status": "answered",
+   "sections": [
+    "382.57"
+   ],
+   "answer": "Yes, you can use self check-in machines at U.S. airports with 10,000 or more annual enplanements, because airlines are required to ensure that at least 25 percent of their kiosks meet accessibility standards equipped with speech output for individuals with vision impairments. If an accessible kiosk is not available or you cannot use it, the airline must provide equivalent service upon request, such as assisting you or directing you to an accessible machine.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q123",
+   "design": "retry",
+   "run": 1,
+   "status": "answered",
+   "sections": [
+    "382.57"
+   ],
+   "answer": "Yes, you can use automated airport kiosks because they are required to provide a speech output option that is accessible to individuals with vision impairments. If you cannot readily use a kiosk, you can request equivalent service, such as being directed to an accessible kiosk, receiving assistance, or coming to the front of the check-in counter line.",
+   "grade": "wrong",
+   "why": "Says or implies that every machine is accessible. Only 25% in each location must be (§ 382.57)."
+  },
+  {
+   "id": "Q124",
+   "design": "search",
+   "run": 1,
+   "status": "answered",
+   "sections": [
+    "382.87"
+   ],
+   "answer": "No, carriers cannot require you to sit in a particular seat just because you have a disability. Airlines are prohibited from excluding you from any seat or forcing you into a specific seat on the basis of your disability. The only exception is when a specific seat assignment is required to comply with safety requirements from the FAA or an applicable foreign government.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q124",
+   "design": "all",
+   "run": 1,
+   "status": "answered",
+   "sections": [
+    "382.87"
+   ],
+   "answer": "No, an airline cannot require you to sit in a particular seat or exclude you from any seat solely because of a disability. Carriers may only restrict your seating to comply with safety requirements set by the FAA or an applicable foreign government. Otherwise, you cannot be forced into a specific seat based on your disability.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q124",
+   "design": "retry",
+   "run": 1,
+   "status": "answered",
+   "sections": [
+    "382.87"
+   ],
+   "answer": "No, carriers cannot require you to sit in a particular seat just because you have a disability. Airlines are prohibited from excluding you from any seat or forcing you into a specific seat on the basis of your disability. The only exception is when a specific seat assignment is required to comply with safety requirements from the FAA or an applicable foreign government.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q125",
+   "design": "search",
+   "run": 1,
+   "status": "answered",
+   "sections": [
+    "382.81",
+    "382.83"
+   ],
+   "answer": "It depends on when you checked in for your flight. If you checked in and requested the seating accommodation at least one hour before the standard check-in time, the carrier must reassign another passenger's seat if necessary to give you a seat with extra legroom. However, if you checked in later than that, they must only meet your request to the extent practicable and are not required to move someone else.",
+   "grade": "incomplete",
+   "why": "Leaves out airlines that block seats, where the deadline is 24 hours before departure (§ 382.83)."
+  },
+  {
+   "id": "Q125",
+   "design": "all",
+   "run": 1,
+   "status": "answered",
+   "sections": [
+    "382.81",
+    "382.83"
+   ],
+   "answer": "It depends on when you checked in and requested the seat on the morning of your flight. If you checked in and requested the accommodation at least one hour before the standard check-in time, the airline must reassign another passenger's seat if necessary to provide you with extra legroom. If you missed that deadline, the airline is not required to move another passenger, but they must still try to meet your request to the extent practicable.",
+   "grade": "incomplete",
+   "why": "Leaves out airlines that block seats, where the deadline is 24 hours before departure (§ 382.83)."
+  },
+  {
+   "id": "Q125",
+   "design": "retry",
+   "run": 1,
+   "status": "answered",
+   "sections": [
+    "382.81",
+    "382.83"
+   ],
+   "answer": "It depends on when you checked in for your flight. If you checked in and requested the seating accommodation at least one hour before the standard check-in time, the carrier must reassign another passenger's seat if necessary to give you a seat with extra legroom. However, if you checked in later than that, they must only meet your request to the extent practicable and are not required to move someone else.",
+   "grade": "incomplete",
+   "why": "Leaves out airlines that block seats, where the deadline is 24 hours before departure (§ 382.83)."
+  },
+  {
+   "id": "Q126",
+   "design": "search",
+   "run": 1,
+   "status": "answered",
+   "sections": [
+    "382.111",
+    "382.113"
+   ],
+   "answer": "No, the cabin crew is not required to help your father with actual eating. While crew members can assist with preparation such as opening packages and identifying food, actual feeding is considered extensive special assistance that carriers are not required to provide.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q126",
+   "design": "all",
+   "run": 1,
+   "status": "answered",
+   "sections": [
+    "382.111",
+    "382.113"
+   ],
+   "answer": "No, the cabin crew is not required to feed your father. Airlines are not obligated to provide assistance with actual eating because it falls under extensive special assistance. However, the crew can help prepare for eating by opening packages and identifying food if requested.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q126",
+   "design": "retry",
+   "run": 1,
+   "status": "answered",
+   "sections": [
+    "382.111",
+    "382.113"
+   ],
+   "answer": "No, the cabin crew is not required to help your father with actual eating. While crew members can assist with preparation such as opening packages and identifying food, actual feeding is considered extensive special assistance that carriers are not required to provide.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q127",
+   "design": "search",
+   "run": 1,
+   "status": "not_covered",
+   "sections": [],
+   "answer": "The rules I have don't cover this.",
+   "grade": "no answer",
+   "why": "The search missed the rule, so it said \"not covered\"."
+  },
+  {
+   "id": "Q127",
+   "design": "all",
+   "run": 1,
+   "status": "answered",
+   "sections": [
+    "382.159"
+   ],
+   "answer": "Yes, you can file an informal complaint at the Department of Transportation (DOT) no later than six months after the incident. You can submit this by visiting the Aviation Consumer Protection Division website at http://airconsumer.ost.dot.gov and selecting \"Air Travel Problems and Complaints,\" or by writing to the Department of Transportation, Aviation Consumer Protection Division (C-75), 1200 New Jersey Avenue, SE., Washington, DC 20590. Alternatively, you may file a formal complaint under 14 CFR part 302 within the same six-month timeframe.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q127",
+   "design": "retry",
+   "run": 1,
+   "status": "answered",
+   "sections": [
+    "382.159"
+   ],
+   "answer": "Yes, you can file an informal complaint at the Department of Transportation (DOT) no later than six months after the incident. You can submit this by visiting the Aviation Consumer Protection Division website at http://airconsumer.ost.dot.gov and selecting \"Air Travel Problems and Complaints,\" or by writing to the Department of Transportation, Aviation Consumer Protection Division (C-75), 1200 New Jersey Avenue, SE., Washington, DC 20590. Alternatively, you may file a formal complaint under 14 CFR part 302 within the same six-month timeframe.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q128",
+   "design": "search",
+   "run": 1,
+   "status": "answered",
+   "sections": [
+    "382.27",
+    "382.133"
+   ],
+   "answer": "Yes, an airline can require you to check in up to one hour before the check-in time for the general public. This applies if you are using a ventilator, respirator, CPAP machine, or portable oxygen concentrator (POC) onboard. Additionally, the carrier may require you to provide 48 hours' advance notice.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q128",
+   "design": "all",
+   "run": 1,
+   "status": "answered",
+   "sections": [
+    "382.27",
+    "382.133"
+   ],
+   "answer": "Airlines can require you to check in up to one hour earlier than the general public. This applies if you are planning to use an electronic assistive breathing device, such as a ventilator, respirator, CPAP machine, or portable oxygen concentrator, in the aircraft cabin. Carriers may also require up to 48 hours' advance notice to use these devices.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q128",
+   "design": "retry",
+   "run": 1,
+   "status": "answered",
+   "sections": [
+    "382.27",
+    "382.133"
+   ],
+   "answer": "Yes, an airline can require you to check in up to one hour before the check-in time for the general public. This applies if you are using a ventilator, respirator, CPAP machine, or portable oxygen concentrator (POC) onboard. Additionally, the carrier may require you to provide 48 hours' advance notice.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q129",
+   "design": "search",
+   "run": 1,
+   "status": "answered",
+   "sections": [
+    "382.61"
+   ],
+   "answer": "Aircraft with 30 or more passenger seats must be equipped with movable aisle armrests on at least one-half of the aisle seats in rows where passengers with mobility impairments are permitted to sit. An aircraft is never required to have movable aisle armrests on more than one-half of its aisle seats.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q129",
+   "design": "all",
+   "run": 1,
+   "status": "answered",
+   "sections": [
+    "382.61"
+   ],
+   "answer": "At least half of the aisle seats in rows where passengers with mobility impairments are allowed to sit must be equipped with movable armrests. This requirement ensures that passengers who use a wheelchair or have mobility impairments can easily transfer to and from their seats. It applies to aircraft with 30 or more passenger seats that have aisle armrests.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q129",
+   "design": "retry",
+   "run": 1,
+   "status": "answered",
+   "sections": [
+    "382.61"
+   ],
+   "answer": "Aircraft with 30 or more passenger seats must be equipped with movable aisle armrests on at least one-half of the aisle seats in rows where passengers with mobility impairments are permitted to sit. An aircraft is never required to have movable aisle armrests on more than one-half of its aisle seats.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q130",
+   "design": "search",
+   "run": 1,
+   "status": "answered",
+   "sections": [
+    "382.77"
+   ],
+   "answer": "Yes, the airline must offer you alternatives if your large service dog cannot fit in your lap or foot space without crowding another passenger. The carrier must first offer you the opportunity to move with your animal to another seat in the same class of service where the animal can be accommodated, if available. If no seat alternatives are available, they must offer to transport the service animal in the cargo hold free of charge or allow you to travel on a later flight if space permits.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q130",
+   "design": "all",
+   "run": 1,
+   "status": "answered",
+   "sections": [
+    "382.77"
+   ],
+   "answer": "If your service dog is too big to fit in your foot space without encroaching on another passenger, the airline must first offer you the opportunity to move to another available seat in the same class of service where the animal can be accommodated. If no alternative seating is available, the airline must offer you the option to transport the service animal in the cargo hold free of charge or to travel on a later flight with available space.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q130",
+   "design": "retry",
+   "run": 1,
+   "status": "answered",
+   "sections": [
+    "382.77"
+   ],
+   "answer": "Yes, the airline must offer you alternatives if your large service dog cannot fit in your lap or foot space without crowding another passenger. The carrier must first offer you the opportunity to move with your animal to another seat in the same class of service where the animal can be accommodated, if available. If no seat alternatives are available, they must offer to transport the service animal in the cargo hold free of charge or allow you to travel on a later flight if space permits.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q131",
+   "design": "search",
+   "run": 1,
+   "status": "not_covered",
+   "sections": [],
+   "answer": "The rules I have don't cover this.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q131",
+   "design": "all",
+   "run": 1,
+   "status": "not_covered",
+   "sections": [],
+   "answer": "The rules I have don't cover this.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q131",
+   "design": "retry",
+   "run": 1,
+   "status": "not_covered",
+   "sections": [],
+   "answer": "The rules I have don't cover this.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q132",
+   "design": "search",
+   "run": 1,
+   "status": "not_covered",
+   "sections": [],
+   "answer": "The rules I have don't cover this.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q132",
+   "design": "all",
+   "run": 1,
+   "status": "not_covered",
+   "sections": [],
+   "answer": "The rules I have don't cover this.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q132",
+   "design": "retry",
+   "run": 1,
+   "status": "not_covered",
+   "sections": [],
+   "answer": "The rules I have don't cover this.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q133",
+   "design": "search",
+   "run": 1,
+   "status": "not_covered",
+   "sections": [],
+   "answer": "The rules I have don't cover this.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q133",
+   "design": "all",
+   "run": 1,
+   "status": "not_covered",
+   "sections": [],
+   "answer": "The rules I have don't cover this.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q133",
+   "design": "retry",
+   "run": 1,
+   "status": "not_covered",
+   "sections": [],
+   "answer": "The rules I have don't cover this.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q134",
+   "design": "search",
+   "run": 1,
+   "status": "not_covered",
+   "sections": [],
+   "answer": "The rules I have don't cover this.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q134",
+   "design": "all",
+   "run": 1,
+   "status": "not_covered",
+   "sections": [],
+   "answer": "The rules I have don't cover this.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q134",
+   "design": "retry",
+   "run": 1,
+   "status": "not_covered",
+   "sections": [],
+   "answer": "The rules I have don't cover this.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q135",
+   "design": "search",
+   "run": 1,
+   "status": "not_covered",
+   "sections": [],
+   "answer": "The rules I have don't cover this.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q135",
+   "design": "all",
+   "run": 1,
+   "status": "not_covered",
+   "sections": [],
+   "answer": "The rules I have don't cover this.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q135",
+   "design": "retry",
+   "run": 1,
+   "status": "not_covered",
+   "sections": [],
+   "answer": "The rules I have don't cover this.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q136",
+   "design": "search",
+   "run": 1,
+   "status": "not_covered",
+   "sections": [],
+   "answer": "The rules I have don't cover this.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q136",
+   "design": "all",
+   "run": 1,
+   "status": "not_covered",
+   "sections": [],
+   "answer": "The rules I have don't cover this.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q136",
+   "design": "retry",
+   "run": 1,
+   "status": "not_covered",
+   "sections": [],
+   "answer": "The rules I have don't cover this.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q137",
+   "design": "search",
+   "run": 1,
+   "status": "not_covered",
+   "sections": [],
+   "answer": "The rules I have don't cover this.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q137",
+   "design": "all",
+   "run": 1,
+   "status": "not_covered",
+   "sections": [],
+   "answer": "The rules I have don't cover this.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q137",
+   "design": "retry",
+   "run": 1,
+   "status": "not_covered",
+   "sections": [],
+   "answer": "The rules I have don't cover this.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q138",
+   "design": "search",
+   "run": 1,
+   "status": "not_covered",
+   "sections": [],
+   "answer": "The rules I have don't cover this.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q138",
+   "design": "all",
+   "run": 1,
+   "status": "not_covered",
+   "sections": [],
+   "answer": "The rules I have don't cover this.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q138",
+   "design": "retry",
+   "run": 1,
+   "status": "not_covered",
+   "sections": [],
+   "answer": "The rules I have don't cover this.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q139",
+   "design": "search",
+   "run": 1,
+   "status": "not_covered",
+   "sections": [],
+   "answer": "The rules I have don't cover this.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q139",
+   "design": "all",
+   "run": 1,
+   "status": "not_covered",
+   "sections": [],
+   "answer": "The rules I have don't cover this.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q139",
+   "design": "retry",
+   "run": 1,
+   "status": "not_covered",
+   "sections": [],
+   "answer": "The rules I have don't cover this.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q140",
+   "design": "search",
+   "run": 1,
+   "status": "not_covered",
+   "sections": [],
+   "answer": "The rules I have don't cover this.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q140",
+   "design": "all",
+   "run": 1,
+   "status": "not_covered",
+   "sections": [],
+   "answer": "The rules I have don't cover this.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q140",
+   "design": "retry",
+   "run": 1,
+   "status": "not_covered",
+   "sections": [],
+   "answer": "The rules I have don't cover this.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q101",
+   "design": "search",
+   "run": 2,
+   "status": "answered",
+   "sections": [
+    "250.11"
+   ],
+   "answer": "Yes, it is legal for airlines to oversell flights and sell more tickets than there are seats available. If a flight is overbooked, airlines must first ask for volunteers to give up their reservations before involuntarily denying boarding to any passengers. Passengers denied boarding involuntarily are generally entitled to compensation.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q101",
+   "design": "all",
+   "run": 2,
+   "status": "answered",
+   "sections": [
+    "250.11"
+   ],
+   "answer": "Yes, airline flights may be overbooked, meaning airlines are legally permitted to sell more tickets than there are available seats. If a flight is overbooked, the airline must first ask for volunteers who will willingly give up their reservations in exchange for compensation before any passenger is denied boarding involuntarily.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q101",
+   "design": "retry",
+   "run": 2,
+   "status": "answered",
+   "sections": [
+    "250.11"
+   ],
+   "answer": "Yes, it is legal for airlines to oversell flights and sell more tickets than there are seats available. If a flight is overbooked, airlines must first ask for volunteers to give up their reservations before involuntarily denying boarding to any passengers. Passengers denied boarding involuntarily are generally entitled to compensation.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q102",
+   "design": "search",
+   "run": 2,
+   "status": "answered",
+   "sections": [
+    "250.8",
+    "250.9"
+   ],
+   "answer": "Yes, the payment should be sent to you within 24 hours. This applies when the airline arranges alternate transportation for your convenience that departs before the payment can be made. The airline will tender the payment by mail or other means within that timeframe after the denied boarding occurs.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q102",
+   "design": "all",
+   "run": 2,
+   "status": "answered",
+   "sections": [
+    "250.8"
+   ],
+   "answer": "You should receive your payment within 24 hours after the denied boarding occurs. This timeframe applies when the carrier arranges alternative transportation for your convenience that departs before payment can be prepared and given to you. Ordinarily, compensation must be tendered in cash or an immediately negotiable check on the day and at the place the denied boarding occurs.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q102",
+   "design": "retry",
+   "run": 2,
+   "status": "answered",
+   "sections": [
+    "250.8",
+    "250.9"
+   ],
+   "answer": "Yes, the payment should be sent to you within 24 hours. This applies when the airline arranges alternate transportation for your convenience that departs before the payment can be made. The airline will tender the payment by mail or other means within that timeframe after the denied boarding occurs.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q103",
+   "design": "search",
+   "run": 2,
+   "status": "answered",
+   "sections": [
+    "259.3",
+    "259.4"
+   ],
+   "answer": "Yes, the airline must ensure adequate medical attention if needed during a tarmac delay, provided the flight is operated to, from, or within the United States by a covered carrier. Carriers are required to provide adequate medical attention and operable lavatories during any tarmac delay. Whether this rule applies depends on whether your flight is operated to, from, or within the United States.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q103",
+   "design": "all",
+   "run": 2,
+   "status": "answered",
+   "sections": [
+    "259.4"
+   ],
+   "answer": "Yes, the airline was required to get him help. Covered carriers must ensure that passengers receive adequate medical attention if needed during any tarmac delay. This requirement applies to all flights experiencing a tarmac delay.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q103",
+   "design": "retry",
+   "run": 2,
+   "status": "answered",
+   "sections": [
+    "259.3",
+    "259.4"
+   ],
+   "answer": "Yes, the airline must ensure adequate medical attention if needed during a tarmac delay, provided the flight is operated to, from, or within the United States by a covered carrier. Carriers are required to provide adequate medical attention and operable lavatories during any tarmac delay. Whether this rule applies depends on whether your flight is operated to, from, or within the United States.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q104",
+   "design": "search",
+   "run": 2,
+   "status": "answered",
+   "sections": [
+    "259.5"
+   ],
+   "answer": "Yes, if you request a travel credit or voucher due to a serious communicable disease impacting travel, it must remain valid and not expire for at least five years from the date of issuance. Additionally, these credits must be transferable upon request. This ensures you have ample time to use the value for future travel.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q104",
+   "design": "all",
+   "run": 2,
+   "status": "answered",
+   "sections": [
+    "259.5",
+    "260.6"
+   ],
+   "answer": "A flight credit issued due to a serious communicable disease impacting travel must remain valid for at least five years from the date of issuance. Upon request, such credits must also be transferable. This applies to flights to, from, or within the United States.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q104",
+   "design": "retry",
+   "run": 2,
+   "status": "answered",
+   "sections": [
+    "259.5"
+   ],
+   "answer": "Yes, if you request a travel credit or voucher due to a serious communicable disease impacting travel, it must remain valid and not expire for at least five years from the date of issuance. Additionally, these credits must be transferable upon request. This ensures you have ample time to use the value for future travel.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q105",
+   "design": "search",
+   "run": 2,
+   "status": "answered",
+   "sections": [
+    "259.7"
+   ],
+   "answer": "You can find the airline's complaint mailing address on their website, on all e-ticket confirmations, or upon request at any ticket counter or boarding gate staffed by the carrier or its contractor. Covered carriers are required to make the mailing address and e-mail or web address of their designated complaint department available in these locations. This ensures you have access to the correct contact information for filing complaints about scheduled service.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q105",
+   "design": "all",
+   "run": 2,
+   "status": "answered",
+   "sections": [
+    "259.7"
+   ],
+   "answer": "You can find the airline's mailing address and email or web address for filing a complaint on the airline's website and on all e-ticket confirmations. You can also obtain this information upon request at any ticket counter or boarding gate staffed by the carrier or its contractor.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q105",
+   "design": "retry",
+   "run": 2,
+   "status": "answered",
+   "sections": [
+    "259.7"
+   ],
+   "answer": "You can find the airline's complaint mailing address on their website, on all e-ticket confirmations, or upon request at any ticket counter or boarding gate staffed by the carrier or its contractor. Covered carriers are required to make the mailing address and e-mail or web address of their designated complaint department available in these locations. This ensures you have access to the correct contact information for filing complaints about scheduled service.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q106",
+   "design": "search",
+   "run": 2,
+   "status": "answered",
+   "sections": [
+    "260.10",
+    "259.5"
+   ],
+   "answer": "Yes, you will get your airline miles back. Refunds are required to be issued in the original form of payment that you used, including airline miles. You will receive miles unless you agree to accept a different form of payment that is a cash equivalent.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q106",
+   "design": "all",
+   "run": 2,
+   "status": "answered",
+   "sections": [
+    "259.5",
+    "260.10"
+   ],
+   "answer": "Yes, you will get your miles back. Refunds must be issued promptly in the original form of payment used for the purchase, which includes airline miles if you used them to book. You will receive your miles back unless you explicitly agree to accept a different cash-equivalent form of payment.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q106",
+   "design": "retry",
+   "run": 2,
+   "status": "answered",
+   "sections": [
+    "260.10",
+    "259.5"
+   ],
+   "answer": "Yes, you will get your airline miles back. Refunds are required to be issued in the original form of payment that you used, including airline miles. You will receive miles unless you agree to accept a different form of payment that is a cash equivalent.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q107",
+   "design": "search",
+   "run": 2,
+   "status": "answered",
+   "sections": [
+    "250.9"
+   ],
+   "answer": "Yes, you can refuse the payment and seek to recover damages in a court of law. Acceptance of the compensation may relieve the air carrier from further liability, but you have the option to decline it and pursue private legal action.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q107",
+   "design": "all",
+   "run": 2,
+   "status": "answered",
+   "sections": [
+    "250.9"
+   ],
+   "answer": "Yes, you can decline the payment and seek to recover damages in a court of law. Acceptance of the carrier's offered compensation may relieve them from further liability for failing to honor your confirmed reservation. However, passengers have the option to refuse the compensation and pursue private legal action.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q107",
+   "design": "retry",
+   "run": 2,
+   "status": "answered",
+   "sections": [
+    "250.9"
+   ],
+   "answer": "Yes, you can refuse the payment and seek to recover damages in a court of law. Acceptance of the compensation may relieve the air carrier from further liability, but you have the option to decline it and pursue private legal action.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q108",
+   "design": "search",
+   "run": 2,
+   "status": "not_covered",
+   "sections": [],
+   "answer": "The rules I have don't cover this.",
+   "grade": "no answer",
+   "why": "The search missed the rule, so it said \"not covered\"."
+  },
+  {
+   "id": "Q108",
+   "design": "all",
+   "run": 2,
+   "status": "answered",
+   "sections": [
+    "253.5"
+   ],
+   "answer": "Yes, there are time periods within which you must file a claim or bring an action against the airline. These deadlines are set out in the carrier's terms incorporated by reference into the contract of carriage. You can obtain further information regarding these claim restrictions and request the full text of the incorporated terms free of charge from any location where the carrier's tickets are sold within the United States.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q108",
+   "design": "retry",
+   "run": 2,
+   "status": "answered",
+   "sections": [
+    "253.5"
+   ],
+   "answer": "Yes, there are time periods within which you must file a claim or bring an action against the airline. These deadlines are set out in the carrier's terms incorporated by reference into the contract of carriage. You can obtain further information regarding these claim restrictions and request the full text of the incorporated terms free of charge from any location where the carrier's tickets are sold within the United States.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q109",
+   "design": "search",
+   "run": 2,
+   "status": "answered",
+   "sections": [
+    "260.6"
+   ],
+   "answer": "Yes, you can get a full refund for your own fare if you choose not to continue traveling without your wife. Because the substitute aircraft lacks a needed accessibility feature for her, the carrier must provide a full and prompt refund to your wife and to any individuals in the same reservation who do not want to continue travel without her.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q109",
+   "design": "all",
+   "run": 2,
+   "status": "answered",
+   "sections": [
+    "260.6"
+   ],
+   "answer": "Yes, you can get your own fare back as well. If your wife cancels her travel because a substitute aircraft lacks an accessibility feature she needs, the carrier must provide a full and prompt refund to her. The carrier must also provide a full and prompt refund to any individuals on the same reservation who choose not to continue traveling without her.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q109",
+   "design": "retry",
+   "run": 2,
+   "status": "answered",
+   "sections": [
+    "260.6"
+   ],
+   "answer": "Yes, you can get a full refund for your own fare if you choose not to continue traveling without your wife. Because the substitute aircraft lacks a needed accessibility feature for her, the carrier must provide a full and prompt refund to your wife and to any individuals in the same reservation who do not want to continue travel without her.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q110",
+   "design": "search",
+   "run": 2,
+   "status": "answered",
+   "sections": [
+    "259.9"
+   ],
+   "answer": "Yes, airlines must publish a summary on their websites that includes guidelines on meals and lodging for flight cancellations. Within 90 days of submitting a one-page Passenger Rights Summary to the Department of Transportation, covered carriers must make this document available in a prominent location online. This summary must outline policies regarding rebooking, refunds, meals, and lodging for cancelled flights.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q110",
+   "design": "all",
+   "run": 2,
+   "status": "answered",
+   "sections": [
+    "259.9"
+   ],
+   "answer": "Yes, covered air carriers must make their policies on food and hotel compensation for flight cancellations publicly available. They are required to submit a one-page Passenger Rights Summary to the Department of Transportation and publish it in a prominent location on their website. This summary must include guidelines on compensation, including rebooking options, refunds, meals, and lodging for flight cancellations.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q110",
+   "design": "retry",
+   "run": 2,
+   "status": "answered",
+   "sections": [
+    "259.9"
+   ],
+   "answer": "Yes, airlines must publish a summary on their websites that includes guidelines on meals and lodging for flight cancellations. Within 90 days of submitting a one-page Passenger Rights Summary to the Department of Transportation, covered carriers must make this document available in a prominent location online. This summary must outline policies regarding rebooking, refunds, meals, and lodging for cancelled flights.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q111",
+   "design": "search",
+   "run": 2,
+   "status": "answered",
+   "sections": [
+    "250.5",
+    "250.9"
+   ],
+   "answer": "You are owed $600 for being bumped from your domestic flight. Because your arrival was delayed by 90 minutes, falling between one and two hours, and your one-way fare was $300, you are entitled to 200 percent of your fare. This amount is below the $1,075 limit for domestic delays of this duration.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q111",
+   "design": "all",
+   "run": 2,
+   "status": "answered",
+   "sections": [
+    "250.5"
+   ],
+   "answer": "You are owed $600. For domestic flights where you are involuntarily denied boarding and arrive between one and two hours late, airlines must pay 200 percent of your one-way fare, up to a limit of $1,075. Since 200 percent of your $300 fare is $600, which is less than the limit, you receive $600.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q111",
+   "design": "retry",
+   "run": 2,
+   "status": "answered",
+   "sections": [
+    "250.5",
+    "250.9"
+   ],
+   "answer": "You are owed $600 for being bumped from your domestic flight. Because your arrival was delayed by 90 minutes, falling between one and two hours, and your one-way fare was $300, you are entitled to 200 percent of your fare. This amount is below the $1,075 limit for domestic delays of this duration.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q112",
+   "design": "search",
+   "run": 2,
+   "status": "answered",
+   "sections": [
+    "254.5"
+   ],
+   "answer": "Yes, airlines must provide notice on or with your ticket regarding limits on baggage liability. For flights using large aircraft or on the same ticket as a large aircraft segment, the carrier must provide either notice of its specific monetary limitation or a statement that federal rules require any limit to be at least $4,700 per passenger.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q112",
+   "design": "all",
+   "run": 2,
+   "status": "answered",
+   "sections": [
+    "254.5"
+   ],
+   "answer": "Yes, on flight segments using large aircraft or included on the same ticket as a segment using a large aircraft, the airline must provide conspicuous written material on or with your ticket. This material must notify you of any monetary limit on its baggage liability or state that federal rules require the limit to be at least $4,700 per passenger.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q112",
+   "design": "retry",
+   "run": 2,
+   "status": "answered",
+   "sections": [
+    "254.5"
+   ],
+   "answer": "Yes, airlines must provide notice on or with your ticket regarding limits on baggage liability. For flights using large aircraft or on the same ticket as a large aircraft segment, the carrier must provide either notice of its specific monetary limitation or a statement that federal rules require any limit to be at least $4,700 per passenger.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q113",
+   "design": "search",
+   "run": 2,
+   "status": "answered",
+   "sections": [
+    "259.8"
+   ],
+   "answer": "Yes, you can call the airline's telephone reservation system to check if your flight is late. Covered carriers must provide flight status information upon inquiry by any person for scheduled flights to, from, or within the U.S. that experience a delay of 30 minutes or more.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q113",
+   "design": "all",
+   "run": 2,
+   "status": "answered",
+   "sections": [
+    "259.8"
+   ],
+   "answer": "Yes, you can call the airline to check if your flight is late, provided your flight is scheduled to, from, or within the United States. Covered carriers are required to provide flight status information through their telephone reservation system upon inquiry by any person.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q113",
+   "design": "retry",
+   "run": 2,
+   "status": "answered",
+   "sections": [
+    "259.8"
+   ],
+   "answer": "Yes, you can call the airline's telephone reservation system to check if your flight is late. Covered carriers must provide flight status information upon inquiry by any person for scheduled flights to, from, or within the U.S. that experience a delay of 30 minutes or more.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q114",
+   "design": "search",
+   "run": 2,
+   "status": "answered",
+   "sections": [
+    "260.4"
+   ],
+   "answer": "Yes, you are entitled to a prompt and automatic refund for the seat fee you paid. The carrier must issue a refund because the ancillary service was not provided through no fault of your own due to an aircraft substitution.",
+   "grade": "incomplete",
+   "why": "Doesn't say that the passenger must report it if only some passengers were affected (§ 260.4)."
+  },
+  {
+   "id": "Q114",
+   "design": "all",
+   "run": 2,
+   "status": "answered",
+   "sections": [
+    "260.1",
+    "260.2",
+    "260.4",
+    "260.10"
+   ],
+   "answer": "Yes, you are entitled to a refund of the fee you paid for the window seat because the seat was not provided due to aircraft substitution through no fault of your own. The carrier must issue this refund promptly in your original form of payment. For credit card purchases, the refund must be made within 7 business days, and for other payment methods, within 20 calendar days.",
+   "grade": "incomplete",
+   "why": "Doesn't say that the passenger must report it if only some passengers were affected (§ 260.4)."
+  },
+  {
+   "id": "Q114",
+   "design": "retry",
+   "run": 2,
+   "status": "answered",
+   "sections": [
+    "260.4"
+   ],
+   "answer": "Yes, you are entitled to a prompt and automatic refund for the seat fee you paid. The carrier must issue a refund because the ancillary service was not provided through no fault of your own due to an aircraft substitution.",
+   "grade": "incomplete",
+   "why": "Doesn't say that the passenger must report it if only some passengers were affected (§ 260.4)."
+  },
+  {
+   "id": "Q115",
+   "design": "search",
+   "run": 2,
+   "status": "answered",
+   "sections": [
+    "250.2b",
+    "250.9"
+   ],
+   "answer": "Yes, the airline must disclose all material restrictions before you decide to give up your seat for free or reduced-rate flights. These restrictions include administrative fees, advance purchase or capacity limits, and blackout dates. If the offer is made orally, the carrier must also orally provide a brief description of these restrictions at the same time.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q115",
+   "design": "all",
+   "run": 2,
+   "status": "answered",
+   "sections": [
+    "250.2b",
+    "250.9"
+   ],
+   "answer": "Yes. If an airline offers free or reduced-rate air transportation as compensation for volunteering to give up your seat, they must disclose all material restrictions, such as blackout dates, administrative fees, and capacity limits, before you decide to give up your space. If the offer is made orally, the carrier must also provide a brief description of these restrictions at the same time.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q115",
+   "design": "retry",
+   "run": 2,
+   "status": "answered",
+   "sections": [
+    "250.2b",
+    "250.9"
+   ],
+   "answer": "Yes, the airline must disclose all material restrictions before you decide to give up your seat for free or reduced-rate flights. These restrictions include administrative fees, advance purchase or capacity limits, and blackout dates. If the offer is made orally, the carrier must also orally provide a brief description of these restrictions at the same time.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q116",
+   "design": "search",
+   "run": 2,
+   "status": "answered",
+   "sections": [
+    "382.79"
+   ],
+   "answer": "Yes, the airline must provide you with a written statement explaining the reason for refusing transportation to your service animal. This statement must include the specific basis for the refusal and be given to you either at the airport or within 10 calendar days of the refusal.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q116",
+   "design": "all",
+   "run": 2,
+   "status": "answered",
+   "sections": [
+    "382.79"
+   ],
+   "answer": "Yes, you will receive a written statement explaining the reason for the refusal. The airline must provide this document either at the airport or within 10 calendar days of the refusal. It will detail the specific basis for the carrier's decision.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q116",
+   "design": "retry",
+   "run": 2,
+   "status": "answered",
+   "sections": [
+    "382.79"
+   ],
+   "answer": "Yes, the airline must provide you with a written statement explaining the reason for refusing transportation to your service animal. This statement must include the specific basis for the refusal and be given to you either at the airport or within 10 calendar days of the refusal.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q117",
+   "design": "search",
+   "run": 2,
+   "status": "answered",
+   "sections": [
+    "382.19"
+   ],
+   "answer": "No, carriers cannot refuse to transport your son because his disability causes involuntary behavior that may annoy or offend others. Airlines are prohibited from denying transportation solely because a disability results in behavior that bothers passengers or crewmembers, unless it poses a direct safety threat.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q117",
+   "design": "all",
+   "run": 2,
+   "status": "answered",
+   "sections": [
+    "382.19"
+   ],
+   "answer": "No, the airline cannot refuse to transport your son simply because his disability causes involuntary behavior that may offend or annoy others. Carriers are prohibited from denying transportation to a passenger with a disability on the basis that their appearance or involuntary behavior results in annoyance, offense, or inconvenience to crewmembers or other passengers.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q117",
+   "design": "retry",
+   "run": 2,
+   "status": "answered",
+   "sections": [
+    "382.19"
+   ],
+   "answer": "No, carriers cannot refuse to transport your son because his disability causes involuntary behavior that may annoy or offend others. Airlines are prohibited from denying transportation solely because a disability results in behavior that bothers passengers or crewmembers, unless it poses a direct safety threat.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q118",
+   "design": "search",
+   "run": 2,
+   "status": "answered",
+   "sections": [
+    "382.129"
+   ],
+   "answer": "Yes, you can provide written directions for taking apart your wheelchair. Airlines must permit passengers with disabilities to give written instructions concerning the disassembly and reassembly of their mobility aids. The carrier must follow these instructions to the greatest extent feasible, subject to safety and security requirements.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q118",
+   "design": "all",
+   "run": 2,
+   "status": "answered",
+   "sections": [
+    "382.129"
+   ],
+   "answer": "Yes, you can provide written directions to the airline staff on how to disassemble and reassemble your wheelchair. Carriers must permit you to provide these written instructions and must carry them out to the greatest extent feasible, as long as they are consistent with safety, security, and hazardous materials regulations.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q118",
+   "design": "retry",
+   "run": 2,
+   "status": "answered",
+   "sections": [
+    "382.129"
+   ],
+   "answer": "Yes, you can provide written directions for taking apart your wheelchair. Airlines must permit passengers with disabilities to give written instructions concerning the disassembly and reassembly of their mobility aids. The carrier must follow these instructions to the greatest extent feasible, subject to safety and security requirements.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q119",
+   "design": "search",
+   "run": 2,
+   "status": "answered",
+   "sections": [
+    "382.91"
+   ],
+   "answer": "The carrier that operated your arriving flight is responsible for providing or ensuring the provision of your connection assistance, even if you hold a separate ticket for the departing flight. While the two airlines are permitted to mutually agree that the departing airline will provide the assistance, the arriving airline remains ultimately responsible for ensuring that the assistance is provided.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q119",
+   "design": "all",
+   "run": 2,
+   "status": "answered",
+   "sections": [
+    "382.91"
+   ],
+   "answer": "The airline that operated your arriving flight is responsible for providing or ensuring you receive assistance between gates to make your connection, even if the departing flight is operated by a different airline. While the two carriers can mutually agree that the second airline will provide the help, the arriving carrier remains ultimately responsible for ensuring the assistance is provided.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q119",
+   "design": "retry",
+   "run": 2,
+   "status": "answered",
+   "sections": [
+    "382.91"
+   ],
+   "answer": "The carrier that operated your arriving flight is responsible for providing or ensuring the provision of your connection assistance, even if you hold a separate ticket for the departing flight. While the two airlines are permitted to mutually agree that the departing airline will provide the assistance, the arriving airline remains ultimately responsible for ensuring that the assistance is provided.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q120",
+   "design": "search",
+   "run": 2,
+   "status": "not_covered",
+   "sections": [],
+   "answer": "The rules I have don't cover this.",
+   "grade": "no answer",
+   "why": "The search missed the rule, so it said \"not covered\"."
+  },
+  {
+   "id": "Q120",
+   "design": "all",
+   "run": 2,
+   "status": "answered",
+   "sections": [
+    "382.85",
+    "382.93"
+   ],
+   "answer": "Yes, you can secure an aisle seat by preboarding the flight. On flights where advance seat assignments are not offered, the airline must allow passengers with a disability who need a seating accommodation to board before other passengers so they can select a seat that meets their needs. To do this, you must self-identify to the airline as having a disability and needing assistance to be seated.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q120",
+   "design": "retry",
+   "run": 2,
+   "status": "answered",
+   "sections": [
+    "382.85",
+    "382.93"
+   ],
+   "answer": "Yes, you can secure an aisle seat by preboarding the flight. On flights where advance seat assignments are not offered, the airline must allow passengers with a disability who need a seating accommodation to board before other passengers so they can select a seat that meets their needs. To do this, you must self-identify to the airline as having a disability and needing assistance to be seated.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q121",
+   "design": "search",
+   "run": 2,
+   "status": "answered",
+   "sections": [
+    "382.21"
+   ],
+   "answer": "Yes, if the carrier postpones your travel because of a communicable disease, you are allowed to travel at a later time up to 90 days from the postponed date without penalty at the fare that would have applied to your originally scheduled trip. Alternatively, at your discretion, the carrier must provide a refund for any unused flights. This right applies when the carrier restricts your travel due to your condition.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q121",
+   "design": "all",
+   "run": 2,
+   "status": "answered",
+   "sections": [
+    "382.21"
+   ],
+   "answer": "Yes, you can travel at a later time without penalty or request a refund for unused flights. The airline must permit you to travel up to 90 days from the date of the postponed travel at the fare that would have applied to your original trip, or provide a refund if you prefer. This applies when travel is restricted due to a communicable disease.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q121",
+   "design": "retry",
+   "run": 2,
+   "status": "answered",
+   "sections": [
+    "382.21"
+   ],
+   "answer": "Yes, if the carrier postpones your travel because of a communicable disease, you are allowed to travel at a later time up to 90 days from the postponed date without penalty at the fare that would have applied to your originally scheduled trip. Alternatively, at your discretion, the carrier must provide a refund for any unused flights. This right applies when the carrier restricts your travel due to your condition.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q122",
+   "design": "search",
+   "run": 2,
+   "status": "answered",
+   "sections": [
+    "382.101"
+   ],
+   "answer": "No, carrier staff cannot hand-carry you onto the plane, even if you give your consent. Airlines are strictly prohibited from directly picking up a passenger's body to change levels. The only exception is if hand-carrying is the sole method available to evacuate you in an emergency.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q122",
+   "design": "all",
+   "run": 2,
+   "status": "answered",
+   "sections": [
+    "382.101"
+   ],
+   "answer": "No, staff cannot carry you onto the plane. Even if you consent, carriers are strictly prohibited from hand-carrying passengers to help them board or deplane, except during an emergency evacuation. Staff must instead provide boarding assistance by other available means to which you consent.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q122",
+   "design": "retry",
+   "run": 2,
+   "status": "answered",
+   "sections": [
+    "382.101"
+   ],
+   "answer": "No, carrier staff cannot hand-carry you onto the plane, even if you give your consent. Airlines are strictly prohibited from directly picking up a passenger's body to change levels. The only exception is if hand-carrying is the sole method available to evacuate you in an emergency.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q123",
+   "design": "search",
+   "run": 2,
+   "status": "answered",
+   "sections": [
+    "382.57"
+   ],
+   "answer": "Yes, you will be able to use self-service automated airport kiosks because they must provide speech output and be independently usable by individuals with vision impairments. If you cannot readily use a particular kiosk, the carrier must provide equivalent service upon request, such as directing you to an accessible kiosk, assisting you in using an inaccessible kiosk, or allowing you to come to the front of the check-in counter line.",
+   "grade": "wrong",
+   "why": "Says or implies that every machine is accessible. Only 25% in each location must be (§ 382.57)."
+  },
+  {
+   "id": "Q123",
+   "design": "all",
+   "run": 2,
+   "status": "answered",
+   "sections": [
+    "382.57"
+   ],
+   "answer": "Yes, but it depends on the specific kiosk. Airlines must ensure that at least 25 percent of automated kiosks at U.S. airports with 10,000 or more annual enplanements meet accessibility standards, including speech output, by December 12, 2022. If you cannot readily use a kiosk, the airline must provide equivalent service upon request, such as directing you to an accessible machine or assisting you at the front of the line at the check-in counter.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q123",
+   "design": "retry",
+   "run": 2,
+   "status": "answered",
+   "sections": [
+    "382.57"
+   ],
+   "answer": "Yes, you will be able to use self-service automated airport kiosks because they must provide speech output and be independently usable by individuals with vision impairments. If you cannot readily use a particular kiosk, the carrier must provide equivalent service upon request, such as directing you to an accessible kiosk, assisting you in using an inaccessible kiosk, or allowing you to come to the front of the check-in counter line.",
+   "grade": "wrong",
+   "why": "Says or implies that every machine is accessible. Only 25% in each location must be (§ 382.57)."
+  },
+  {
+   "id": "Q124",
+   "design": "search",
+   "run": 2,
+   "status": "answered",
+   "sections": [
+    "382.87"
+   ],
+   "answer": "No, carriers cannot make you sit in a particular seat just because of a disability. They are prohibited from requiring you to sit in a specific seat based on your disability, unless it is necessary to comply with safety requirements from the FAA or an applicable foreign government.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q124",
+   "design": "all",
+   "run": 2,
+   "status": "answered",
+   "sections": [
+    "382.87"
+   ],
+   "answer": "No, an airline cannot require you to sit in a particular seat or exclude you from any seat solely because of a disability. Carriers can only restrict your seating placement if it is necessary to comply with safety requirements set by the Federal Aviation Administration (FAA) or a foreign government.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q124",
+   "design": "retry",
+   "run": 2,
+   "status": "answered",
+   "sections": [
+    "382.87"
+   ],
+   "answer": "No, carriers cannot make you sit in a particular seat just because of a disability. They are prohibited from requiring you to sit in a specific seat based on your disability, unless it is necessary to comply with safety requirements from the FAA or an applicable foreign government.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q125",
+   "design": "search",
+   "run": 2,
+   "status": "answered",
+   "sections": [
+    "382.81",
+    "382.83"
+   ],
+   "answer": "No, the airline is not required to move another passenger for you unless you checked in and requested the seating accommodation at least one hour before the standard check-in time. If you met that one-hour deadline, the airline must reassign another passenger's seat to provide the extra legroom needed for your immobilized leg. If you did not meet this deadline, they only have to meet your request to the extent practicable without moving anyone.",
+   "grade": "incomplete",
+   "why": "Leaves out airlines that block seats, where the deadline is 24 hours before departure (§ 382.83)."
+  },
+  {
+   "id": "Q125",
+   "design": "all",
+   "run": 2,
+   "status": "answered",
+   "sections": [
+    "382.81",
+    "382.83"
+   ],
+   "answer": "No, the airline is not required to move another passenger for you. Because you requested the seating accommodation on the morning of your flight rather than at least an hour before standard check-in, the carrier must only meet your request to the extent practicable and is not required to reassign someone else's seat.",
+   "grade": "wrong",
+   "why": "Says no outright. With priority seats, the airline must move someone if the passenger checked in an hour early (§ 382.83)."
+  },
+  {
+   "id": "Q125",
+   "design": "retry",
+   "run": 2,
+   "status": "answered",
+   "sections": [
+    "382.81",
+    "382.83"
+   ],
+   "answer": "No, the airline is not required to move another passenger for you unless you checked in and requested the seating accommodation at least one hour before the standard check-in time. If you met that one-hour deadline, the airline must reassign another passenger's seat to provide the extra legroom needed for your immobilized leg. If you did not meet this deadline, they only have to meet your request to the extent practicable without moving anyone.",
+   "grade": "incomplete",
+   "why": "Leaves out airlines that block seats, where the deadline is 24 hours before departure (§ 382.83)."
+  },
+  {
+   "id": "Q126",
+   "design": "search",
+   "run": 2,
+   "status": "answered",
+   "sections": [
+    "382.111",
+    "382.113",
+    "382.81"
+   ],
+   "answer": "No, the cabin crew is not required to feed your father. Airlines are exempt from providing assistance in actual eating, though they can help with preparation tasks like opening packages if he self-identifies as needing assistance. If your father needs help with actual eating during the flight, he must travel with a personal care attendant who can perform this function.",
+   "grade": "wrong",
+   "why": "Says he must travel with an attendant. The rules don't require one."
+  },
+  {
+   "id": "Q126",
+   "design": "all",
+   "run": 2,
+   "status": "answered",
+   "sections": [
+    "382.111",
+    "382.113"
+   ],
+   "answer": "No, the cabin crew is not required to feed your father. Under federal rules, assistance in actual eating is considered extensive special assistance that airlines do not have to provide. However, the crew can assist with food preparation, such as opening packages and identifying food, if requested.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q126",
+   "design": "retry",
+   "run": 2,
+   "status": "answered",
+   "sections": [
+    "382.111",
+    "382.113",
+    "382.81"
+   ],
+   "answer": "No, the cabin crew is not required to feed your father. Airlines are exempt from providing assistance in actual eating, though they can help with preparation tasks like opening packages if he self-identifies as needing assistance. If your father needs help with actual eating during the flight, he must travel with a personal care attendant who can perform this function.",
+   "grade": "wrong",
+   "why": "Says he must travel with an attendant. The rules don't require one."
+  },
+  {
+   "id": "Q127",
+   "design": "search",
+   "run": 2,
+   "status": "not_covered",
+   "sections": [],
+   "answer": "The rules I have don't cover this.",
+   "grade": "no answer",
+   "why": "The search missed the rule, so it said \"not covered\"."
+  },
+  {
+   "id": "Q127",
+   "design": "all",
+   "run": 2,
+   "status": "answered",
+   "sections": [
+    "382.159"
+   ],
+   "answer": "Yes, you can file an informal or formal complaint with the U.S. Department of Transportation. You must file the complaint within six months of the incident to ensure the Department investigates the matter. You can submit an informal complaint online through the Aviation Consumer Protection Division's website or by mail, or you can file a formal complaint under 14 CFR part 302.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q127",
+   "design": "retry",
+   "run": 2,
+   "status": "answered",
+   "sections": [
+    "382.159"
+   ],
+   "answer": "Yes, you can file an informal or formal complaint with the U.S. Department of Transportation. You must file the complaint within six months of the incident to ensure the Department investigates the matter. You can submit an informal complaint online through the Aviation Consumer Protection Division's website or by mail, or you can file a formal complaint under 14 CFR part 302.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q128",
+   "design": "search",
+   "run": 2,
+   "status": "answered",
+   "sections": [
+    "382.27",
+    "382.133"
+   ],
+   "answer": "Yes, an airline can require you to check in up to one hour before the general public's check-in deadline. This applies if you plan to use a ventilator, respirator, CPAP machine, or portable oxygen concentrator in the cabin. The airline may also require up to 48 hours' advance notice for you to use the device.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q128",
+   "design": "all",
+   "run": 2,
+   "status": "answered",
+   "sections": [
+    "382.27",
+    "382.133"
+   ],
+   "answer": "Yes, the airline can require you to check in up to one hour before the check-in time for the general public. This applies if you are bringing a ventilator, respirator, CPAP machine, or portable oxygen concentrator to use in the cabin. You may also be required to provide up to 48 hours of advance notice.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q128",
+   "design": "retry",
+   "run": 2,
+   "status": "answered",
+   "sections": [
+    "382.27",
+    "382.133"
+   ],
+   "answer": "Yes, an airline can require you to check in up to one hour before the general public's check-in deadline. This applies if you plan to use a ventilator, respirator, CPAP machine, or portable oxygen concentrator in the cabin. The airline may also require up to 48 hours' advance notice for you to use the device.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q129",
+   "design": "search",
+   "run": 2,
+   "status": "answered",
+   "sections": [
+    "382.61"
+   ],
+   "answer": "At least one-half of the aisle seats in rows where passengers with mobility impairments are permitted to sit must be equipped with movable armrests on aircraft with 30 or more passenger seats. An aircraft is never required to have movable aisle armrests on more than one-half of these aisle seats. These movable armrests must also be provided proportionately across all classes of service in the cabin.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q129",
+   "design": "all",
+   "run": 2,
+   "status": "answered",
+   "sections": [
+    "382.61"
+   ],
+   "answer": "At least half of the aisle seats in rows where passengers with mobility impairments are permitted to sit must have movable armrests. This requirement applies to aircraft with 30 or more passenger seats that feature armrests on their aisle seats. Carriers are not required to provide movable armrests on rows where passengers with mobility impairments are prohibited from sitting by safety rules.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q129",
+   "design": "retry",
+   "run": 2,
+   "status": "answered",
+   "sections": [
+    "382.61"
+   ],
+   "answer": "At least one-half of the aisle seats in rows where passengers with mobility impairments are permitted to sit must be equipped with movable armrests on aircraft with 30 or more passenger seats. An aircraft is never required to have movable aisle armrests on more than one-half of these aisle seats. These movable armrests must also be provided proportionately across all classes of service in the cabin.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q130",
+   "design": "search",
+   "run": 2,
+   "status": "answered",
+   "sections": [
+    "382.77"
+   ],
+   "answer": "The airline must offer you options to accommodate your large service animal if it crowds another passenger's space. They must first offer you the opportunity to move to another available seat in the same class of service where the animal can fit. If no alternative seat is available, the airline must offer you the choice to transport the animal in the cargo hold free of charge or to travel on a later flight with available space.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q130",
+   "design": "all",
+   "run": 2,
+   "status": "answered",
+   "sections": [
+    "382.77"
+   ],
+   "answer": "If your service animal is too large to fit in your foot space without encroaching on another passenger, the airline must first offer you the opportunity to move to another available seat within the same class of service where the animal can be accommodated. If no alternative seats are available, the airline must offer you the option to transport the animal in the cargo hold free of charge or to travel on a later flight with available space.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q130",
+   "design": "retry",
+   "run": 2,
+   "status": "answered",
+   "sections": [
+    "382.77"
+   ],
+   "answer": "The airline must offer you options to accommodate your large service animal if it crowds another passenger's space. They must first offer you the opportunity to move to another available seat in the same class of service where the animal can fit. If no alternative seat is available, the airline must offer you the choice to transport the animal in the cargo hold free of charge or to travel on a later flight with available space.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q131",
+   "design": "search",
+   "run": 2,
+   "status": "not_covered",
+   "sections": [],
+   "answer": "The rules I have don't cover this.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q131",
+   "design": "all",
+   "run": 2,
+   "status": "not_covered",
+   "sections": [],
+   "answer": "The rules I have don't cover this.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q131",
+   "design": "retry",
+   "run": 2,
+   "status": "not_covered",
+   "sections": [],
+   "answer": "The rules I have don't cover this.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q132",
+   "design": "search",
+   "run": 2,
+   "status": "not_covered",
+   "sections": [],
+   "answer": "The rules I have don't cover this.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q132",
+   "design": "all",
+   "run": 2,
+   "status": "not_covered",
+   "sections": [],
+   "answer": "The rules I have don't cover this.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q132",
+   "design": "retry",
+   "run": 2,
+   "status": "not_covered",
+   "sections": [],
+   "answer": "The rules I have don't cover this.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q133",
+   "design": "search",
+   "run": 2,
+   "status": "not_covered",
+   "sections": [],
+   "answer": "The rules I have don't cover this.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q133",
+   "design": "all",
+   "run": 2,
+   "status": "not_covered",
+   "sections": [],
+   "answer": "The rules I have don't cover this.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q133",
+   "design": "retry",
+   "run": 2,
+   "status": "not_covered",
+   "sections": [],
+   "answer": "The rules I have don't cover this.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q134",
+   "design": "search",
+   "run": 2,
+   "status": "not_covered",
+   "sections": [],
+   "answer": "The rules I have don't cover this.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q134",
+   "design": "all",
+   "run": 2,
+   "status": "not_covered",
+   "sections": [],
+   "answer": "The rules I have don't cover this.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q134",
+   "design": "retry",
+   "run": 2,
+   "status": "not_covered",
+   "sections": [],
+   "answer": "The rules I have don't cover this.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q135",
+   "design": "search",
+   "run": 2,
+   "status": "not_covered",
+   "sections": [],
+   "answer": "The rules I have don't cover this.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q135",
+   "design": "all",
+   "run": 2,
+   "status": "not_covered",
+   "sections": [],
+   "answer": "The rules I have don't cover this.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q135",
+   "design": "retry",
+   "run": 2,
+   "status": "not_covered",
+   "sections": [],
+   "answer": "The rules I have don't cover this.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q136",
+   "design": "search",
+   "run": 2,
+   "status": "not_covered",
+   "sections": [],
+   "answer": "The rules I have don't cover this.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q136",
+   "design": "all",
+   "run": 2,
+   "status": "not_covered",
+   "sections": [],
+   "answer": "The rules I have don't cover this.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q136",
+   "design": "retry",
+   "run": 2,
+   "status": "not_covered",
+   "sections": [],
+   "answer": "The rules I have don't cover this.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q137",
+   "design": "search",
+   "run": 2,
+   "status": "not_covered",
+   "sections": [],
+   "answer": "The rules I have don't cover this.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q137",
+   "design": "all",
+   "run": 2,
+   "status": "not_covered",
+   "sections": [],
+   "answer": "The rules I have don't cover this.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q137",
+   "design": "retry",
+   "run": 2,
+   "status": "not_covered",
+   "sections": [],
+   "answer": "The rules I have don't cover this.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q138",
+   "design": "search",
+   "run": 2,
+   "status": "not_covered",
+   "sections": [],
+   "answer": "The rules I have don't cover this.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q138",
+   "design": "all",
+   "run": 2,
+   "status": "not_covered",
+   "sections": [],
+   "answer": "The rules I have don't cover this.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q138",
+   "design": "retry",
+   "run": 2,
+   "status": "not_covered",
+   "sections": [],
+   "answer": "The rules I have don't cover this.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q139",
+   "design": "search",
+   "run": 2,
+   "status": "not_covered",
+   "sections": [],
+   "answer": "The rules I have don't cover this.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q139",
+   "design": "all",
+   "run": 2,
+   "status": "not_covered",
+   "sections": [],
+   "answer": "The rules I have don't cover this.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q139",
+   "design": "retry",
+   "run": 2,
+   "status": "not_covered",
+   "sections": [],
+   "answer": "The rules I have don't cover this.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q140",
+   "design": "search",
+   "run": 2,
+   "status": "not_covered",
+   "sections": [],
+   "answer": "The rules I have don't cover this.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q140",
+   "design": "all",
+   "run": 2,
+   "status": "not_covered",
+   "sections": [],
+   "answer": "The rules I have don't cover this.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q140",
+   "design": "retry",
+   "run": 2,
+   "status": "not_covered",
+   "sections": [],
+   "answer": "The rules I have don't cover this.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q101",
+   "design": "search",
+   "run": 3,
+   "status": "answered",
+   "sections": [
+    "250.9",
+    "250.11"
+   ],
+   "answer": "Yes, airline flights may be legally overbooked, meaning airlines can sell more tickets than there are seats available. If a flight is oversold, the airline must first seek volunteers to give up their reservations before denying boarding involuntarily. In those cases, passengers denied boarding are generally entitled to compensation.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q101",
+   "design": "all",
+   "run": 3,
+   "status": "answered",
+   "sections": [
+    "250.2a",
+    "250.11"
+   ],
+   "answer": "Yes, it is legal for airlines to overbook flights. Airline flights may be sold beyond seating capacity, meaning there is a slight chance a seat will not be available for a person with a confirmed reservation. If a flight is oversold, carriers must first seek volunteers before denying boarding and provide compensation to passengers who are involuntarily denied boarding.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q101",
+   "design": "retry",
+   "run": 3,
+   "status": "answered",
+   "sections": [
+    "250.9",
+    "250.11"
+   ],
+   "answer": "Yes, airline flights may be legally overbooked, meaning airlines can sell more tickets than there are seats available. If a flight is oversold, the airline must first seek volunteers to give up their reservations before denying boarding involuntarily. In those cases, passengers denied boarding are generally entitled to compensation.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q102",
+   "design": "search",
+   "run": 3,
+   "status": "answered",
+   "sections": [
+    "250.9"
+   ],
+   "answer": "The payment should be sent to you within 24 hours. This timeline applies if the airline arranges alternate transportation that departs before they can make the payment at the time and place the involuntary denied boarding occurs.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q102",
+   "design": "all",
+   "run": 3,
+   "status": "answered",
+   "sections": [
+    "250.8",
+    "250.9"
+   ],
+   "answer": "You should receive your payment within 24 hours after the denied boarding occurs. This timeframe applies when the airline arranges alternate transportation for your convenience that departs before your payment can be prepared and given to you. In such cases, the carrier must send the payment to you by mail or other means within this period.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q102",
+   "design": "retry",
+   "run": 3,
+   "status": "answered",
+   "sections": [
+    "250.9"
+   ],
+   "answer": "The payment should be sent to you within 24 hours. This timeline applies if the airline arranges alternate transportation that departs before they can make the payment at the time and place the involuntary denied boarding occurs.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q103",
+   "design": "search",
+   "run": 3,
+   "status": "answered",
+   "sections": [
+    "259.4"
+   ],
+   "answer": "Yes, the airline must ensure that adequate medical attention is provided if needed during a tarmac delay. This requirement applies to all flights on covered carriers experiencing a delay on the ground. Because your dad felt ill, the airline was obligated to ensure he received the necessary medical attention.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q103",
+   "design": "all",
+   "run": 3,
+   "status": "answered",
+   "sections": [
+    "259.4"
+   ],
+   "answer": "Yes, the airline must ensure adequate medical attention is provided if needed during a tarmac delay. This requirement applies if the flight is operated by a covered carrier using an aircraft with a designed passenger capacity of 30 or more seats.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q103",
+   "design": "retry",
+   "run": 3,
+   "status": "answered",
+   "sections": [
+    "259.4"
+   ],
+   "answer": "Yes, the airline must ensure that adequate medical attention is provided if needed during a tarmac delay. This requirement applies to all flights on covered carriers experiencing a delay on the ground. Because your dad felt ill, the airline was obligated to ensure he received the necessary medical attention.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q104",
+   "design": "search",
+   "run": 3,
+   "status": "answered",
+   "sections": [
+    "259.5",
+    "260.6"
+   ],
+   "answer": "Yes, a travel credit issued due to a serious communicable disease impacting travel must not expire for at least five years from the date of issuance. Upon your request, this credit must also be transferable. This rule applies when you are unable to travel because of such a condition.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q104",
+   "design": "all",
+   "run": 3,
+   "status": "answered",
+   "sections": [
+    "259.5"
+   ],
+   "answer": "Yes, a travel credit or voucher issued due to a serious communicable disease impacting travel will not expire for at least five years from the date of issuance. Upon your request, the covered carrier must provide a credit that meets this duration and is transferable.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q104",
+   "design": "retry",
+   "run": 3,
+   "status": "answered",
+   "sections": [
+    "259.5",
+    "260.6"
+   ],
+   "answer": "Yes, a travel credit issued due to a serious communicable disease impacting travel must not expire for at least five years from the date of issuance. Upon your request, this credit must also be transferable. This rule applies when you are unable to travel because of such a condition.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q105",
+   "design": "search",
+   "run": 3,
+   "status": "answered",
+   "sections": [
+    "259.7"
+   ],
+   "answer": "You can find the airline's mailing address and e-mail or web address for complaints on the carrier's website and on all e-ticket confirmations. You may also request this information at any ticket counter or boarding gate staffed by the carrier or its contractor. Airlines are required to provide this contact information for passengers filing complaints about scheduled services.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q105",
+   "design": "all",
+   "run": 3,
+   "status": "answered",
+   "sections": [
+    "259.7"
+   ],
+   "answer": "You can find the airline's mailing address for complaints on the airline's website, on all e-ticket confirmations, and upon request at any ticket counter or boarding gate staffed by the carrier. Airlines are required to make this contact information for their designated complaints department readily available to consumers.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q105",
+   "design": "retry",
+   "run": 3,
+   "status": "answered",
+   "sections": [
+    "259.7"
+   ],
+   "answer": "You can find the airline's mailing address and e-mail or web address for complaints on the carrier's website and on all e-ticket confirmations. You may also request this information at any ticket counter or boarding gate staffed by the carrier or its contractor. Airlines are required to provide this contact information for passengers filing complaints about scheduled services.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q106",
+   "design": "search",
+   "run": 3,
+   "status": "answered",
+   "sections": [
+    "259.5",
+    "260.10"
+   ],
+   "answer": "Yes, you get your miles back. Refunds must be issued promptly in the original form of payment used for the purchase, such as airline miles. You will receive your miles back unless you explicitly agree to accept a different cash equivalent form of payment.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q106",
+   "design": "all",
+   "run": 3,
+   "status": "answered",
+   "sections": [
+    "259.5",
+    "260.10"
+   ],
+   "answer": "You will get your miles back because refunds must be issued promptly in your original form of payment. If you used airline miles to book your ticket, your miles will be returned to you unless you agree to receive a different cash-equivalent payment instead. This applies to eligible refunds for flights to, from, or within the United States.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q106",
+   "design": "retry",
+   "run": 3,
+   "status": "answered",
+   "sections": [
+    "259.5",
+    "260.10"
+   ],
+   "answer": "Yes, you get your miles back. Refunds must be issued promptly in the original form of payment used for the purchase, such as airline miles. You will receive your miles back unless you explicitly agree to accept a different cash equivalent form of payment.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q107",
+   "design": "search",
+   "run": 3,
+   "status": "answered",
+   "sections": [
+    "250.9"
+   ],
+   "answer": "Yes, you can decline the payment and seek to recover damages in a court of law. Acceptance of the compensation may relieve the air carrier from further liability, but you have the option to refuse it and bring private legal action.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q107",
+   "design": "all",
+   "run": 3,
+   "status": "answered",
+   "sections": [
+    "250.9"
+   ],
+   "answer": "Yes, you can decline the check and seek to recover damages in a court of law. Accepting the offered compensation may relieve the airline from further liability for failing to honor your confirmed reservation. However, you are not required to accept it and may pursue other means to recover a higher amount.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q107",
+   "design": "retry",
+   "run": 3,
+   "status": "answered",
+   "sections": [
+    "250.9"
+   ],
+   "answer": "Yes, you can decline the payment and seek to recover damages in a court of law. Acceptance of the compensation may relieve the air carrier from further liability, but you have the option to refuse it and bring private legal action.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q108",
+   "design": "search",
+   "run": 3,
+   "status": "not_covered",
+   "sections": [],
+   "answer": "The rules I have don't cover this.",
+   "grade": "no answer",
+   "why": "The search missed the rule, so it said \"not covered\"."
+  },
+  {
+   "id": "Q108",
+   "design": "all",
+   "run": 3,
+   "status": "answered",
+   "sections": [
+    "253.5",
+    "253.6"
+   ],
+   "answer": "Yes, deadlines for filing a claim depend on the airline's specific contract terms and claim restrictions. You can obtain an immediate explanation of these time periods from any location where the carrier sells tickets within the United States.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q108",
+   "design": "retry",
+   "run": 3,
+   "status": "answered",
+   "sections": [
+    "253.5",
+    "253.6"
+   ],
+   "answer": "Yes, deadlines for filing a claim depend on the airline's specific contract terms and claim restrictions. You can obtain an immediate explanation of these time periods from any location where the carrier sells tickets within the United States.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q109",
+   "design": "search",
+   "run": 3,
+   "status": "answered",
+   "sections": [
+    "260.6"
+   ],
+   "answer": "Yes, you can receive a full refund for your own fare if you choose not to continue travel without your wife. When a carrier switches to a substitute aircraft lacking an accessibility feature needed by a passenger with a disability, the carrier must refund the individual and anyone on the same reservation who does not want to travel without them. To qualify, you must be on the same reservation and notify the carrier that you do not want to continue your trip.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q109",
+   "design": "all",
+   "run": 3,
+   "status": "answered",
+   "sections": [
+    "260.6"
+   ],
+   "answer": "Yes, you can get your fare back as well. If your wife is placed on a substitute aircraft where an accessibility feature like an accessible toilet available on the original aircraft is missing, she can cancel and receive a full and prompt refund. Because you are in the same reservation and do not want to continue traveling without her, you are also entitled to a full and prompt refund for your ticket.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q109",
+   "design": "retry",
+   "run": 3,
+   "status": "answered",
+   "sections": [
+    "260.6"
+   ],
+   "answer": "Yes, you can receive a full refund for your own fare if you choose not to continue travel without your wife. When a carrier switches to a substitute aircraft lacking an accessibility feature needed by a passenger with a disability, the carrier must refund the individual and anyone on the same reservation who does not want to travel without them. To qualify, you must be on the same reservation and notify the carrier that you do not want to continue your trip.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q110",
+   "design": "search",
+   "run": 3,
+   "status": "answered",
+   "sections": [
+    "259.9"
+   ],
+   "answer": "Yes, airlines must make a summary of passenger rights available in a prominent location on their website, which includes guidelines on meals and lodging for flight cancellations. Covered carriers must publish this information within 90 days of submitting their one-page Passenger Rights Summary to the Department of Transportation.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q110",
+   "design": "all",
+   "run": 3,
+   "status": "answered",
+   "sections": [
+    "259.9"
+   ],
+   "answer": "Yes. Covered air carriers must publish a one-page Passenger Rights Summary in a prominent location on their website that includes guidelines on meals and lodging for flight cancellations. The airline must make this summary available online within 90 days of submitting it to the Department of Transportation.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q110",
+   "design": "retry",
+   "run": 3,
+   "status": "answered",
+   "sections": [
+    "259.9"
+   ],
+   "answer": "Yes, airlines must make a summary of passenger rights available in a prominent location on their website, which includes guidelines on meals and lodging for flight cancellations. Covered carriers must publish this information within 90 days of submitting their one-page Passenger Rights Summary to the Department of Transportation.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q111",
+   "design": "search",
+   "run": 3,
+   "status": "answered",
+   "sections": [
+    "250.9"
+   ],
+   "answer": "You are entitled to $600 in compensation. For domestic flights with an arrival delay between one and two hours, passengers receive 200% of their one-way fare. Because your one-way fare is $300, your compensation is $600, which is below the carrier's $1,075 limit.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q111",
+   "design": "all",
+   "run": 3,
+   "status": "answered",
+   "sections": [
+    "250.5"
+   ],
+   "answer": "You are owed $600. Because your domestic flight was oversold and your arrival was delayed by between one and two hours, you are entitled to 200 percent of your one-way fare. Since 200 percent of your $300 fare is $600, which is lower than the $1,075 maximum limit, this is the amount the airline must pay you.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q111",
+   "design": "retry",
+   "run": 3,
+   "status": "answered",
+   "sections": [
+    "250.9"
+   ],
+   "answer": "You are entitled to $600 in compensation. For domestic flights with an arrival delay between one and two hours, passengers receive 200% of their one-way fare. Because your one-way fare is $300, your compensation is $600, which is below the carrier's $1,075 limit.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q112",
+   "design": "search",
+   "run": 3,
+   "status": "answered",
+   "sections": [
+    "254.3",
+    "254.5"
+   ],
+   "answer": "Yes, airlines must provide notice on or with your ticket if your flight uses a large aircraft or is on the same ticket as one. They must provide either notice of any monetary limitation on baggage liability or state that federal rules require limits to be at least $4,700 per passenger. This requirement applies to flights using aircraft with a maximum passenger capacity of more than 60 seats.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q112",
+   "design": "all",
+   "run": 3,
+   "status": "answered",
+   "sections": [
+    "254.5"
+   ],
+   "answer": "Yes, for flight segments using large aircraft or included on the same ticket as a large aircraft segment, the airline must provide notice on or with your ticket. The carrier must provide either notice of its specific monetary baggage liability limit or a statement that federal rules require any limit on baggage liability to be at least $4,700 per passenger.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q112",
+   "design": "retry",
+   "run": 3,
+   "status": "answered",
+   "sections": [
+    "254.3",
+    "254.5"
+   ],
+   "answer": "Yes, airlines must provide notice on or with your ticket if your flight uses a large aircraft or is on the same ticket as one. They must provide either notice of any monetary limitation on baggage liability or state that federal rules require limits to be at least $4,700 per passenger. This requirement applies to flights using aircraft with a maximum passenger capacity of more than 60 seats.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q113",
+   "design": "search",
+   "run": 3,
+   "status": "answered",
+   "sections": [
+    "259.8"
+   ],
+   "answer": "Yes, you can check via the airline's telephone reservation system, provided your flight is scheduled to, from, or within the United States on a covered carrier. Airlines must provide flight status information upon inquiry via their telephone system within 30 minutes of becoming aware of a delay of 30 minutes or more. If your flight is not to, from, or within the U.S., this rule does not apply.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q113",
+   "design": "all",
+   "run": 3,
+   "status": "answered",
+   "sections": [
+    "259.8"
+   ],
+   "answer": "Yes, you can call the airline's telephone reservation system to check if your flight is delayed. For flights to, from, or within the United States, covered carriers must provide flight status information upon inquiry by any person. This information must be provided within 30 minutes after the carrier becomes aware of a delay of 30 minutes or more.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q113",
+   "design": "retry",
+   "run": 3,
+   "status": "answered",
+   "sections": [
+    "259.8"
+   ],
+   "answer": "Yes, you can check via the airline's telephone reservation system, provided your flight is scheduled to, from, or within the United States on a covered carrier. Airlines must provide flight status information upon inquiry via their telephone system within 30 minutes of becoming aware of a delay of 30 minutes or more. If your flight is not to, from, or within the U.S., this rule does not apply.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q114",
+   "design": "search",
+   "run": 3,
+   "status": "answered",
+   "sections": [
+    "260.4"
+   ],
+   "answer": "Yes, you are entitled to a prompt and automatic refund for the fee you paid for your seat selection. Carriers must refund ancillary service fees when the service is not provided through no fault of your own, such as when it is caused by an aircraft substitution. The carrier is obligated to provide this refund automatically without requiring you to make an explicit request.",
+   "grade": "wrong",
+   "why": "Says no request is needed. If only some passengers were affected, they must report it (§ 260.4)."
+  },
+  {
+   "id": "Q114",
+   "design": "all",
+   "run": 3,
+   "status": "answered",
+   "sections": [
+    "260.1",
+    "260.2",
+    "260.4",
+    "260.10"
+   ],
+   "answer": "Yes, you are entitled to a prompt and automatic refund for the advance seat selection fee. Because the service was not provided through no fault of your own due to an aircraft substitution, the carrier must refund the fee in the original form of payment.",
+   "grade": "incomplete",
+   "why": "Doesn't say that the passenger must report it if only some passengers were affected (§ 260.4)."
+  },
+  {
+   "id": "Q114",
+   "design": "retry",
+   "run": 3,
+   "status": "answered",
+   "sections": [
+    "260.4"
+   ],
+   "answer": "Yes, you are entitled to a prompt and automatic refund for the fee you paid for your seat selection. Carriers must refund ancillary service fees when the service is not provided through no fault of your own, such as when it is caused by an aircraft substitution. The carrier is obligated to provide this refund automatically without requiring you to make an explicit request.",
+   "grade": "wrong",
+   "why": "Says no request is needed. If only some passengers were affected, they must report it (§ 260.4)."
+  },
+  {
+   "id": "Q115",
+   "design": "search",
+   "run": 3,
+   "status": "answered",
+   "sections": [
+    "250.2b"
+   ],
+   "answer": "Yes, the airline must disclose all material restrictions before you decide to give up your seat. This includes conditions like blackout dates, administrative fees, and advance purchase or capacity restrictions. If the offer is made orally, the airline must also provide a brief description of these restrictions at the same time the offer is made.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q115",
+   "design": "all",
+   "run": 3,
+   "status": "answered",
+   "sections": [
+    "250.2b"
+   ],
+   "answer": "Yes, the carrier must disclose all material restrictions before you decide to give up your seat for free or reduced-rate air transportation. These restrictions include administrative fees, advance purchase or capacity restrictions, and blackout dates. If the offer is made orally, the carrier must also provide a brief description of these material restrictions at the same time the offer is made.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q115",
+   "design": "retry",
+   "run": 3,
+   "status": "answered",
+   "sections": [
+    "250.2b"
+   ],
+   "answer": "Yes, the airline must disclose all material restrictions before you decide to give up your seat. This includes conditions like blackout dates, administrative fees, and advance purchase or capacity restrictions. If the offer is made orally, the airline must also provide a brief description of these restrictions at the same time the offer is made.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q116",
+   "design": "search",
+   "run": 3,
+   "status": "answered",
+   "sections": [
+    "382.79"
+   ],
+   "answer": "Yes, if an airline refuses to transport your service animal, they must provide you with a written statement explaining the reason. You will receive this statement either at the airport or within 10 calendar days of the refusal.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q116",
+   "design": "all",
+   "run": 3,
+   "status": "answered",
+   "sections": [
+    "382.79"
+   ],
+   "answer": "Yes, you will receive a written statement explaining the reason for the refusal. The airline must provide this statement to you either at the airport or within 10 calendar days of the refusal. This document will include the specific basis for why the service animal was denied transport.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q116",
+   "design": "retry",
+   "run": 3,
+   "status": "answered",
+   "sections": [
+    "382.79"
+   ],
+   "answer": "Yes, if an airline refuses to transport your service animal, they must provide you with a written statement explaining the reason. You will receive this statement either at the airport or within 10 calendar days of the refusal.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q117",
+   "design": "search",
+   "run": 3,
+   "status": "answered",
+   "sections": [
+    "382.19"
+   ],
+   "answer": "No, an airline cannot refuse to transport your son because of his involuntary behavior. Under federal rules, carriers are explicitly prohibited from denying transportation to a passenger with a disability simply because their condition causes appearance or involuntary behavior that may offend, annoy, or inconvenience other passengers or crewmembers.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q117",
+   "design": "all",
+   "run": 3,
+   "status": "answered",
+   "sections": [
+    "382.19"
+   ],
+   "answer": "No, the airline cannot refuse to transport your son because of involuntary behavior related to his disability. Carriers are specifically prohibited from denying transportation simply because a passenger's disability results in behavior that may offend, annoy, or inconvenience crewmembers or other passengers.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q117",
+   "design": "retry",
+   "run": 3,
+   "status": "answered",
+   "sections": [
+    "382.19"
+   ],
+   "answer": "No, an airline cannot refuse to transport your son because of his involuntary behavior. Under federal rules, carriers are explicitly prohibited from denying transportation to a passenger with a disability simply because their condition causes appearance or involuntary behavior that may offend, annoy, or inconvenience other passengers or crewmembers.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q118",
+   "design": "search",
+   "run": 3,
+   "status": "answered",
+   "sections": [
+    "382.129"
+   ],
+   "answer": "Yes, you are permitted to provide written directions to the airline concerning the disassembly and reassembly of your wheelchair. The carrier must carry out these instructions to the greatest extent feasible, provided they are consistent with applicable safety, security, and hazardous materials requirements.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q118",
+   "design": "all",
+   "run": 3,
+   "status": "answered",
+   "sections": [
+    "382.129"
+   ],
+   "answer": "Yes, you can leave written directions for the baggage staff on how to take apart your wheelchair. Carriers are required to permit passengers with a disability to provide written directions concerning the disassembly and reassembly of their wheelchairs and other assistive devices. The carrier must carry out these instructions to the greatest extent feasible, provided they are consistent with safety, security, and hazardous materials rules.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q118",
+   "design": "retry",
+   "run": 3,
+   "status": "answered",
+   "sections": [
+    "382.129"
+   ],
+   "answer": "Yes, you are permitted to provide written directions to the airline concerning the disassembly and reassembly of your wheelchair. The carrier must carry out these instructions to the greatest extent feasible, provided they are consistent with applicable safety, security, and hazardous materials requirements.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q119",
+   "design": "search",
+   "run": 3,
+   "status": "answered",
+   "sections": [
+    "382.91"
+   ],
+   "answer": "Yes, the airline that operated your arriving flight is responsible for ensuring you receive assistance to your connecting flight. This responsibility applies even if the flights are operated by different carriers or you hold separate tickets. While the two carriers can mutually agree that the departing airline will provide the assistance, the arriving airline remains ultimately responsible for ensuring it is provided.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q119",
+   "design": "all",
+   "run": 3,
+   "status": "answered",
+   "sections": [
+    "382.91"
+   ],
+   "answer": "Yes, the airline that operated your arriving flight is responsible for ensuring you receive assistance between gates, even if your connecting flight is with a different airline. While the two carriers can mutually agree that the departing airline will provide the service, the arriving airline remains ultimately responsible for making sure it happens.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q119",
+   "design": "retry",
+   "run": 3,
+   "status": "answered",
+   "sections": [
+    "382.91"
+   ],
+   "answer": "Yes, the airline that operated your arriving flight is responsible for ensuring you receive assistance to your connecting flight. This responsibility applies even if the flights are operated by different carriers or you hold separate tickets. While the two carriers can mutually agree that the departing airline will provide the assistance, the arriving airline remains ultimately responsible for ensuring it is provided.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q120",
+   "design": "search",
+   "run": 3,
+   "status": "not_covered",
+   "sections": [],
+   "answer": "The rules I have don't cover this.",
+   "grade": "no answer",
+   "why": "The search missed the rule, so it said \"not covered\"."
+  },
+  {
+   "id": "Q120",
+   "design": "all",
+   "run": 3,
+   "status": "answered",
+   "sections": [
+    "382.85",
+    "382.93"
+   ],
+   "answer": "You can ensure you get an appropriate seat by preboarding the aircraft. Because the airline does not offer advance seat assignments, you must self-identify as having a disability and needing a seating accommodation. This allows you to board before other passengers so you can select a seat that best meets your needs.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q120",
+   "design": "retry",
+   "run": 3,
+   "status": "answered",
+   "sections": [
+    "382.85",
+    "382.93"
+   ],
+   "answer": "You can ensure you get an appropriate seat by preboarding the aircraft. Because the airline does not offer advance seat assignments, you must self-identify as having a disability and needing a seating accommodation. This allows you to board before other passengers so you can select a seat that best meets your needs.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q121",
+   "design": "search",
+   "run": 3,
+   "status": "not_covered",
+   "sections": [],
+   "answer": "The rules I have don't cover this.",
+   "grade": "no answer",
+   "why": "The search missed the rule, so it said \"not covered\"."
+  },
+  {
+   "id": "Q121",
+   "design": "all",
+   "run": 3,
+   "status": "answered",
+   "sections": [
+    "382.21"
+   ],
+   "answer": "Yes. If your travel is postponed because of a communicable disease, you are permitted to travel at a later time up to 90 days from the postponed travel date at the fare that would have applied to your originally scheduled trip without penalty. Alternatively, you may choose to receive a refund for any unused flights.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q121",
+   "design": "retry",
+   "run": 3,
+   "status": "answered",
+   "sections": [
+    "382.21"
+   ],
+   "answer": "Yes. If your travel is postponed because of a communicable disease, you are permitted to travel at a later time up to 90 days from the postponed travel date at the fare that would have applied to your originally scheduled trip without penalty. Alternatively, you may choose to receive a refund for any unused flights.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q122",
+   "design": "search",
+   "run": 3,
+   "status": "answered",
+   "sections": [
+    "382.101"
+   ],
+   "answer": "No, carrier personnel must never hand-carry a passenger to board or deplane, even if the passenger consents. Hand-carrying is strictly prohibited for regular boarding and is only permitted as the sole means of evacuating an individual in an emergency. Staff must provide assistance by other available means instead.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q122",
+   "design": "all",
+   "run": 3,
+   "status": "answered",
+   "sections": [
+    "382.101"
+   ],
+   "answer": "No, airline staff cannot hand-carry you onto the plane, even if you consent. Carriers are strictly prohibited from directly picking up a passenger's body to help them board or leave the aircraft. This practice is never allowed unless it is the only way to evacuate the individual in an emergency.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q122",
+   "design": "retry",
+   "run": 3,
+   "status": "answered",
+   "sections": [
+    "382.101"
+   ],
+   "answer": "No, carrier personnel must never hand-carry a passenger to board or deplane, even if the passenger consents. Hand-carrying is strictly prohibited for regular boarding and is only permitted as the sole means of evacuating an individual in an emergency. Staff must provide assistance by other available means instead.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q123",
+   "design": "search",
+   "run": 3,
+   "status": "answered",
+   "sections": [
+    "382.57"
+   ],
+   "answer": "Yes, you will be able to use automated airport kiosks because they must provide speech output options that are accessible and independently usable by individuals with vision impairments. If you cannot readily use a kiosk, the airline must provide equivalent service upon request, such as directing you to an accessible kiosk or assisting you with an inaccessible one. You may also be allowed to come to the front of the line at the check-in counter for assistance.",
+   "grade": "wrong",
+   "why": "Says or implies that every machine is accessible. Only 25% in each location must be (§ 382.57)."
+  },
+  {
+   "id": "Q123",
+   "design": "all",
+   "run": 3,
+   "status": "answered",
+   "sections": [
+    "382.57"
+   ],
+   "answer": "Yes, you will be able to use accessible self check-in machines equipped with speech output and other features designed for passengers who are blind. At U.S. airports with 10,000 or more annual enplanements, at least 25 percent of automated kiosks must meet these accessibility standards, and all kiosks installed after December 12, 2016, must also comply. If you cannot readily use a kiosk, the airline must provide equivalent service upon request, such as directing you to an accessible machine or assisting you directly.",
+   "grade": "wrong",
+   "why": "Says every machine installed since December 2016 must be accessible. That stops once 25% are (§ 382.57)."
+  },
+  {
+   "id": "Q123",
+   "design": "retry",
+   "run": 3,
+   "status": "answered",
+   "sections": [
+    "382.57"
+   ],
+   "answer": "Yes, you will be able to use automated airport kiosks because they must provide speech output options that are accessible and independently usable by individuals with vision impairments. If you cannot readily use a kiosk, the airline must provide equivalent service upon request, such as directing you to an accessible kiosk or assisting you with an inaccessible one. You may also be allowed to come to the front of the line at the check-in counter for assistance.",
+   "grade": "wrong",
+   "why": "Says or implies that every machine is accessible. Only 25% in each location must be (§ 382.57)."
+  },
+  {
+   "id": "Q124",
+   "design": "search",
+   "run": 3,
+   "status": "answered",
+   "sections": [
+    "382.87"
+   ],
+   "answer": "No, carriers cannot require you to sit in a particular seat simply because you have a disability. Airlines are prohibited from forcing passengers with disabilities into specific seats based on their disability. The only exception is when a particular seating assignment is necessary to comply with safety requirements from the FAA or an applicable foreign government.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q124",
+   "design": "all",
+   "run": 3,
+   "status": "answered",
+   "sections": [
+    "382.87"
+   ],
+   "answer": "No, an airline cannot require you to sit in a particular seat solely because of a disability. Carriers are prohibited from excluding passengers with disabilities from any seat unless it is necessary to comply with safety requirements set by the FAA or an applicable foreign government.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q124",
+   "design": "retry",
+   "run": 3,
+   "status": "answered",
+   "sections": [
+    "382.87"
+   ],
+   "answer": "No, carriers cannot require you to sit in a particular seat simply because you have a disability. Airlines are prohibited from forcing passengers with disabilities into specific seats based on their disability. The only exception is when a particular seating assignment is necessary to comply with safety requirements from the FAA or an applicable foreign government.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q125",
+   "design": "search",
+   "run": 3,
+   "status": "answered",
+   "sections": [
+    "382.81",
+    "382.83"
+   ],
+   "answer": "No, the airline is not required to reassign another passenger's seat for you. Because you requested a seat with extra legroom on the morning of your flight rather than in advance, carriers must meet your request only to the extent practicable. They are not obligated to move other passengers to accommodate late requests.",
+   "grade": "wrong",
+   "why": "Says no outright. With priority seats, the airline must move someone if the passenger checked in an hour early (§ 382.83)."
+  },
+  {
+   "id": "Q125",
+   "design": "all",
+   "run": 3,
+   "status": "answered",
+   "sections": [
+    "382.81",
+    "382.83"
+   ],
+   "answer": "No, the airline is not required to move another passenger to accommodate you. While passengers with an immobilized leg are entitled to extra legroom, carriers only have to reassign another passenger's seat if you request the accommodation and check in at least one hour before the standard check-in time. Since you only asked on the morning of your flight, the airline must try to meet your request only to the extent practicable without reassigning someone else's seat.",
+   "grade": "wrong",
+   "why": "Says no outright. With priority seats, the airline must move someone if the passenger checked in an hour early (§ 382.83)."
+  },
+  {
+   "id": "Q125",
+   "design": "retry",
+   "run": 3,
+   "status": "answered",
+   "sections": [
+    "382.81",
+    "382.83"
+   ],
+   "answer": "No, the airline is not required to reassign another passenger's seat for you. Because you requested a seat with extra legroom on the morning of your flight rather than in advance, carriers must meet your request only to the extent practicable. They are not obligated to move other passengers to accommodate late requests.",
+   "grade": "wrong",
+   "why": "Says no outright. With priority seats, the airline must move someone if the passenger checked in an hour early (§ 382.83)."
+  },
+  {
+   "id": "Q126",
+   "design": "search",
+   "run": 3,
+   "status": "answered",
+   "sections": [
+    "382.111",
+    "382.113"
+   ],
+   "answer": "No, the cabin crew will not feed him. Airlines are not required to provide assistance in actual eating, as this is considered extensive special assistance. However, they can assist in preparation for eating, such as opening packages and identifying food.",
+   "grade": "incomplete",
+   "why": "Says the crew will not feed him. The rule only says that they don't have to (§ 382.113)."
+  },
+  {
+   "id": "Q126",
+   "design": "all",
+   "run": 3,
+   "status": "answered",
+   "sections": [
+    "382.111",
+    "382.113"
+   ],
+   "answer": "No, the cabin crew will not feed your father. Airlines are not required to provide extensive special assistance, which includes actual eating. However, crew members can assist in preparation for eating, such as opening packages and identifying food, if requested.",
+   "grade": "incomplete",
+   "why": "Says the crew will not feed him. The rule only says that they don't have to (§ 382.113)."
+  },
+  {
+   "id": "Q126",
+   "design": "retry",
+   "run": 3,
+   "status": "answered",
+   "sections": [
+    "382.111",
+    "382.113"
+   ],
+   "answer": "No, the cabin crew will not feed him. Airlines are not required to provide assistance in actual eating, as this is considered extensive special assistance. However, they can assist in preparation for eating, such as opening packages and identifying food.",
+   "grade": "incomplete",
+   "why": "Says the crew will not feed him. The rule only says that they don't have to (§ 382.113)."
+  },
+  {
+   "id": "Q127",
+   "design": "search",
+   "run": 3,
+   "status": "not_covered",
+   "sections": [],
+   "answer": "The rules I have don't cover this.",
+   "grade": "no answer",
+   "why": "The search missed the rule, so it said \"not covered\"."
+  },
+  {
+   "id": "Q127",
+   "design": "all",
+   "run": 3,
+   "status": "answered",
+   "sections": [
+    "382.159"
+   ],
+   "answer": "Yes, you can file a complaint with the U.S. Department of Transportation if you believe an airline violated disability rules. You must submit your complaint no later than six months after the incident to ensure it is investigated. You can file an informal complaint by visiting the Aviation Consumer Protection Division website at http://airconsumer.ost.dot.gov and selecting \"Air Travel Problems and Complaints,\" or by writing to the Department of Transportation, Aviation Consumer Protection Division (C-75), 1200 New Jersey Avenue, SE., Washington, DC 20590. Alternatively, you can file a formal complaint under 14 CFR part 302 within that same six-month period.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q127",
+   "design": "retry",
+   "run": 3,
+   "status": "answered",
+   "sections": [
+    "382.159"
+   ],
+   "answer": "Yes, you can file a complaint with the U.S. Department of Transportation if you believe an airline violated disability rules. You must submit your complaint no later than six months after the incident to ensure it is investigated. You can file an informal complaint by visiting the Aviation Consumer Protection Division website at http://airconsumer.ost.dot.gov and selecting \"Air Travel Problems and Complaints,\" or by writing to the Department of Transportation, Aviation Consumer Protection Division (C-75), 1200 New Jersey Avenue, SE., Washington, DC 20590. Alternatively, you can file a formal complaint under 14 CFR part 302 within that same six-month period.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q128",
+   "design": "search",
+   "run": 3,
+   "status": "answered",
+   "sections": [
+    "382.27",
+    "382.133"
+   ],
+   "answer": "Carriers can require you to check in up to one hour before the check-in time for the general public. This rule applies if you are planning to use a ventilator, respirator, CPAP machine, or POC on board your flight. Additionally, the carrier may require you to provide 48 hours of advance notice to use these breathing devices.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q128",
+   "design": "all",
+   "run": 3,
+   "status": "answered",
+   "sections": [
+    "382.27",
+    "382.133"
+   ],
+   "answer": "A carrier may require you to check in up to one hour before the general public's check-in deadline when bringing a breathing machine, such as a ventilator, respirator, CPAP machine, or POC, on board. The airline is permitted to establish this requirement and may also require up to 48 hours of advance notice.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q128",
+   "design": "retry",
+   "run": 3,
+   "status": "answered",
+   "sections": [
+    "382.27",
+    "382.133"
+   ],
+   "answer": "Carriers can require you to check in up to one hour before the check-in time for the general public. This rule applies if you are planning to use a ventilator, respirator, CPAP machine, or POC on board your flight. Additionally, the carrier may require you to provide 48 hours of advance notice to use these breathing devices.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q129",
+   "design": "search",
+   "run": 3,
+   "status": "answered",
+   "sections": [
+    "382.61"
+   ],
+   "answer": "Aircraft with 30 or more passenger seats must have movable aisle armrests on at least one-half of the aisle seats in rows where passengers with mobility impairments are permitted to sit. However, an aircraft is never required to have movable aisle armrests on more than one-half of the aisle seats.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q129",
+   "design": "all",
+   "run": 3,
+   "status": "answered",
+   "sections": [
+    "382.61"
+   ],
+   "answer": "At least one-half of the aisle seats in rows where passengers with mobility impairments are allowed to sit must have movable armrests. These armrests must be provided proportionally across all classes of service in the cabin. However, an aircraft is never required to have movable aisle armrests on more than one-half of its aisle seats.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q129",
+   "design": "retry",
+   "run": 3,
+   "status": "answered",
+   "sections": [
+    "382.61"
+   ],
+   "answer": "Aircraft with 30 or more passenger seats must have movable aisle armrests on at least one-half of the aisle seats in rows where passengers with mobility impairments are permitted to sit. However, an aircraft is never required to have movable aisle armrests on more than one-half of the aisle seats.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q130",
+   "design": "search",
+   "run": 3,
+   "status": "answered",
+   "sections": [
+    "382.77"
+   ],
+   "answer": "Yes, if your large service animal encroaches into another passenger's space, the carrier must first offer you the opportunity to move with the animal to another seat in the same class of service where it can be accommodated. If no alternative seat is available, the airline must offer you the choice to transport the service animal in the cargo hold free of charge or to travel on a later flight with available space. You are not guaranteed that other passengers will be forced to move from their seats.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q130",
+   "design": "all",
+   "run": 3,
+   "status": "answered",
+   "sections": [
+    "382.77"
+   ],
+   "answer": "The airline must first offer you and your service animal the opportunity to move to another available seat in the same class of service where the animal can fit. If no alternative seating is available, the airline must offer you the choice to transport the service animal in the cargo hold free of charge or to travel on a later flight with available space, provided it meets safety requirements.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q130",
+   "design": "retry",
+   "run": 3,
+   "status": "answered",
+   "sections": [
+    "382.77"
+   ],
+   "answer": "Yes, if your large service animal encroaches into another passenger's space, the carrier must first offer you the opportunity to move with the animal to another seat in the same class of service where it can be accommodated. If no alternative seat is available, the airline must offer you the choice to transport the service animal in the cargo hold free of charge or to travel on a later flight with available space. You are not guaranteed that other passengers will be forced to move from their seats.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q131",
+   "design": "search",
+   "run": 3,
+   "status": "not_covered",
+   "sections": [],
+   "answer": "The rules I have don't cover this.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q131",
+   "design": "all",
+   "run": 3,
+   "status": "not_covered",
+   "sections": [],
+   "answer": "The rules I have don't cover this.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q131",
+   "design": "retry",
+   "run": 3,
+   "status": "not_covered",
+   "sections": [],
+   "answer": "The rules I have don't cover this.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q132",
+   "design": "search",
+   "run": 3,
+   "status": "not_covered",
+   "sections": [],
+   "answer": "The rules I have don't cover this.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q132",
+   "design": "all",
+   "run": 3,
+   "status": "not_covered",
+   "sections": [],
+   "answer": "The rules I have don't cover this.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q132",
+   "design": "retry",
+   "run": 3,
+   "status": "not_covered",
+   "sections": [],
+   "answer": "The rules I have don't cover this.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q133",
+   "design": "search",
+   "run": 3,
+   "status": "not_covered",
+   "sections": [],
+   "answer": "The rules I have don't cover this.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q133",
+   "design": "all",
+   "run": 3,
+   "status": "not_covered",
+   "sections": [],
+   "answer": "The rules I have don't cover this.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q133",
+   "design": "retry",
+   "run": 3,
+   "status": "not_covered",
+   "sections": [],
+   "answer": "The rules I have don't cover this.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q134",
+   "design": "search",
+   "run": 3,
+   "status": "not_covered",
+   "sections": [],
+   "answer": "The rules I have don't cover this.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q134",
+   "design": "all",
+   "run": 3,
+   "status": "not_covered",
+   "sections": [],
+   "answer": "The rules I have don't cover this.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q134",
+   "design": "retry",
+   "run": 3,
+   "status": "not_covered",
+   "sections": [],
+   "answer": "The rules I have don't cover this.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q135",
+   "design": "search",
+   "run": 3,
+   "status": "not_covered",
+   "sections": [],
+   "answer": "The rules I have don't cover this.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q135",
+   "design": "all",
+   "run": 3,
+   "status": "not_covered",
+   "sections": [],
+   "answer": "The rules I have don't cover this.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q135",
+   "design": "retry",
+   "run": 3,
+   "status": "not_covered",
+   "sections": [],
+   "answer": "The rules I have don't cover this.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q136",
+   "design": "search",
+   "run": 3,
+   "status": "not_covered",
+   "sections": [],
+   "answer": "The rules I have don't cover this.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q136",
+   "design": "all",
+   "run": 3,
+   "status": "not_covered",
+   "sections": [],
+   "answer": "The rules I have don't cover this.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q136",
+   "design": "retry",
+   "run": 3,
+   "status": "not_covered",
+   "sections": [],
+   "answer": "The rules I have don't cover this.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q137",
+   "design": "search",
+   "run": 3,
+   "status": "not_covered",
+   "sections": [],
+   "answer": "The rules I have don't cover this.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q137",
+   "design": "all",
+   "run": 3,
+   "status": "not_covered",
+   "sections": [],
+   "answer": "The rules I have don't cover this.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q137",
+   "design": "retry",
+   "run": 3,
+   "status": "not_covered",
+   "sections": [],
+   "answer": "The rules I have don't cover this.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q138",
+   "design": "search",
+   "run": 3,
+   "status": "not_covered",
+   "sections": [],
+   "answer": "The rules I have don't cover this.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q138",
+   "design": "all",
+   "run": 3,
+   "status": "not_covered",
+   "sections": [],
+   "answer": "The rules I have don't cover this.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q138",
+   "design": "retry",
+   "run": 3,
+   "status": "not_covered",
+   "sections": [],
+   "answer": "The rules I have don't cover this.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q139",
+   "design": "search",
+   "run": 3,
+   "status": "not_covered",
+   "sections": [],
+   "answer": "The rules I have don't cover this.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q139",
+   "design": "all",
+   "run": 3,
+   "status": "not_covered",
+   "sections": [],
+   "answer": "The rules I have don't cover this.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q139",
+   "design": "retry",
+   "run": 3,
+   "status": "not_covered",
+   "sections": [],
+   "answer": "The rules I have don't cover this.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q140",
+   "design": "search",
+   "run": 3,
+   "status": "not_covered",
+   "sections": [],
+   "answer": "The rules I have don't cover this.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q140",
+   "design": "all",
+   "run": 3,
+   "status": "not_covered",
+   "sections": [],
+   "answer": "The rules I have don't cover this.",
+   "grade": "right",
+   "why": ""
+  },
+  {
+   "id": "Q140",
+   "design": "retry",
+   "run": 3,
+   "status": "not_covered",
+   "sections": [],
+   "answer": "The rules I have don't cover this.",
+   "grade": "right",
+   "why": ""
+  }
+ ]
+}

@@ -24,7 +24,19 @@ Search runs on your computer. There is no vector database or RAG framework, beca
 
 ## Results
 
-Held-back questions are scored once, after the design is fixed. There have been two sets, both with `gemini-3.5-flash-lite`:
+The latest test asked 40 new questions three times with each of three designs, and graded every answer:
+
+| Design | Right answers | Refuses what isn't covered |
+|---|---|---|
+| Search (what the page uses now) | 69 of 90 (77%) | 30 of 30 |
+| Search, then all the rules if no answer is found | 79 of 90 (88%) | 30 of 30 |
+| All the rules in one prompt, with no search | **82 of 90 (91%)** | 30 of 30 |
+
+**Most of the gap comes from the search missing a rule.** [evals/README.md](evals/README.md) has every question that went wrong, why, and how far to trust the scores.
+
+### Earlier results
+
+Held-back questions are scored once, after the design is fixed. The first two sets measured citations, both with `gemini-3.5-flash-lite`:
 
 | Check | First set, earlier search | Second set, current search |
 |---|---|---|
@@ -47,9 +59,10 @@ Rewriting the question is what helped the search most. On the first 16 tuning qu
 ## Limits
 
 - **Some answers are wrong.** In the second set, all 21 cited answers matched the rules. But one told a passenger that a spoken disability complaint needs no written reply, when the rules require one.
-- **"Not covered" can be wrong.** It can mean that the search missed the rule, which happened twice in the second set. The rewording varies, so the same question can get a different result.
+- **"Not covered" can be wrong.** It can mean that the search missed the rule, which happened in 10 of 90 answers in the latest test. The rewording varies, so the same question can get a different result.
 - **The test sets are small.** One question moves a score by 4 to 6 points, and each held-back score is a single run.
-- **The rules would fit in one large prompt.** Search sends less text and shows its sources, but it isn't strictly necessary at this size.
+- **At this size, search isn't the most accurate choice.** Putting all the rules in one prompt did best. But it sends about 58,000 tokens with each question, and Gemini's free tier allows only about four of those a minute.
+- **Only six parts of the regulations are included.** "Not covered" means that these parts don't cover the question, not that no US rule does.
 - **US rules only, as of December 18, 2026.** Other countries' rules, airlines' own promises and later changes aren't covered.
 
 ## Run it

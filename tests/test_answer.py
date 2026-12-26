@@ -3,16 +3,19 @@ import json
 import httpx
 import pytest
 
+from evals.answers import is_right
+from evals.questions import Question
 from passenger_rights import model, rules
 from passenger_rights.answer import (
     NOT_COVERED,
     answer,
+    answer_from_all,
+    answer_with_retry,
     read_reply,
     rephrase,
     section_numbers,
+    whole_rules,
 )
-from passenger_rights.evaluate_answers import is_right
-from passenger_rights.questions import Question
 from passenger_rights.rules import Piece
 from tests.test_search import PIECES, SEARCH
 
@@ -232,3 +235,42 @@ def test_replies_are_kept(monkeypatch, tmp_path):
     assert len(calls) == 2
     again = model.cached(lambda *message: calls.append(message) or "Hi", run=2)
     assert [again("a", "b"), ask("a", "b")] == ["Hi", "Hello"]
+
+
+def test_every_section_is_in_the_whole_rules():
+    assert [p.section for p in whole_rules()] == [
+        section.number for section in rules.load_sections()
+    ]
+
+
+def test_answering_from_all_the_rules_keeps_only_the_cited_ones():
+    seen = []
+
+    def stub(instructions, message, as_json=False, think=True):
+        seen.append(message)
+        return reply()
+
+    result = answer_from_all("my bag is lost", PIECES, stub)
+    assert [p.section for p in result.passages] == ["1.1"]
+    assert len(seen) == 1 and all(f"[{p.section}]" in seen[0] for p in PIECES)
+
+
+@pytest.mark.parametrize(
+    ("replies", "status", "calls"),
+    [
+        ([reply()], "answered", 2),
+        ([reply(False, "", []), reply()], "answered", 3),
+        ([reply(sections=["9.9"]), reply()], "answered", 3),
+        ([reply(False, "", []), reply(sections=["9.9"])], "not_covered", 3),
+        ([reply(False, "", []), reply(False, "", [])], "not_covered", 3),
+    ],
+)
+def test_only_a_missing_answer_is_retried(replies, status, calls):
+    asked = []
+
+    def stub(instructions, message, as_json=False, think=True):
+        asked.append(as_json)
+        return replies[sum(asked) - 1] if as_json else "Lost baggage?"
+
+    result = answer_with_retry("my bag is lost", SEARCH, PIECES, stub)
+    assert (result.status, len(asked)) == (status, calls)
